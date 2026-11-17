@@ -1,0 +1,665 @@
+{
+  "versao": 1,
+  "modelos": [
+    {
+      "id": "kenney_arranhaceu_d",
+      "nome": "Kenney Arranhaceu D",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_arranhaceu_d.m3d.json",
+      "origem": "kenney:3d/city-commercial/building-skyscraper-d.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-skyscraper-d.glb",
+      "faces": 437,
+      "pivos": [
+        "building_skyscraper_d",
+        "building_skyscraper_d_1",
+        "building_skyscraper_d_2",
+        "building_skyscraper_d_3",
+        "building_skyscraper_d_4",
+        "building_skyscraper_d_5",
+        "building_skyscraper_d_6",
+        "building_skyscraper_d_7",
+        "building_skyscraper_d_8",
+        "building_skyscraper_d_9",
+        "building_skyscraper_d_10",
+        "building_skyscraper_d_11",
+        "building_skyscraper_d_12",
+        "building_skyscraper_d_13",
+        "building_skyscraper_d_14",
+        "building_skyscraper_d_15"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (437 faces, 26 partes) de kenney:3d/city-commercial/building-skyscraper-d.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-skyscraper-d.glb."
+    },
+    {
+      "id": "kenney_arranhaceu_e",
+      "nome": "Kenney Arranhaceu E",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_arranhaceu_e.m3d.json",
+      "origem": "kenney:3d/city-commercial/building-skyscraper-e.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-skyscraper-e.glb",
+      "faces": 402,
+      "pivos": [
+        "building_skyscraper_e",
+        "building_skyscraper_e_1",
+        "building_skyscraper_e_2",
+        "building_skyscraper_e_3",
+        "building_skyscraper_e_4",
+        "building_skyscraper_e_5",
+        "building_skyscraper_e_6",
+        "building_skyscraper_e_7",
+        "building_skyscraper_e_8",
+        "building_skyscraper_e_9",
+        "building_skyscraper_e_10",
+        "building_skyscraper_e_11",
+        "building_skyscraper_e_12",
+        "building_skyscraper_e_13",
+        "building_skyscraper_e_14",
+        "building_skyscraper_e_15"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (402 faces, 19 partes) de kenney:3d/city-commercial/building-skyscraper-e.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-skyscraper-e.glb."
+    },
+    {
+      "id": "kenney_poste_curvo",
+      "nome": "Kenney Poste Curvo",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_poste_curvo.m3d.json",
+      "origem": "kenney:3d/city-roads/light-curved.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-roads/light-curved.glb",
+      "faces": 92,
+      "pivos": [
+        "light_curved",
+        "light_curved_1",
+        "light_curved_2",
+        "light_curved_3",
+        "light_curved_4",
+        "light_curved_5"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (92 faces, 6 partes) de kenney:3d/city-roads/light-curved.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-roads/light-curved.glb."
+    },
+    {
+      "id": "kenney_predio_c",
+      "nome": "Kenney Predio C",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_predio_c.m3d.json",
+      "origem": "kenney:3d/city-commercial/building-c.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-c.glb",
+      "faces": 371,
+      "pivos": [
+        "building_c",
+        "building_c_1",
+        "building_c_2",
+        "building_c_3",
+        "building_c_4",
+        "building_c_5",
+        "building_c_6",
+        "building_c_7",
+        "building_c_8",
+        "building_c_9",
+        "building_c_10",
+        "building_c_11",
+        "building_c_12",
+        "building_c_13",
+        "building_c_14",
+        "building_c_15"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (371 faces, 21 partes) de kenney:3d/city-commercial/building-c.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-c.glb."
+    },
+    {
+      "id": "kenney_predio_d",
+      "nome": "Kenney Predio D",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_predio_d.m3d.json",
+      "origem": "kenney:3d/city-commercial/building-d.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-d.glb",
+      "faces": 424,
+      "pivos": [
+        "building_d",
+        "building_d_1",
+        "building_d_2",
+        "building_d_3",
+        "building_d_4",
+        "building_d_5",
+        "building_d_6",
+        "building_d_7",
+        "building_d_8",
+        "building_d_9",
+        "building_d_10",
+        "building_d_11",
+        "building_d_12",
+        "building_d_13",
+        "building_d_14",
+        "building_d_15"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (424 faces, 25 partes) de kenney:3d/city-commercial/building-d.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-d.glb."
+    },
+    {
+      "id": "kenney_predio_e",
+      "nome": "Kenney Predio E",
+      "categoria": "arquitetura",
+      "formato": "m3d.json",
+      "arquivo": "modelos/arquitetura/kenney_predio_e.m3d.json",
+      "origem": "kenney:3d/city-commercial/building-e.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-e.glb",
+      "faces": 427,
+      "pivos": [
+        "building_e",
+        "building_e_1",
+        "building_e_2",
+        "building_e_3",
+        "building_e_4",
+        "building_e_5",
+        "building_e_6",
+        "building_e_7",
+        "building_e_8",
+        "building_e_9",
+        "building_e_10",
+        "building_e_11",
+        "building_e_12",
+        "building_e_13",
+        "building_e_14",
+        "building_e_15"
+      ],
+      "tags": [
+        "arquitetura",
+        "glb",
+        "importado"
+      ],
+      "descricao": "Modelo 3D normalizado (427 faces, 23 partes) de kenney:3d/city-commercial/building-e.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-commercial/building-e.glb."
+    },
+    {
+      "id": "chave_tecnica",
+      "nome": "Chave Tecnica",
+      "categoria": "engenharia",
+      "formato": "m3d.json",
+      "arquivo": "modelos/engenharia/chave_tecnica.m3d.json",
+      "origem": "svg:chave_tecnica.svg",
+      "faces": 38,
+      "pivos": [
+        "svg_parte_0"
+      ],
+      "tags": [
+        "engenharia",
+        "svg",
+        "extrudado",
+        "ferramenta",
+        "mecanica",
+        "manutencao"
+      ],
+      "descricao": "Chave inglesa 3D extrudada diretamente de SVG."
+    },
+    {
+      "id": "mecanismo_engrenagens",
+      "nome": "Engrenagens + Ícone SVG 3D",
+      "categoria": "engenharia",
+      "formato": "csharp_rig",
+      "fabrica": "AcervoRigs.CreateSvgGearAssembly()",
+      "pivos": [
+        "engrenagem_maior",
+        "engrenagem_menor",
+        "icone_svg"
+      ],
+      "tags": [
+        "engrenagem",
+        "mecanica",
+        "energia",
+        "svg",
+        "extrusao"
+      ],
+      "descricao": "Par de engrenagens extrudadas + ícone SVG extrudado por Ear-Clipping."
+    },
+    {
+      "id": "svg_foguete_icone",
+      "nome": "Svg Foguete Icone",
+      "categoria": "engenharia",
+      "formato": "m3d.json",
+      "arquivo": "modelos/engenharia/svg_foguete_icone.m3d.json",
+      "origem": "bootstrap_svg:rocket-takeoff-fill (MIT) | https://raw.githubusercontent.com/twbs/icons/main/icons/rocket-takeoff-fill.svg",
+      "faces": 223,
+      "pivos": [
+        "svg_parte_0",
+        "svg_parte_1"
+      ],
+      "tags": [
+        "engenharia",
+        "svg",
+        "extrudado"
+      ],
+      "descricao": "Sólido 3D extrudado de SVG (223 faces) de bootstrap_svg:rocket-takeoff-fill (MIT) | https://raw.githubusercontent.com/twbs/icons/main/icons/rocket-takeoff-fill.svg."
+    },
+    {
+      "id": "kenney_arvore",
+      "nome": "Kenney Arvore",
+      "categoria": "natureza",
+      "formato": "m3d.json",
+      "arquivo": "modelos/natureza/kenney_arvore.m3d.json",
+      "origem": "kenney:3d/tower-defense/detail-tree-large.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/detail-tree-large.glb",
+      "faces": 168,
+      "pivos": [
+        "detail_tree_large",
+        "detail_tree_large_1",
+        "detail_tree_large_2",
+        "detail_tree_large_3",
+        "detail_tree_large_4",
+        "detail_tree_large_5",
+        "detail_tree_large_6"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "natureza"
+      ],
+      "descricao": "Modelo 3D normalizado (168 faces, 7 partes) de kenney:3d/tower-defense/detail-tree-large.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/detail-tree-large.glb."
+    },
+    {
+      "id": "kenney_arvore_urbana",
+      "nome": "Kenney Arvore Urbana",
+      "categoria": "natureza",
+      "formato": "m3d.json",
+      "arquivo": "modelos/natureza/kenney_arvore_urbana.m3d.json",
+      "origem": "kenney:3d/city-suburban/tree-large.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-suburban/tree-large.glb",
+      "faces": 42,
+      "pivos": [
+        "tree_large",
+        "tree_large_1",
+        "tree_large_2",
+        "tree_large_3",
+        "tree_large_4",
+        "tree_large_5",
+        "tree_large_6",
+        "tree_large_7",
+        "tree_large_8"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "natureza"
+      ],
+      "descricao": "Modelo 3D normalizado (42 faces, 9 partes) de kenney:3d/city-suburban/tree-large.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-suburban/tree-large.glb."
+    },
+    {
+      "id": "polyhaven_barril",
+      "nome": "Polyhaven Barril",
+      "categoria": "objetos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/objetos/polyhaven_barril.m3d.json",
+      "origem": "polyhaven:Barrel_02 (CC0-1.0) | https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
+      "faces": 598,
+      "pivos": [
+        "Barrel_02",
+        "Barrel_02_1",
+        "Barrel_02_2",
+        "Barrel_02_3",
+        "Barrel_02_4",
+        "Barrel_02_5",
+        "Barrel_02_6",
+        "Barrel_02_7",
+        "Barrel_02_8",
+        "Barrel_02_9",
+        "Barrel_02_10",
+        "Barrel_02_11",
+        "Barrel_02_12",
+        "Barrel_02_13",
+        "Barrel_02_14",
+        "Barrel_02_15"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "objetos"
+      ],
+      "descricao": "Modelo 3D normalizado (598 faces, 22 partes) de polyhaven:Barrel_02 (CC0-1.0) | https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf."
+    },
+    {
+      "id": "toxsam_banco_parque",
+      "nome": "Toxsam Banco Parque",
+      "categoria": "objetos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/objetos/toxsam_banco_parque.m3d.json",
+      "origem": "toxsam:momuspark-001 (CC0) | https://raw.githubusercontent.com/ToxSam/cc0-models-Polygonal-Mind/main/projects/MomusPark/Bench_01_Art.glb",
+      "faces": 216,
+      "pivos": [
+        "Bench_01_Art",
+        "Bench_01_Art_1",
+        "Bench_01_Art_2",
+        "Bench_01_Art_3",
+        "Bench_01_Art_4",
+        "Bench_01_Art_5",
+        "Bench_01_Art_6",
+        "Bench_01_Art_7",
+        "Bench_01_Art_8",
+        "Bench_01_Art_9",
+        "Bench_01_Art_10",
+        "Bench_01_Art_11",
+        "Bench_01_Art_12",
+        "Bench_01_Art_13",
+        "Bench_01_Art_14",
+        "Bench_01_Art_15"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "objetos"
+      ],
+      "descricao": "Modelo 3D normalizado (216 faces, 24 partes) de toxsam:momuspark-001 (CC0) | https://raw.githubusercontent.com/ToxSam/cc0-models-Polygonal-Mind/main/projects/MomusPark/Bench_01_Art.glb."
+    },
+    {
+      "id": "quaternius_raposa",
+      "nome": "Quaternius Raposa",
+      "categoria": "personagens",
+      "formato": "m3d.json",
+      "arquivo": "modelos/personagens/quaternius_raposa.m3d.json",
+      "origem": "quaternius:public/glb/animals_pack/Fox.glb (CC0-1.0) | https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Fox.glb",
+      "faces": 876,
+      "pivos": [
+        "Fox",
+        "Fox_1",
+        "Fox_2",
+        "Fox_3"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "personagens"
+      ],
+      "descricao": "Modelo 3D normalizado (876 faces, 4 partes) de quaternius:public/glb/animals_pack/Fox.glb (CC0-1.0) | https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Fox.glb."
+    },
+    {
+      "id": "robo_articulado",
+      "nome": "Robô Humanoide Articulado",
+      "categoria": "personagens_rigs",
+      "formato": "csharp_rig",
+      "fabrica": "AcervoRigs.CreateRobot()",
+      "pivos": [
+        "tronco",
+        "cabeca",
+        "braco_esq",
+        "braco_dir",
+        "perna_esq",
+        "perna_dir"
+      ],
+      "tags": [
+        "robo",
+        "personagem",
+        "boneco",
+        "ia",
+        "articulado"
+      ],
+      "descricao": "Rig humanoide com 6 articulações nomeadas para acenar, caminhar e olhar para a câmera."
+    },
+    {
+      "id": "foguete_orbital",
+      "nome": "Foguete Orbital Reutilizável",
+      "categoria": "veiculos",
+      "formato": "csharp_rig",
+      "fabrica": "AcervoRigs.CreateRocket()",
+      "pivos": [
+        "perna_0",
+        "perna_1",
+        "perna_2",
+        "perna_3",
+        "aleta_0",
+        "chama"
+      ],
+      "tags": [
+        "foguete",
+        "falcon",
+        "espaco",
+        "pouso",
+        "propulsao"
+      ],
+      "descricao": "Rig 3D Lathe com 4 pernas de pouso articuláveis, grid fins e chama escalável."
+    },
+    {
+      "id": "helicoptero_articulado",
+      "nome": "Helicóptero Articulado",
+      "categoria": "veiculos",
+      "formato": "csharp_rig",
+      "fabrica": "AcervoRigs.CreateHelicopter()",
+      "pivos": [
+        "fuselagem",
+        "cauda",
+        "esquis",
+        "rotor_principal",
+        "rotor_cauda"
+      ],
+      "tags": [
+        "helicoptero",
+        "aeronave",
+        "voo",
+        "pouso",
+        "rotor"
+      ],
+      "descricao": "Rig 3D paramétrico completo com fuselagem Lathe, cabine glass, esquis SweepTube e rotores articulados."
+    },
+    {
+      "id": "kenney_sedan_sports",
+      "nome": "Kenney Sedan Sports",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/kenney_sedan_sports.m3d.json",
+      "origem": "kenney:3d/car/sedan-sports.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/sedan-sports.glb",
+      "faces": 840,
+      "pivos": [
+        "body",
+        "body_1",
+        "body_2",
+        "wheel_front_left",
+        "wheel_front_right",
+        "wheel_back_right",
+        "wheel_back_left",
+        "wheel_back_right_1",
+        "wheel_back_left_1",
+        "body_3",
+        "wheel_front_left_1",
+        "body_4",
+        "wheel_front_right_1",
+        "body_5",
+        "wheel_back_right_2",
+        "wheel_back_left_2"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "veiculos"
+      ],
+      "descricao": "Modelo 3D normalizado (840 faces, 31 partes) de kenney:3d/car/sedan-sports.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/sedan-sports.glb."
+    },
+    {
+      "id": "kenney_suv",
+      "nome": "Kenney Suv",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/kenney_suv.m3d.json",
+      "origem": "kenney:3d/car/suv.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/suv.glb",
+      "faces": 898,
+      "pivos": [
+        "body",
+        "body_1",
+        "wheel_back_right",
+        "wheel_back_right_1",
+        "wheel_front_right",
+        "body_2",
+        "body_3",
+        "wheel_back",
+        "wheel_front_right_1",
+        "wheel_back_left",
+        "wheel_front_left",
+        "wheel_back_left_1",
+        "wheel_front_left_1",
+        "wheel_back_1",
+        "body_4",
+        "wheel_back_2"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "veiculos"
+      ],
+      "descricao": "Modelo 3D normalizado (898 faces, 31 partes) de kenney:3d/car/suv.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/suv.glb."
+    },
+    {
+      "id": "kenney_taxi",
+      "nome": "Kenney Taxi",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/kenney_taxi.m3d.json",
+      "origem": "kenney:3d/car/taxi.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/taxi.glb",
+      "faces": 860,
+      "pivos": [
+        "body",
+        "body_1",
+        "body_2",
+        "body_3",
+        "wheel_front_right",
+        "wheel_front_left",
+        "wheel_back_left",
+        "wheel_back_right",
+        "wheel_front_right_1",
+        "wheel_front_left_1",
+        "wheel_back_left_1",
+        "wheel_back_right_1",
+        "body_4",
+        "body_5",
+        "wheel_front_left_2",
+        "wheel_back_left_2"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "veiculos"
+      ],
+      "descricao": "Modelo 3D normalizado (860 faces, 31 partes) de kenney:3d/car/taxi.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/taxi.glb."
+    },
+    {
+      "id": "kenney_van",
+      "nome": "Kenney Van",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/kenney_van.m3d.json",
+      "origem": "kenney:3d/car/van.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/van.glb",
+      "faces": 842,
+      "pivos": [
+        "body",
+        "body_1",
+        "body_2",
+        "body_3",
+        "wheel_front_right",
+        "wheel_back_right",
+        "body_4",
+        "wheel_front_right_1",
+        "wheel_back_right_1",
+        "wheel_front_left",
+        "body_5",
+        "wheel_back_left",
+        "wheel_front_left_1",
+        "wheel_back_left_1",
+        "wheel_back_right_2",
+        "body_6"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "veiculos"
+      ],
+      "descricao": "Modelo 3D normalizado (842 faces, 31 partes) de kenney:3d/car/van.glb (CC0-1.0) | https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/van.glb."
+    },
+    {
+      "id": "nasa_ingenuity",
+      "nome": "Nasa Ingenuity",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/nasa_ingenuity.m3d.json",
+      "origem": "nasa:3D Models/Ingenuity Mars Helicopter/Ingenuity Mars Helicopter.glb (NASA-Public-Domain) | https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb",
+      "faces": 836,
+      "pivos": [
+        "rotors_02",
+        "bus",
+        "rotors_01",
+        "rotors_02_1",
+        "rotors_01_1",
+        "rotors_02_2",
+        "rotors_02_3",
+        "leg_01",
+        "leg_02",
+        "leg_02_1",
+        "rotors_01_2",
+        "rotors_01_3",
+        "rotors_02_4",
+        "leg_01_1",
+        "rotors_02_5",
+        "rotors_01_4"
+      ],
+      "tags": [
+        "glb",
+        "importado",
+        "veiculos"
+      ],
+      "descricao": "Modelo 3D normalizado (836 faces, 31 partes) de nasa:3D Models/Ingenuity Mars Helicopter/Ingenuity Mars Helicopter.glb (NASA-Public-Domain) | https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb."
+    },
+    {
+      "id": "satelite_orbital",
+      "nome": "Satelite Orbital",
+      "categoria": "veiculos",
+      "formato": "m3d.json",
+      "arquivo": "modelos/veiculos/satelite_orbital.m3d.json",
+      "origem": "obj:satelite_orbital.obj",
+      "faces": 32,
+      "pivos": [
+        "metal",
+        "gold",
+        "solar",
+        "dark"
+      ],
+      "tags": [
+        "veiculos",
+        "obj",
+        "importado",
+        "espaco",
+        "orbita",
+        "satelite"
+      ],
+      "descricao": "Satélite orbital com antena parabólica e painéis solares."
+    },
+    {
+      "id": "submarino_exploracao",
+      "nome": "Submarino de Exploração",
+      "categoria": "veiculos",
+      "formato": "csharp_rig",
+      "fabrica": "AcervoRigs.CreateSubmarine()",
+      "pivos": [
+        "periscopio",
+        "helice"
+      ],
+      "tags": [
+        "submarino",
+        "oceano",
+        "abissal",
+        "exploracao"
+      ],
+      "descricao": "Casco Lathe hidrodinâmico, domo de vidro, vela, periscópio e hélice giratória."
+    }
+  ]
+}

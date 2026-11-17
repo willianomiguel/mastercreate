@@ -1,0 +1,189 @@
+{
+  "duracao_s": 10.0,
+  "fps_base": 60,
+  "texto": "Solto do repouso, este bloco de titânio acelera pela gravidade até o impacto no solo. No toque exato, a câmera orbita revelando a onda de energia.",
+  "palavras": [
+    {
+      "w": "Solto",
+      "ini": 0.315,
+      "fim": 0.679,
+      "frame_ini_60": 19,
+      "frame_fim_60": 41
+    },
+    {
+      "w": "do",
+      "ini": 0.69,
+      "fim": 0.759,
+      "frame_ini_60": 41,
+      "frame_fim_60": 46
+    },
+    {
+      "w": "repouso",
+      "ini": 0.77,
+      "fim": 1.293,
+      "frame_ini_60": 46,
+      "frame_fim_60": 78
+    },
+    {
+      "w": "este",
+      "ini": 1.577,
+      "fim": 1.838,
+      "frame_ini_60": 95,
+      "frame_fim_60": 110
+    },
+    {
+      "w": "bloco",
+      "ini": 1.85,
+      "fim": 2.168,
+      "frame_ini_60": 111,
+      "frame_fim_60": 130
+    },
+    {
+      "w": "de",
+      "ini": 2.179,
+      "fim": 2.236,
+      "frame_ini_60": 131,
+      "frame_fim_60": 134
+    },
+    {
+      "w": "titânio",
+      "ini": 2.247,
+      "fim": 2.6,
+      "frame_ini_60": 135,
+      "frame_fim_60": 156
+    },
+    {
+      "w": "acelera",
+      "ini": 2.611,
+      "fim": 3.043,
+      "frame_ini_60": 157,
+      "frame_fim_60": 183
+    },
+    {
+      "w": "pela",
+      "ini": 3.054,
+      "fim": 3.202,
+      "frame_ini_60": 183,
+      "frame_fim_60": 192
+    },
+    {
+      "w": "gravidade",
+      "ini": 3.213,
+      "fim": 3.713,
+      "frame_ini_60": 193,
+      "frame_fim_60": 223
+    },
+    {
+      "w": "até",
+      "ini": 3.725,
+      "fim": 3.884,
+      "frame_ini_60": 224,
+      "frame_fim_60": 233
+    },
+    {
+      "w": "o",
+      "ini": 3.895,
+      "fim": 3.94,
+      "frame_ini_60": 234,
+      "frame_fim_60": 236
+    },
+    {
+      "w": "impacto",
+      "ini": 3.952,
+      "fim": 4.406,
+      "frame_ini_60": 237,
+      "frame_fim_60": 264
+    },
+    {
+      "w": "no",
+      "ini": 4.418,
+      "fim": 4.52,
+      "frame_ini_60": 265,
+      "frame_fim_60": 271
+    },
+    {
+      "w": "solo",
+      "ini": 4.531,
+      "fim": 4.906,
+      "frame_ini_60": 272,
+      "frame_fim_60": 294
+    },
+    {
+      "w": "No",
+      "ini": 5.156,
+      "fim": 5.338,
+      "frame_ini_60": 309,
+      "frame_fim_60": 320
+    },
+    {
+      "w": "toque",
+      "ini": 5.35,
+      "fim": 5.622,
+      "frame_ini_60": 321,
+      "frame_fim_60": 337
+    },
+    {
+      "w": "exato",
+      "ini": 5.634,
+      "fim": 6.054,
+      "frame_ini_60": 338,
+      "frame_fim_60": 363
+    },
+    {
+      "w": "a",
+      "ini": 6.304,
+      "fim": 6.395,
+      "frame_ini_60": 378,
+      "frame_fim_60": 384
+    },
+    {
+      "w": "câmera",
+      "ini": 6.406,
+      "fim": 6.77,
+      "frame_ini_60": 384,
+      "frame_fim_60": 406
+    },
+    {
+      "w": "orbita",
+      "ini": 6.781,
+      "fim": 7.179,
+      "frame_ini_60": 407,
+      "frame_fim_60": 431
+    },
+    {
+      "w": "revelando",
+      "ini": 7.19,
+      "fim": 7.656,
+      "frame_ini_60": 431,
+      "frame_fim_60": 459
+    },
+    {
+      "w": "a",
+      "ini": 7.668,
+      "fim": 7.725,
+      "frame_ini_60": 460,
+      "frame_fim_60": 464
+    },
+    {
+      "w": "onda",
+      "ini": 7.736,
+      "fim": 8.043,
+      "frame_ini_60": 464,
+      "frame_fim_60": 483
+    },
+    {
+      "w": "de",
+      "ini": 8.054,
+      "fim": 8.122,
+      "frame_ini_60": 483,
+      "frame_fim_60": 487
+    },
+    {
+      "w": "energia",
+      "ini": 8.134,
+      "fim": 8.634,
+      "frame_ini_60": 488,
+      "frame_fim_60": 518
+    }
+  ]
+}

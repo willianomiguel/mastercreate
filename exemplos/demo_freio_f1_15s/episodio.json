@@ -1,0 +1,76 @@
+{
+  "titulo": "Freio de Carbono da Fórmula 1",
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 60,
+  "duracao_total": 15.0,
+  "voz": "pt-BR-AntonioNeural",
+  "voz_rate": "+10%",
+  "saida_mp4": "freio_f1_carbono_15s.mp4",
+  "rodape_padrao": "TELEMETRIA F1 · GPU SKIA 4× MSAA (GTX 1660) + H264_NVENC @ 60FPS",
+  "cenas": [
+    {
+      "id": "ato01",
+      "ini": 0.0,
+      "fim": 5.0,
+      "tipo": "medidor_duplo",
+      "kicker": "ENGENHARIA EXTREMA · ATO 01",
+      "cor_acento": "#ff6b2c",
+      "titulo": "DISCOS INCANDESCENTES A 1.100 GRAUS",
+      "fala": "Em dois segundos, o disco de carbono da Fórmula Um brilha como lava a mil e cem graus para segurar o carro.",
+      "valor_de": 280,
+      "valor_para": 1100,
+      "casas": 0,
+      "sufixo": " °C",
+      "unidade": "TEMPERATURA NO DISCO",
+      "rotulo_medidor": "TERMOMETRIA DE CARBONO",
+      "itens": [
+        { "rotulo": "ATRITO SÓLIDO", "titulo": "Carbono contra Carbono", "texto": "Quanto mais quente acima de 400 °C, mais forte ele morde.", "cor": "#ff6b2c", "em": 0.35 },
+        { "rotulo": "VENTILAÇÃO RADIAL", "titulo": "1.400 Microfuros a Laser", "texto": "Dissipam o calor brutal antes de ferver o fluido hidráulico.", "cor": "#ffd166", "em": 0.75 },
+        { "rotulo": "PESO PLUMA", "titulo": "Apenas 1,4 Quilo por Disco", "texto": "Metade da massa de um disco comum de ferro fundido.", "cor": "#38bdf8", "em": 1.15 }
+      ]
+    },
+    {
+      "id": "ato02",
+      "ini": 5.0,
+      "fim": 10.2,
+      "tipo": "curva_fisica",
+      "kicker": "DESACELERAÇÃO BRUTAL · ATO 02",
+      "cor_acento": "#38bdf8",
+      "titulo": "DE 340 A 80 KM/H EM 100 METROS",
+      "fala": "O piloto pisa com cento e sessenta quilos no pedal e enfrenta cinco vírgula cinco gês antes da curva.",
+      "valor_de": 1.0,
+      "valor_para": 5.5,
+      "casas": 1,
+      "sufixo": " G",
+      "rotulo_medidor": "FORÇA NO PESCOÇO",
+      "texto_dir": "Só tirar o pé do acelerador a 340 km/h já freia tanto quanto um carro popular pisando fundo no freio.",
+      "pontos": [[0.0, 0.94], [0.24, 0.78], [0.58, 0.30], [1.0, 0.08]],
+      "pinos": [
+        { "x": 0.14, "y": 0.85, "texto": "340 KM/H · 160 KG NO PEDAL", "cor": "#ff6b2c", "em": 0.35 },
+        { "x": 0.68, "y": 0.22, "texto": "80 KM/H · TANGÊNCIA", "cor": "#22c55e", "em": 1.15 }
+      ],
+      "itens": [
+        { "rotulo": "POTÊNCIA DISSIPADA", "titulo": "3.700 Cavalos em Calor", "texto": "Energia equivalente a três carros de corrida invertidos.", "cor": "#38bdf8", "em": 0.85 }
+      ]
+    },
+    {
+      "id": "ato03",
+      "ini": 10.2,
+      "fim": 15.0,
+      "tipo": "triade_impacto",
+      "kicker": "RESUMO DE PISTA · ATO 03",
+      "cor_acento": "#22c55e",
+      "titulo": "ONDE SE GANHA UMA CORRIDA",
+      "fala": "Frear vinte metros mais tarde que o rival é o que decide uma ultrapassagem no limite.",
+      "badge": "F1",
+      "destaque_dir": "2,0 SEGUNDOS PARA MORDER O ÁPICE",
+      "texto_dir": "Aerodinâmica, pneus quentes e carbono trabalhando juntos no limite humano.",
+      "itens": [
+        { "valor": 160, "casas": 0, "sufixo": " kg", "titulo": "Pressão na Perna", "texto": "Sem servo-freio eletrônico para ajudar na pisada.", "cor": "#ff6b2c", "em": 0.25 },
+        { "valor": 5.5, "casas": 1, "sufixo": " G", "titulo": "Carga Frontal", "texto": "A cabeça do piloto chega a pesar mais de 35 quilos.", "cor": "#38bdf8", "em": 0.50 },
+        { "valor": 100, "casas": 0, "sufixo": " m", "titulo": "Zona de Frenagem", "texto": "Menos de um campo de futebol para cortar 260 km/h.", "cor": "#22c55e", "em": 0.75 }
+      ]
+    }
+  ]
+}

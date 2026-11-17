@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "MASTER CREATE — Receita Autônoma e Portas Físicas",
+    "subtitle": "Do Dossiê ao MP4 pronto: Trava do Piloto de 1 Minuto, Portas Automáticas e Edição Cirúrgica",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "exemplos/demo_archify_layout/master-create-pipeline.html"
+  },
+  "lanes": [
+    { "id": "dono", "label": "Dono (Aprovações)" },
+    { "id": "producao", "label": "Agente / Produção" },
+    { "id": "portas", "label": "Portas Automáticas", "variant": "exception" },
+    { "id": "motores", "label": "Motores & Acervo" }
+  ],
+  "phases": [
+    { "id": "pre", "label": "1. Pré-produção", "fromCol": 0, "toCol": 1 },
+    { "id": "piloto", "label": "2. Trava Piloto 1 Min", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "escala", "label": "3. Escala + Entrega", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "trava_piloto", "label": "Gasta só ~7% antes do OK", "lane": "producao", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "malha_portas", "label": "Reprovou -> bloqueia avanço", "lane": "portas", "fromCol": 1, "toCol": 5, "variant": "security" }
+  ],
+  "mainPath": ["tema", "roteiro", "p1_roteiro", "piloto_tts", "p1b_tts", "ok_piloto", "escala_midia", "p2_layout", "render_hf", "p3_mp4", "entrega"],
+  "nodes": [
+    { "id": "tema", "lane": "dono", "col": 0, "type": "external", "label": "01 Ideia", "sublabel": "pergunta + laço aberto", "width": 132 },
+    { "id": "ok_piloto", "lane": "dono", "col": 3, "type": "frontend", "label": "OK no Piloto", "sublabel": "aprova 60-75 s", "tag": "trava lei nº 1", "width": 132 },
+    { "id": "entrega", "lane": "dono", "col": 5, "type": "frontend", "label": "Pacote Pronto", "sublabel": "MP4 + capa + SRT", "width": 132 },
+
+    { "id": "roteiro", "lane": "producao", "col": 1, "type": "backend", "label": "Dossiê + Roteiro", "sublabel": "blocos <= 440 chars", "width": 132 },
+    { "id": "piloto_tts", "lane": "producao", "col": 2, "type": "backend", "label": "Piloto 1 Min", "sublabel": "4 blocos + 12 ativos", "width": 132 },
+    { "id": "escala_midia", "lane": "producao", "col": 4, "type": "backend", "label": "Escala 100%", "sublabel": "reusa cache piloto", "width": 132 },
+    { "id": "render_hf", "lane": "producao", "col": 5, "type": "backend", "label": "Motion + Mix", "sublabel": "HyperFrames <= 3w", "width": 132 },
+
+    { "id": "p1_roteiro", "lane": "portas", "col": 1, "type": "security", "label": "Porta 1 Roteiro", "sublabel": "porta_roteiro.py", "tag": "anti-picote", "width": 132 },
+    { "id": "p1b_tts", "lane": "portas", "col": 2, "type": "security", "label": "Porta 1b TTS", "sublabel": "porta_tts.py", "tag": "zero repetição", "width": 132 },
+    { "id": "p2_layout", "lane": "portas", "col": 4, "type": "security", "label": "Porta 2 + 2b", "sublabel": "midia + porta_layout", "tag": "DOM/SVG limpo", "width": 132 },
+    { "id": "p3_mp4", "lane": "portas", "col": 5, "type": "security", "label": "Porta 3 Vídeo", "sublabel": "portas.py (-16 LUFS)", "tag": "parado <= 2.5s", "width": 132 },
+
+    { "id": "brolls", "lane": "motores", "col": 3, "type": "database", "label": "get-brolls + Flow", "sublabel": "curtos e longos", "width": 132 },
+    { "id": "cirurgica", "lane": "motores", "col": 4, "type": "messagebus", "label": "Edição Cirúrgica", "sublabel": "renarrar / janelas", "tag": "zero re-render", "width": 132 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "tema", "to": "roteiro", "variant": "default" },
+    { "id": "e2", "from": "roteiro", "to": "p1_roteiro", "label": "audita fio", "variant": "security" },
+    { "id": "e3", "from": "p1_roteiro", "to": "piloto_tts", "variant": "emphasis" },
+    { "id": "e4", "from": "piloto_tts", "to": "p1b_tts", "label": "ASR bloco", "variant": "security" },
+    { "id": "e5", "from": "p1b_tts", "to": "ok_piloto", "label": "piloto.mp4", "variant": "emphasis" },
+    { "id": "e6", "from": "ok_piloto", "to": "escala_midia", "label": "aprovado", "variant": "emphasis", "fromSide": "right", "toSide": "top" },
+    { "id": "e7", "from": "brolls", "to": "escala_midia", "variant": "dashed", "toSide": "left" },
+    { "id": "e8", "from": "escala_midia", "to": "p2_layout", "label": "SVG + bg/ob", "variant": "security" },
+    { "id": "e9", "from": "p2_layout", "to": "render_hf", "variant": "emphasis", "toSide": "left" },
+    { "id": "e10", "from": "cirurgica", "to": "p3_mp4", "label": "atalho 0-render", "variant": "dashed", "role": "branch", "fromSide": "right", "toSide": "bottom" },
+    { "id": "e11", "from": "render_hf", "to": "p3_mp4", "variant": "security" },
+    { "id": "e12", "from": "p3_mp4", "to": "entrega", "variant": "emphasis", "role": "return", "fromSide": "right", "toSide": "right", "route": "outside-right", "width": 1.2 }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Nova Porta 2b (porta_layout.py)",
+      "items": [
+        "Mede DOM/SVG em 1920x1080 antes do render pesado",
+        "Barra rótulo sobre seta SVG, colisão de textos e vazamento"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Economia de Créditos e Tempo",
+      "items": [
+        "Piloto de 1 min trava escala até o OK explícito do dono",
+        "Edição cirúrgica retima voz ou janelas sem re-render total"
+      ]
+    }
+  ]
+}

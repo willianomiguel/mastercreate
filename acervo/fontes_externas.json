@@ -1,0 +1,130 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-11-14",
+  "regra_ouro": "NUNCA modelar vértices na mão ou gastar créditos se já existir modelo CC0/Domínio Público equivalente nas fontes abaixo. Primeiro consulte o catálogo local (consultar), depois busque nas fontes externas (buscar-online), baixe e normalize para .m3d.json (baixar-modelo).",
+  "fontes": [
+    {
+      "id": "kenney",
+      "nome": "Kenney 3D Kits (Espelho GitHub shorepine/kenney)",
+      "prioridade": 1,
+      "tipo": "glb_3d",
+      "licenca": "CC0 1.0 (Domínio Público, uso comercial livre sem atribuição obrigatória)",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 4812,
+      "estilo_visual": "Low-poly limpo, geométrico, blocos modulares e veículos/objetos estilizados",
+      "peso_poligonal": "Ideal (100 a 2.500 triângulos nativos, perfeito para Painter's Algorithm)",
+      "requer_api_key": false,
+      "repo_github": "shorepine/kenney",
+      "url_base_raw": "https://raw.githubusercontent.com/shorepine/kenney/main/",
+      "url_indice_arvore": "https://api.github.com/repos/shorepine/kenney/git/trees/main?recursive=1",
+      "url_kits_tsv": "https://raw.githubusercontent.com/shorepine/kenney/main/3d/kits.tsv",
+      "observacao_tecnica": "Muitos .glb usam textura externa relativa Textures/colormap.png — nosso gltf_importer.py resolve e amostra a textura automaticamente!",
+      "categorias_fortes": ["veiculos", "arquitetura", "espaco", "natureza", "armas_sci_fi", "mobilia", "piratas", "cidade"]
+    },
+    {
+      "id": "quaternius",
+      "nome": "Quaternius CC0 Packs (Espelho GitHub trebeljahr/quaternius-showcase)",
+      "prioridade": 2,
+      "tipo": "glb_3d",
+      "licenca": "CC0 1.0 (Domínio Público — 32 packs verificados no LICENSES.md)",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 1545,
+      "estilo_visual": "Low-poly expressivo (animais, dinossauros, naves, mechs, monstros, medieval, cyberpunk, natureza)",
+      "peso_poligonal": "Ideal a Médio (300 a 3.000 triângulos)",
+      "requer_api_key": false,
+      "repo_github": "trebeljahr/quaternius-showcase",
+      "url_base_raw": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/",
+      "url_indice_arvore": "https://api.github.com/repos/trebeljahr/quaternius-showcase/git/trees/main?recursive=1",
+      "observacao_tecnica": "Modelos animados trazem skins/ossos — nosso gltf_importer.py extrai a malha em bind-pose com cores baseColorFactor convertidas de linear para sRGB.",
+      "categorias_fortes": ["animais", "dinossauros", "personagens", "naves", "cyberpunk", "medieval", "natureza", "peixes"]
+    },
+    {
+      "id": "toxsam",
+      "nome": "ToxSam Open Source 3D Assets (Polygonal Mind CC0)",
+      "prioridade": 3,
+      "tipo": "glb_3d",
+      "licenca": "CC0 1.0",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 991,
+      "estilo_visual": "Low-poly artístico / cel-shaded / cenários e props estilizados (18 coleções)",
+      "peso_poligonal": "Ideal (200 a 2.500 triângulos)",
+      "requer_api_key": false,
+      "repo_github": "ToxSam/open-source-3D-assets",
+      "url_projetos": "https://raw.githubusercontent.com/ToxSam/open-source-3D-assets/main/data/projects.json",
+      "url_base_raw_dados": "https://raw.githubusercontent.com/ToxSam/open-source-3D-assets/main/data/",
+      "observacao_tecnica": "Alguns modelos trazem material auxiliar 'BlackOutline' (casca invertida) — nosso importador filtra automaticamente para não sujar o Painter's Algorithm.",
+      "categorias_fortes": ["cenarios", "parque", "arquitetura", "props", "avatares", "retro", "medieval"]
+    },
+    {
+      "id": "nasa",
+      "nome": "NASA 3D Resources Oficial (nasa/NASA-3D-Resources)",
+      "prioridade": 4,
+      "tipo": "glb_3d",
+      "licenca": "Domínio Público NASA (Uso livre educacional/editorial/comercial; não implica endosso da NASA)",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 599,
+      "estilo_visual": "Réplicas científicas reais de sondas, telescópios (Hubble, JWST), foguetes (Saturn V, Apollo), rovers (Ingenuity, Curiosity) e asteroides",
+      "peso_poligonal": "Médio a Alto (3.000 a 100.000+ triângulos) — dizimar com --max-faces 700..1200",
+      "requer_api_key": false,
+      "repo_github": "nasa/NASA-3D-Resources",
+      "url_base_raw": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/",
+      "url_indice_arvore": "https://api.github.com/repos/nasa/NASA-3D-Resources/git/trees/master?recursive=1",
+      "observacao_tecnica": "Excelente para vídeos científicos e espaciais! Nosso importador baixa WebP/PNG embutidos no .glb, amostra cores reais (folha dourada, painéis azuis) e dizima com Vertex Clustering.",
+      "categorias_fortes": ["espaco", "satelites", "foguetes", "rovers", "asteroides", "ciencia"]
+    },
+    {
+      "id": "polyhaven",
+      "nome": "Poly Haven 3D Models API (api.polyhaven.com)",
+      "prioridade": 5,
+      "tipo": "gltf_3d",
+      "licenca": "CC0 1.0",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 522,
+      "estilo_visual": "Realista / props industriais, móveis, ferramentas, natureza, alimentos",
+      "peso_poligonal": "Alto (2.000 a 50.000+ triângulos) — usar LOD 1k + dizimação --max-faces 700..1000",
+      "requer_api_key": false,
+      "url_api_lista": "https://api.polyhaven.com/assets?t=models",
+      "url_api_arquivos": "https://api.polyhaven.com/files/{id}",
+      "observacao_tecnica": "Sempre enviar cabeçalho User-Agent e puxar a variante gltf['1k']['gltf']['url'] para baixar leve.",
+      "categorias_fortes": ["objetos", "mobilia", "ferramentas", "industria", "natureza", "alimentos"]
+    },
+    {
+      "id": "bootstrap_svg",
+      "nome": "Bootstrap Icons SVG -> Extrusão 3D (twbs/icons)",
+      "prioridade": 6,
+      "tipo": "svg_para_3d",
+      "licenca": "MIT",
+      "atribuicao_obrigatoria": false,
+      "quantidade_aprox": 2078,
+      "estilo_visual": "Silhuetas e ícones preenchidos limpos convertidos na hora para sólido 3D extrudado",
+      "peso_poligonal": "Ultra leve (50 a 400 faces)",
+      "requer_api_key": false,
+      "repo_github": "twbs/icons",
+      "url_base_raw": "https://raw.githubusercontent.com/twbs/icons/main/",
+      "url_indice_arvore": "https://api.github.com/repos/twbs/icons/git/trees/main?recursive=1",
+      "observacao_tecnica": "Preferir arquivos *-fill.svg por serem contornos fechados sólidos (melhores para extrusão 3D que ícones apenas de traço).",
+      "categorias_fortes": ["icones", "simbolos", "interface", "diagramas", "emblemas"]
+    }
+  ],
+  "fontes_secundarias_referencia": [
+    {
+      "id": "polypizza",
+      "nome": "Poly Pizza API (https://api.poly.pizza/v1.1)",
+      "quantidade_aprox": 10700,
+      "licenca": "Misto CC0 e CC-BY 4.0 (filtrar CC0 ou creditar autor quando CC-BY)",
+      "observacao": "Requer chave gratuita de conta em poly.pizza/settings/api (não embutida por padrão; usar se precisar de algo raríssimo ausente nas 6 fontes sem chave acima)."
+    },
+    {
+      "id": "smithsonian",
+      "nome": "Smithsonian Open Access 3D (https://3d.si.edu)",
+      "licenca": "CC0 1.0",
+      "observacao": "Escaneamentos de fósseis, artefatos históricos e espécimes em .glb/.obj (download direto pelo portal 3d.si.edu -> importar-glb)."
+    },
+    {
+      "id": "3dvalley_grab3d",
+      "nome": "3D Valley (3dvalley.com) & Grab3D (grab3d.com)",
+      "licenca": "CC0 1.0",
+      "observacao": "Portais web gratuitos com ~9.800+ e ~2.500+ .glb CC0 em escala métrica — baixar manualmente se necessário e rodar importar-glb."
+    }
+  ]
+}

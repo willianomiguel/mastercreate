@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create.workflow.json",
+    "sha256": "caac899e7b0c5490e2a8784abf8c20dd294feaddcbf050a9ed462dd4ebf79840",
+    "bytes": 5411
+  },
+  "artifact": {
+    "path": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create-pipeline.html",
+    "sha256": "ee4730124d39d025fb15cdf29b3458247f1810565051a599f45a5c3f3d378be2",
+    "bytes": 853493
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create-pipeline.finalize.json",
+    "summaryReceipt": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create-pipeline.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create-pipeline.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4582,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

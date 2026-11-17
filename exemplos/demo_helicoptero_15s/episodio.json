@@ -1,0 +1,76 @@
+{
+  "titulo": "A Física do Voo de um Helicóptero",
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 60,
+  "duracao_total": 15.0,
+  "voz": "pt-BR-AntonioNeural",
+  "voz_rate": "+12%",
+  "saida_mp4": "helicoptero_fisica_15s.mp4",
+  "rodape_padrao": "AERODINÂMICA ROTATIVA · GPU SKIA 4× MSAA (GTX 1660) + H264_NVENC @ 60FPS",
+  "cenas": [
+    {
+      "id": "ato01",
+      "ini": 0.0,
+      "fim": 5.0,
+      "tipo": "medidor_duplo",
+      "kicker": "ASAS GIRATÓRIAS · ATO 01",
+      "cor_acento": "#38bdf8",
+      "titulo": "PÁS CORTANDO O AR A 800 KM/H",
+      "fala": "As pás do helicóptero funcionam como asas giratórias que empurram toneladas de ar para baixo.",
+      "valor_de": 120,
+      "valor_para": 800,
+      "casas": 0,
+      "sufixo": " km/h",
+      "unidade": "VELOCIDADE NA PONTA DA PÁ",
+      "rotulo_medidor": "ROTOR PRINCIPAL",
+      "itens": [
+        { "rotulo": "SUSTENTAÇÃO VERTICAL", "titulo": "Vento Próprio Parado", "texto": "Diferente do avião, a asa gira rápido mesmo com a cabine imóvel.", "cor": "#38bdf8", "em": 0.30 },
+        { "rotulo": "PASSO COLETIVO", "titulo": "Ângulo das Pás Juntas", "texto": "Puxar a alavanca esquerda inclina todas as pás e faz subir reto.", "cor": "#22c55e", "em": 0.70 },
+        { "rotulo": "LIMITE DO SOM", "titulo": "Abaixo de Mach 0,9", "texto": "As pontas nunca podem ultrapassar a barreira do som em voo.", "cor": "#f59e0b", "em": 1.10 }
+      ]
+    },
+    {
+      "id": "ato02",
+      "ini": 5.0,
+      "fim": 10.2,
+      "tipo": "curva_fisica",
+      "kicker": "TERCEIRA LEI DE NEWTON · ATO 02",
+      "cor_acento": "#f59e0b",
+      "titulo": "POR QUE A CAUDA NÃO DEIXA GIRAR",
+      "fala": "Sem o rotor de cauda empurrando pro lado oposto, a cabine giraria sem controle no ar.",
+      "valor_de": 0,
+      "valor_para": 100,
+      "casas": 0,
+      "sufixo": " %",
+      "rotulo_medidor": "COMPENSAÇÃO DE TORQUE",
+      "texto_dir": "Os pedais nos pés do piloto mudam o passo da hélice traseira para travar o nariz na direção certa.",
+      "pontos": [[0.0, 0.88], [0.30, 0.62], [0.62, 0.28], [1.0, 0.14]],
+      "pinos": [
+        { "x": 0.18, "y": 0.72, "texto": "TORQUE DO MOTOR NA CABINE", "cor": "#ef4444", "em": 0.35 },
+        { "x": 0.68, "y": 0.22, "texto": "EMPUXO LATERAL NA CAUDA", "cor": "#22c55e", "em": 1.10 }
+      ],
+      "itens": [
+        { "rotulo": "AUTORROTAÇÃO", "titulo": "Pousa Mesmo Sem Motor", "texto": "Na pane, o ar subindo gira as pás livres e amortece o toque.", "cor": "#f59e0b", "em": 0.80 }
+      ]
+    },
+    {
+      "id": "ato03",
+      "ini": 10.2,
+      "fim": 15.0,
+      "tipo": "triade_impacto",
+      "kicker": "CONTROLE EM 360 GRAUS · ATO 03",
+      "cor_acento": "#22c55e",
+      "titulo": "COLETIVO, CÍCLICO E PEDAIS",
+      "fala": "Inclinando o disco do rotor com o cíclico, ele paira, recua ou dispara para frente.",
+      "badge": "VTOL",
+      "destaque_dir": "VOO PAIRADO COM PRECISÃO MILIMÉTRICA",
+      "texto_dir": "Mão direita inclina o disco, mão esquerda controla a subida e os pés seguram a cauda.",
+      "itens": [
+        { "valor": 450, "casas": 0, "sufixo": " RPM", "titulo": "Giro Constante", "texto": "A rotação fica fixa; o que muda de verdade é o ângulo da pá.", "cor": "#38bdf8", "em": 0.25 },
+        { "valor": 360, "casas": 0, "sufixo": "°", "titulo": "Liberdade Total", "texto": "Única aeronave que voa de lado, de ré ou trava parada no vento.", "cor": "#f59e0b", "em": 0.50 },
+        { "valor": 4, "casas": 0, "sufixo": " comandos", "titulo": "Coordenação Pura", "texto": "Mexer em um comando exige corrigir os outros ao mesmo tempo.", "cor": "#22c55e", "em": 0.75 }
+      ]
+    }
+  ]
+}

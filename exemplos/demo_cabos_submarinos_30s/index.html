@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Cabos Submarinos 30s — HyperFrames Baseline</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #061220; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .bg-base { position: absolute; inset: 0; background: #061220; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div class="bg-base" data-layout-ignore></div>
+
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="8" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="16" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="24" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+
+      <!-- Narração PT-BR (Track 2) -->
+      <audio id="voz-01" class="clip" src="assets/voz/ato01.wav" data-start="0.28" data-duration="6.36" data-track-index="2" data-volume="1.0"></audio>
+      <audio id="voz-02" class="clip" src="assets/voz/ato02.wav" data-start="8.34" data-duration="6.87" data-track-index="2" data-volume="1.0"></audio>
+      <audio id="voz-03" class="clip" src="assets/voz/ato03.wav" data-start="16.34" data-duration="6.33" data-track-index="2" data-volume="1.0"></audio>
+      <audio id="voz-04" class="clip" src="assets/voz/ato04.wav" data-start="24.28" data-duration="4.60" data-track-index="2" data-volume="1.0"></audio>
+
+      <!-- Trilha BGM ducked sob a voz (Track 3) -->
+      <audio id="bgm" class="clip" src="assets/audio/bgm_abyss_30s.wav" data-start="0" data-duration="30" data-track-index="3" data-volume="0.22" data-fade-in="0.5" data-fade-out="1.4"></audio>
+
+      <!-- SFX Transições (Track 4) -->
+      <audio id="sfx-w1" class="clip" src="assets/audio/sfx_whoosh.wav" data-start="7.65" data-duration="0.55" data-track-index="4" data-volume="0.38"></audio>
+      <audio id="sfx-h1" class="clip" src="assets/audio/sfx_sub_hit.wav" data-start="8.90" data-duration="1.10" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-w2" class="clip" src="assets/audio/sfx_whoosh.wav" data-start="15.65" data-duration="0.55" data-track-index="4" data-volume="0.38"></audio>
+      <audio id="sfx-h2" class="clip" src="assets/audio/sfx_sub_hit.wav" data-start="24.02" data-duration="1.10" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- SFX Micro-eventos sincronizados com os Lotties (Track 5) -->
+      <audio id="sfx-p1" class="clip" src="assets/audio/sfx_laser_pop.wav" data-start="0.88" data-duration="0.32" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-p2" class="clip" src="assets/audio/sfx_laser_pop.wav" data-start="9.15" data-duration="0.32" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-weld" class="clip" src="assets/audio/sfx_weld_spark.wav" data-start="18.65" data-duration="0.65" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-sonar" class="clip" src="assets/audio/sfx_sonar_ping.wav" data-start="20.48" data-duration="0.90" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-seal" class="clip" src="assets/audio/sfx_laser_pop.wav" data-start="24.95" data-duration="0.32" data-track-index="5" data-volume="0.32"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

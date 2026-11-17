@@ -1,0 +1,12 @@
+bin/
+obj/
+*.mp4
+*.wav
+*.mp3
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.png
+*.ttf
+node_modules/

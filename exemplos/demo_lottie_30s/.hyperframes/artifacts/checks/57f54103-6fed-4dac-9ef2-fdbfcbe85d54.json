@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 30,
+    "samples": [
+      1.667,
+      5,
+      8.333,
+      11.667,
+      15,
+      18.333,
+      21.667,
+      25,
+      28.333
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.87:1; WCAG AA requires 3:1.",
+        "text": "BAR",
+        "fg": "rgb(56,189,248)",
+        "bg": "rgb(217,84,30)",
+        "ratio": 1.87,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(17,58,76)",
+        "large": true,
+        "selector": "#s02-hero-unit",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 1527.3125,
+          "y": 296,
+          "width": 86.203125,
+          "height": 42
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.7:1; WCAG AA requires 3:1.",
+        "text": "Pressão empurrando água pela falha.",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(217,84,30)",
+        "ratio": 2.7,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(52,54,57)",
+        "large": true,
+        "selector": "#s02-hero-desc",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 1210,
+          "y": 382,
+          "width": 518,
+          "height": 36.390625
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.56:1; WCAG AA requires 3:1.",
+        "text": "4× MAIS",
+        "fg": "rgb(255,123,58)",
+        "bg": "rgb(217,84,30)",
+        "ratio": 1.56,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(86,41,20)",
+        "large": true,
+        "selector": "#s02-sec-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 1210,
+          "y": 483.390625,
+          "width": 518,
+          "height": 68
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.7:1; WCAG AA requires 3:1.",
+        "text": "Água presa nas rochas do manto.",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(217,84,30)",
+        "ratio": 2.7,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(52,54,57)",
+        "large": true,
+        "selector": "#s02-sec-desc",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 1210,
+          "y": 563.390625,
+          "width": 518,
+          "height": 36.390625
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.667,
+      8.333,
+      15,
+      21.667,
+      28.333
+    ],
+    "checked": 32,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Compatível com lottie-web SVG e auditado pelas nossas Por...\" (10 words) is on screen 2.50 s (±0.01 s), under the 2.63 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Compatível com lottie-web SVG e auditado pelas nossas Portas.",
+        "selector": "#s04-sub-head",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04.html",
+        "bbox": {
+          "x": 396,
+          "y": 314.16,
+          "width": 849.44,
+          "height": 34
+        },
+        "time": 27.508,
+        "words": 10,
+        "seconds": 2.496,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 27.25,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 27.375,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 27.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.625,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 27.75,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 27.875,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 28,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 34
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

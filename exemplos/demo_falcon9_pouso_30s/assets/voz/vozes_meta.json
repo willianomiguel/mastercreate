@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ato01",
+    "start_s": 0.26,
+    "dur_s": 6.609,
+    "end_s": 6.869,
+    "text": "Imagine um prédio de quatorze andares caindo do espaço a cinco mil quilômetros por hora e guiando o próprio corpo com aletas de titânio."
+  },
+  {
+    "id": "ato02",
+    "start_s": 8.32,
+    "dur_s": 6.931,
+    "end_s": 15.251,
+    "text": "Como o motor é forte demais para pairar no ar, o computador espera o último segundo para frear e zerar a velocidade exatamente no chão."
+  },
+  {
+    "id": "ato03",
+    "start_s": 16.32,
+    "dur_s": 6.541,
+    "end_s": 22.861,
+    "text": "No meio do oceano agitado, quatro pernas de carbono se abrem em segundos e cravam o pouso no centro de um barco autônomo."
+  },
+  {
+    "id": "ato04",
+    "start_s": 24.26,
+    "dur_s": 4.77,
+    "end_s": 29.03,
+    "text": "Reutilizar o mesmo foguete dezenas de vezes derrubou em dez vezes o custo de ir ao espaço."
+  }
+]

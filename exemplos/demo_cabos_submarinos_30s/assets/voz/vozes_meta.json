@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ato01",
+    "start_s": 0.28,
+    "dur_s": 6.358,
+    "end_s": 6.638,
+    "text": "Quase todo mundo acha que a internet vem do espaço, mas noventa e nove por cento dos dados cruzam o fundo escuro do oceano."
+  },
+  {
+    "id": "ato02",
+    "start_s": 8.34,
+    "dur_s": 6.867,
+    "end_s": 15.207,
+    "text": "A oito mil metros de profundidade, um cabo fino como mangueira usa aço e cobre para proteger fios de vidro da espessura de um cabelo."
+  },
+  {
+    "id": "ato03",
+    "start_s": 16.34,
+    "dur_s": 6.335,
+    "end_s": 22.675,
+    "text": "Quando uma âncora ou até um tubarão curioso danifica a linha, robôs submarinos pescam o cabo no escuro para soldar a fibra."
+  },
+  {
+    "id": "ato04",
+    "start_s": 24.28,
+    "dur_s": 4.602,
+    "end_s": 28.882,
+    "text": "São quase um milhão e meio de quilômetros conectando os continentes na velocidade da luz."
+  }
+]

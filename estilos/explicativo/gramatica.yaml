@@ -1,0 +1,83 @@
+# Gramática do estilo explicativo científico
+# Ficha autônoma da MASTER CREATE. Regras completas, portas e o que não copiar: GRAMATICA.md, nesta pasta.
+formato: master-create/gramatica
+versao: 2
+descricao: >-
+  Explicativo científico sem rosto, régua "Por que o oceano não ESCOA para dentro da Terra?"
+  (O Mundo e Tudo ao Redor, 15 min 41 s), medido em 2026-11-10 (legenda inteira + 118 quadros)
+  e calibrado em produção no x0001 v2 (2026-11-11).
+ritmo:
+  ppm_medido_regua: 165
+  ppm_alvo: 180
+  ppm_min: 165
+  ppm_max: 195
+  fatos_por_minuto_min: 2
+  texto: >-
+    Na régua humana foram medidos 165 ppm (abertura a 200 ppm), mas em voz sintética 168 ppm
+    soou arrastado; por decisão aprovada no x0001 v2, a produção roda a ~180 palavras/min
+    (janela da porta: 165 a 195 ppm). Ideia nova na tela a cada 5 a 15 s com título curto.
+    Toda cena tem movimento interno que ocupa área (peça entrando na palavra, fluxo vivo,
+    globo girando com marcadores) + câmera com intenção nos beats. Proibido zoom lento
+    contínuo em diagrama parado e proibido fade lento sem causa.
+  plano_min_s: 4
+  plano_max_s: 15
+  visao_geral_a_cada: 6
+musica:
+  regime: faixa_unica_continua
+  voz_lufs: -16
+  musica_lufs: -33
+  regra: >-
+    Uma única trilha contínua do começo ao fim (com loop limpo em vídeos longos via mix.py),
+    energia subindo devagar e baixando antes de revelações. Proibido emendar várias faixas
+    ou criar tensão do nada.
+tom: >-
+  Professor curioso contando uma história de descoberta para um amigo. Segunda pessoa
+  (quem assiste está na cena), frases curtas (≤ 32 palavras), firme e claro, com pontes
+  causais explícitas entre blocos ("só que", "por causa disso", "o problema é que"),
+  sem muleta de IA e sem palavra de redação.
+mistura:
+  - formato: palco 3D Pinhole (ShowhowEngine.cs / comparacao_3d / queda_impacto_3d) e diagrama em corte
+    peso: 45
+    quando: PADRAO sempre que envolver escala, volume, massa, fisica, camadas, fluxo ou comparacao (proibido 2D chapado quando 3D couber)
+  - formato: globo 3D WebGL ou mapa de satélite
+    peso: 30
+    quando: lugar citado, mudança de escala geográfica ou volta ao quadro geral
+  - formato: foto ou vídeo real de arquivo com licença (get-brolls, curtos e longos)
+    peso: 15
+    quando: pessoa, máquina, objeto, lugar ou acontecimento real citado na fala
+  - formato: tela de telemetria, curva X/Y ou pergunta
+    peso: 10
+    quando: curva 2D temporal, número-chave ou pergunta central
+estrutura:
+  descricao: >-
+    Abre com algo do dia a dia que todo mundo já viu e um paradoxo na segunda frase; faz as
+    perguntas centrais em voz alta nos primeiros 20 s, planta um laço aberto que só fecha nos
+    últimos 90 s e responde cada pergunta anunciando a resposta ("Lembra da segunda pergunta?
+    Essa é a resposta."). Cada bloco nasce da complicação deixada pelo bloco anterior, desce
+    um nível de escala e termina numa objeção ou problema novo.
+  etapas:
+    - gancho do dia a dia e paradoxo em 2 frases
+    - duas ou três perguntas em voz alta, promessa da revelação e laço aberto
+    - resposta curta à primeira pergunta com dado surpreendente
+    - cena histórica nos primeiros 60 s com data, lugar e nome conhecido
+    - mudança de escala com analogia física do dia a dia
+    - mecanismo explicado voltando à imagem do gancho
+    - exemplos reais com pelo menos uma âncora brasileira a cada 3–4 min
+    - objeção nova a cada ≤ 2 min ("só que tem o peso...", "e isso cria um problema")
+    - descoberta medida que muda o número e responde à segunda pergunta
+    - problema novo que essa resposta cria
+    - descoberta improvável que resolve o problema
+    - resposta à terceira pergunta fechando o ciclo
+    - o que acontece quando a engrenagem para, fechando o laço aberto da abertura
+    - imagem pessoal para quem assiste e pergunta aberta para os comentários
+regras_direcao:
+  - Padrao 3D Pinhole obrigatorio: sempre que a cena mostrar escala, comparacao, volume, peso, impacto ou mecanica espacial, use projecao 3D real (ShowhowEngine.cs / comparacao_3d / queda_impacto_3d) com piso em perspectiva, sombra de contato, camera orbital Catmull-Rom e sincronia na palavra (Cue), proibindo barras/caixas 2D chapadas.
+  - Toda cena tem um título de 3 a 6 palavras em caixa alta, branco, sem caixa atrás, no topo dentro da área segura.
+  - Número e impacto físico batem na tela no frame exato da palavra falada (Cue dentro da janela da cena), com unidade e comparação.
+  - Use de 6 a 10 cenários-base no vídeo inteiro; cada um volta e ganha uma peça nova a cada ideia.
+  - O globo 3D contínuo (WebGL) é a casa geográfica do vídeo; volte a ele a cada ≤ 6 cenas quando a escala ou o lugar mudar, com fallback procedural se faltar textura.
+  - Lugar real citado aparece no globo/mapa com nome escrito; algo real citado na fala usa foto ou vídeo licenciado do get-brolls (curtos ou longos). Sem licença clara, vira palco 3D/diagrama.
+  - Toda cena exige movimento interno que ocupe área + câmera orbital/intencional nos beats (auditado por porta_movimento.py em portas.py); zoom lento contínuo em diagrama estático é proibido.
+  - Transição tem causa espacial/visual (handover Catmull-Rom contínuo, wipe rápido ou crossfade curto de 0.28 s); corte seco só em revelação e zero palco vazio entre cenas.
+  - Azul (#1f5d8c) é água e frio; laranja (#d9541e) é magma e calor. Nunca troque o sentido das cores.
+  - Sem personagem, sem rosto desenhado e sem gente realista gerada por IA.

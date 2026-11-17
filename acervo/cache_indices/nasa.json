@@ -1,0 +1,2572 @@
+[
+  {
+    "fonte": "nasa",
+    "id": "3D Models/1999 RQ36 asteroid/1999 RQ36 asteroid.glb",
+    "nome": "1999 RQ36 asteroid",
+    "pack": "1999 RQ36 asteroid",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/1999%20RQ36%20asteroid/1999%20RQ36%20asteroid.glb",
+    "tags": "nasa space ciencia 1999 RQ36 asteroid 1999 RQ36 asteroid"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/70-meter Dish/70 meter dish.glb",
+    "nome": "70 meter dish",
+    "pack": "70-meter Dish",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/70-meter%20Dish/70%20meter%20dish.glb",
+    "tags": "nasa space ciencia 70 meter Dish 70 meter dish"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A)/Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A).glb",
+    "nome": "Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A)",
+    "pack": "Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Active%20Cavity%20Irradiance%20Monitor%20Satellite%20(AcrimSAT)%20(A)/Active%20Cavity%20Irradiance%20Monitor%20Satellite%20(AcrimSAT)%20(A).glb",
+    "tags": "nasa space ciencia Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A) Active Cavity Irradiance Monitor Satellite (AcrimSAT) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B)/Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B).glb",
+    "nome": "Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B)",
+    "pack": "Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Active%20Cavity%20Irradiance%20Monitor%20Satellite%20(AcrimSAT)%20(B)/Active%20Cavity%20Irradiance%20Monitor%20Satellite%20(AcrimSAT)%20(B).glb",
+    "tags": "nasa space ciencia Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B) Active Cavity Irradiance Monitor Satellite (AcrimSAT) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Advanced Composition Explorer/Advanced Composition Explorer.glb",
+    "nome": "Advanced Composition Explorer",
+    "pack": "Advanced Composition Explorer",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Advanced%20Composition%20Explorer/Advanced%20Composition%20Explorer.glb",
+    "tags": "nasa space ciencia Advanced Composition Explorer Advanced Composition Explorer"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Advanced Crew Escape Suit/Advanced Crew Escape Suit.glb",
+    "nome": "Advanced Crew Escape Suit",
+    "pack": "Advanced Crew Escape Suit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Advanced%20Crew%20Escape%20Suit/Advanced%20Crew%20Escape%20Suit.glb",
+    "tags": "nasa space ciencia Advanced Crew Escape Suit Advanced Crew Escape Suit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Advanced Technology Large-Aperture Space Telescope (ATLAST)/Advanced Technology Large-Aperture Space Telescope (ATLAST).glb",
+    "nome": "Advanced Technology Large-Aperture Space Telescope (ATLAST)",
+    "pack": "Advanced Technology Large-Aperture Space Telescope (ATLAST)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Advanced%20Technology%20Large-Aperture%20Space%20Telescope%20(ATLAST)/Advanced%20Technology%20Large-Aperture%20Space%20Telescope%20(ATLAST).glb",
+    "tags": "nasa space ciencia Advanced Technology Large Aperture Space Telescope (ATLAST) Advanced Technology Large Aperture Space Telescope (ATLAST)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aeronomy of Ice in the Mesosphere/Aeronomy of Ice in the Mesosphere.glb",
+    "nome": "Aeronomy of Ice in the Mesosphere",
+    "pack": "Aeronomy of Ice in the Mesosphere",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aeronomy%20of%20Ice%20in%20the%20Mesosphere/Aeronomy%20of%20Ice%20in%20the%20Mesosphere.glb",
+    "tags": "nasa space ciencia Aeronomy of Ice in the Mesosphere Aeronomy of Ice in the Mesosphere"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Agena Target Vehicle/Agena Target Vehicle.glb",
+    "nome": "Agena Target Vehicle",
+    "pack": "Agena Target Vehicle",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Agena%20Target%20Vehicle/Agena%20Target%20Vehicle.glb",
+    "tags": "nasa space ciencia Agena Target Vehicle Agena Target Vehicle"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Apollo Lunar Module/Apollo Lunar Module.glb",
+    "nome": "Apollo Lunar Module",
+    "pack": "Apollo Lunar Module",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb",
+    "tags": "nasa space ciencia Apollo Lunar Module Apollo Lunar Module"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Apollo Soyuz/Apollo Soyuz.glb",
+    "nome": "Apollo Soyuz",
+    "pack": "Apollo Soyuz",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Soyuz/Apollo%20Soyuz.glb",
+    "tags": "nasa space ciencia Apollo Soyuz Apollo Soyuz"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aqua (A)/Aqua (A).glb",
+    "nome": "Aqua (A)",
+    "pack": "Aqua (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aqua%20(A)/Aqua%20(A).glb",
+    "tags": "nasa space ciencia Aqua (A) Aqua (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aqua (B)/Aqua (B).glb",
+    "nome": "Aqua (B)",
+    "pack": "Aqua (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aqua%20(B)/Aqua%20(B).glb",
+    "tags": "nasa space ciencia Aqua (B) Aqua (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aqua (C)/Aqua (C).glb",
+    "nome": "Aqua (C)",
+    "pack": "Aqua (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aqua%20(C)/Aqua%20(C).glb",
+    "tags": "nasa space ciencia Aqua (C) Aqua (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aquarius (A)/Aquarius (A).glb",
+    "nome": "Aquarius (A)",
+    "pack": "Aquarius (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aquarius%20(A)/Aquarius%20(A).glb",
+    "tags": "nasa space ciencia Aquarius (A) Aquarius (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aquarius (B)/Aquarius (B) (compact).glb",
+    "nome": "Aquarius (B) (compact)",
+    "pack": "Aquarius (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aquarius%20(B)/Aquarius%20(B)%20(compact).glb",
+    "tags": "nasa space ciencia Aquarius (B) Aquarius (B) (compact)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aquarius (B)/Aquarius (B) (unfurled).glb",
+    "nome": "Aquarius (B) (unfurled)",
+    "pack": "Aquarius (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aquarius%20(B)/Aquarius%20(B)%20(unfurled).glb",
+    "tags": "nasa space ciencia Aquarius (B) Aquarius (B) (unfurled)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ares 1 (A)/Ares 1 (A).glb",
+    "nome": "Ares 1 (A)",
+    "pack": "Ares 1 (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ares%201%20(A)/Ares%201%20(A).glb",
+    "tags": "nasa space ciencia Ares 1 (A) Ares 1 (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ares 1 (B)/Ares 1 (B).glb",
+    "nome": "Ares 1 (B)",
+    "pack": "Ares 1 (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ares%201%20(B)/Ares%201%20(B).glb",
+    "tags": "nasa space ciencia Ares 1 (B) Ares 1 (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Argo/Argo.glb",
+    "nome": "Argo",
+    "pack": "Argo",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Argo/Argo.glb",
+    "tags": "nasa space ciencia Argo Argo"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Astronaut Glove/Astronaut Glove.glb",
+    "nome": "Astronaut Glove",
+    "pack": "Astronaut Glove",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Astronaut%20Glove/Astronaut%20Glove.glb",
+    "tags": "nasa space ciencia Astronaut Glove Astronaut Glove"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Astronaut/Astronaut.glb",
+    "nome": "Astronaut",
+    "pack": "Astronaut",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Astronaut/Astronaut.glb",
+    "tags": "nasa space ciencia Astronaut Astronaut"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Atlas 6 (Friendship 7)/Atlas 6 (Friendship 7).glb",
+    "nome": "Atlas 6 (Friendship 7)",
+    "pack": "Atlas 6 (Friendship 7)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Atlas%206%20(Friendship%207)/Atlas%206%20(Friendship%207).glb",
+    "tags": "nasa space ciencia Atlas 6 (Friendship 7) Atlas 6 (Friendship 7)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Atlas 7 (Aurora 7)/Atlas 7 (Aurora 7).glb",
+    "nome": "Atlas 7 (Aurora 7)",
+    "pack": "Atlas 7 (Aurora 7)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Atlas%207%20(Aurora%207)/Atlas%207%20(Aurora%207).glb",
+    "tags": "nasa space ciencia Atlas 7 (Aurora 7) Atlas 7 (Aurora 7)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Atlas 9 (Faith 7)/Atlas 9 (Faith 7).glb",
+    "nome": "Atlas 9 (Faith 7)",
+    "pack": "Atlas 9 (Faith 7)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Atlas%209%20(Faith%207)/Atlas%209%20(Faith%207).glb",
+    "tags": "nasa space ciencia Atlas 9 (Faith 7) Atlas 9 (Faith 7)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Atmosphere-Space Transition Region Explorer (ASTRE)/Atmosphere-Space Transition Region Explorer (ASTRE).glb",
+    "nome": "Atmosphere-Space Transition Region Explorer (ASTRE)",
+    "pack": "Atmosphere-Space Transition Region Explorer (ASTRE)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Atmosphere-Space%20Transition%20Region%20Explorer%20(ASTRE)/Atmosphere-Space%20Transition%20Region%20Explorer%20(ASTRE).glb",
+    "tags": "nasa space ciencia Atmosphere Space Transition Region Explorer (ASTRE) Atmosphere Space Transition Region Explorer (ASTRE)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aura (A)/Aura (A).glb",
+    "nome": "Aura (A)",
+    "pack": "Aura (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aura%20(A)/Aura%20(A).glb",
+    "tags": "nasa space ciencia Aura (A) Aura (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aura (B)/Aura (B).glb",
+    "nome": "Aura (B)",
+    "pack": "Aura (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aura%20(B)/Aura%20(B).glb",
+    "tags": "nasa space ciencia Aura (B) Aura (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aura (C)/Aura (C).glb",
+    "nome": "Aura (C)",
+    "pack": "Aura (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aura%20(C)/Aura%20(C).glb",
+    "tags": "nasa space ciencia Aura (C) Aura (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Aura (D)/Aura (D).glb",
+    "nome": "Aura (D)",
+    "pack": "Aura (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Aura%20(D)/Aura%20(D).glb",
+    "tags": "nasa space ciencia Aura (D) Aura (D)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/BP Tauri/BP Tauri.glb",
+    "nome": "BP Tauri",
+    "pack": "BP Tauri",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/BP%20Tauri/BP%20Tauri.glb",
+    "tags": "nasa space ciencia BP Tauri BP Tauri"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Base Station/Base Station.glb",
+    "nome": "Base Station",
+    "pack": "Base Station",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Base%20Station/Base%20Station.glb",
+    "tags": "nasa space ciencia Base Station Base Station"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ben Franklin/Ben Franklin.glb",
+    "nome": "Ben Franklin",
+    "pack": "Ben Franklin",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ben%20Franklin/Ben%20Franklin.glb",
+    "tags": "nasa space ciencia Ben Franklin Ben Franklin"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassini Assembly/Cassini Assembly.glb",
+    "nome": "Cassini Assembly",
+    "pack": "Cassini Assembly",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini%20Assembly/Cassini%20Assembly.glb",
+    "tags": "nasa space ciencia Cassini Assembly Cassini Assembly"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassini-Huygens (A)/Cassini-Huygens (A) (without Cassini).glb",
+    "nome": "Cassini-Huygens (A) (without Cassini)",
+    "pack": "Cassini-Huygens (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini-Huygens%20(A)/Cassini-Huygens%20(A)%20(without%20Cassini).glb",
+    "tags": "nasa space ciencia Cassini Huygens (A) Cassini Huygens (A) (without Cassini)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassini-Huygens (A)/Cassini-Huygens (A) (without Hyugens).glb",
+    "nome": "Cassini-Huygens (A) (without Hyugens)",
+    "pack": "Cassini-Huygens (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini-Huygens%20(A)/Cassini-Huygens%20(A)%20(without%20Hyugens).glb",
+    "tags": "nasa space ciencia Cassini Huygens (A) Cassini Huygens (A) (without Hyugens)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassini-Huygens (A)/Cassini-Huygens (A).glb",
+    "nome": "Cassini-Huygens (A)",
+    "pack": "Cassini-Huygens (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini-Huygens%20(A)/Cassini-Huygens%20(A).glb",
+    "tags": "nasa space ciencia Cassini Huygens (A) Cassini Huygens (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassini-Huygens (B)/Cassini-Huygens (B).glb",
+    "nome": "Cassini-Huygens (B)",
+    "pack": "Cassini-Huygens (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassini-Huygens%20(B)/Cassini-Huygens%20(B).glb",
+    "tags": "nasa space ciencia Cassini Huygens (B) Cassini Huygens (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassiopeia A Supernova (B) (2023)/Cassiopeia A Supernova (B) (2023).glb",
+    "nome": "Cassiopeia A Supernova (B) (2023)",
+    "pack": "Cassiopeia A Supernova (B) (2023)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassiopeia%20A%20Supernova%20(B)%20(2023)/Cassiopeia%20A%20Supernova%20(B)%20(2023).glb",
+    "tags": "nasa space ciencia Cassiopeia A Supernova (B) (2023) Cassiopeia A Supernova (B) (2023)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassiopeia A Supernova (C) (2025)/Cassiopeia A Supernova (C) (2025).glb",
+    "nome": "Cassiopeia A Supernova (C) (2025)",
+    "pack": "Cassiopeia A Supernova (C) (2025)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassiopeia%20A%20Supernova%20(C)%20(2025)/Cassiopeia%20A%20Supernova%20(C)%20(2025).glb",
+    "tags": "nasa space ciencia Cassiopeia A Supernova (C) (2025) Cassiopeia A Supernova (C) (2025)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cassiopeia A Supernova/Cassiopeia A Supernova.glb",
+    "nome": "Cassiopeia A Supernova",
+    "pack": "Cassiopeia A Supernova",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassiopeia%20A%20Supernova/Cassiopeia%20A%20Supernova.glb",
+    "tags": "nasa space ciencia Cassiopeia A Supernova Cassiopeia A Supernova"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Chandra X-ray Observatory/Chandra X-ray Observatory.glb",
+    "nome": "Chandra X-ray Observatory",
+    "pack": "Chandra X-ray Observatory",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Chandra%20X-ray%20Observatory/Chandra%20X-ray%20Observatory.glb",
+    "tags": "nasa space ciencia Chandra X ray Observatory Chandra X ray Observatory"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Clementine/Clementine.glb",
+    "nome": "Clementine",
+    "pack": "Clementine",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Clementine/Clementine.glb",
+    "tags": "nasa space ciencia Clementine Clementine"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cloud-Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO)/Cloud-Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO).glb",
+    "nome": "Cloud-Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO)",
+    "pack": "Cloud-Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cloud-Aerosol%20Lidar%20and%20Infrared%20Pathfinder%20Satellite%20(CALIPSO)/Cloud-Aerosol%20Lidar%20and%20Infrared%20Pathfinder%20Satellite%20(CALIPSO).glb",
+    "tags": "nasa space ciencia Cloud Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO) Cloud Aerosol Lidar and Infrared Pathfinder Satellite (CALIPSO)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CloudSat (A)/CloudSat (A).glb",
+    "nome": "CloudSat (A)",
+    "pack": "CloudSat (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CloudSat%20(A)/CloudSat%20(A).glb",
+    "tags": "nasa space ciencia CloudSat (A) CloudSat (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CloudSat (B)/CloudSat (B).glb",
+    "nome": "CloudSat (B)",
+    "pack": "CloudSat (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CloudSat%20(B)/CloudSat%20(B).glb",
+    "tags": "nasa space ciencia CloudSat (B) CloudSat (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CloudSat (C)/CloudSat (C).glb",
+    "nome": "CloudSat (C)",
+    "pack": "CloudSat (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CloudSat%20(C)/CloudSat%20(C).glb",
+    "tags": "nasa space ciencia CloudSat (C) CloudSat (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cluster II/Cluster II.glb",
+    "nome": "Cluster II",
+    "pack": "Cluster II",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cluster%20II/Cluster%20II.glb",
+    "tags": "nasa space ciencia Cluster II Cluster II"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cluster/Cluster.glb",
+    "nome": "Cluster",
+    "pack": "Cluster",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cluster/Cluster.glb",
+    "tags": "nasa space ciencia Cluster Cluster"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Communication and Navigation Outage Forecast System (CNOFS)/Communication and Navigation Outage Forecast System (CNOFS).glb",
+    "nome": "Communication and Navigation Outage Forecast System (CNOFS)",
+    "pack": "Communication and Navigation Outage Forecast System (CNOFS)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Communication%20and%20Navigation%20Outage%20Forecast%20System%20(CNOFS)/Communication%20and%20Navigation%20Outage%20Forecast%20System%20(CNOFS).glb",
+    "tags": "nasa space ciencia Communication and Navigation Outage Forecast System (CNOFS) Communication and Navigation Outage Forecast System (CNOFS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Constellation-X/Constellation-X.glb",
+    "nome": "Constellation-X",
+    "pack": "Constellation-X",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Constellation-X/Constellation-X.glb",
+    "tags": "nasa space ciencia Constellation X Constellation X"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cosmic Origins Spectrograph/Cosmic Origins Spectrograph.glb",
+    "nome": "Cosmic Origins Spectrograph",
+    "pack": "Cosmic Origins Spectrograph",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cosmic%20Origins%20Spectrograph/Cosmic%20Origins%20Spectrograph.glb",
+    "tags": "nasa space ciencia Cosmic Origins Spectrograph Cosmic Origins Spectrograph"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Crawler/Crawler.glb",
+    "nome": "Crawler",
+    "pack": "Crawler",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Crawler/Crawler.glb",
+    "tags": "nasa space ciencia Crawler Crawler"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Crew Lock Bag/Crew Lock Bag.glb",
+    "nome": "Crew Lock Bag",
+    "pack": "Crew Lock Bag",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Crew%20Lock%20Bag/Crew%20Lock%20Bag.glb",
+    "tags": "nasa space ciencia Crew Lock Bag Crew Lock Bag"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CubeSat - 1 RU Generic/CubeSat - 1 RU Generic.glb",
+    "nome": "CubeSat - 1 RU Generic",
+    "pack": "CubeSat - 1 RU Generic",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CubeSat%20-%201%20RU%20Generic/CubeSat%20-%201%20RU%20Generic.glb",
+    "tags": "nasa space ciencia CubeSat   1 RU Generic CubeSat   1 RU Generic"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CubeSat - 2 RU Generic/CubeSat - 2 RU Generic.glb",
+    "nome": "CubeSat - 2 RU Generic",
+    "pack": "CubeSat - 2 RU Generic",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CubeSat%20-%202%20RU%20Generic/CubeSat%20-%202%20RU%20Generic.glb",
+    "tags": "nasa space ciencia CubeSat   2 RU Generic CubeSat   2 RU Generic"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CubeSat - ICECube/CubeSat - ICECube.glb",
+    "nome": "CubeSat - ICECube",
+    "pack": "CubeSat - ICECube",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CubeSat%20-%20ICECube/CubeSat%20-%20ICECube.glb",
+    "tags": "nasa space ciencia CubeSat   ICECube CubeSat   ICECube"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/CubeSat - MiRaTa/CubeSat - MiRaTa.glb",
+    "nome": "CubeSat - MiRaTa",
+    "pack": "CubeSat - MiRaTa",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/CubeSat%20-%20MiRaTa/CubeSat%20-%20MiRaTa.glb",
+    "tags": "nasa space ciencia CubeSat   MiRaTa CubeSat   MiRaTa"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cyclone Global Navigation Satellite System (CYGNSS)/Cyclone Global Navigation Satellite System (CYGNSS).glb",
+    "nome": "Cyclone Global Navigation Satellite System (CYGNSS)",
+    "pack": "Cyclone Global Navigation Satellite System (CYGNSS)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cyclone%20Global%20Navigation%20Satellite%20System%20(CYGNSS)/Cyclone%20Global%20Navigation%20Satellite%20System%20(CYGNSS).glb",
+    "tags": "nasa space ciencia Cyclone Global Navigation Satellite System (CYGNSS) Cyclone Global Navigation Satellite System (CYGNSS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Cygnus Loop Supernova/Cygnus Loop Supernova.glb",
+    "nome": "Cygnus Loop Supernova",
+    "pack": "Cygnus Loop Supernova",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cygnus%20Loop%20Supernova/Cygnus%20Loop%20Supernova.glb",
+    "tags": "nasa space ciencia Cygnus Loop Supernova Cygnus Loop Supernova"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Dawn/Dawn.glb",
+    "nome": "Dawn",
+    "pack": "Dawn",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Dawn/Dawn.glb",
+    "tags": "nasa space ciencia Dawn Dawn"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Impact (EPOXI)/Deep Impact.glb",
+    "nome": "Deep Impact",
+    "pack": "Deep Impact (EPOXI)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Impact%20(EPOXI)/Deep%20Impact.glb",
+    "tags": "nasa space ciencia Deep Impact (EPOXI) Deep Impact"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Impact (EPOXI)/EPOXI (without impactor).glb",
+    "nome": "EPOXI (without impactor)",
+    "pack": "Deep Impact (EPOXI)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Impact%20(EPOXI)/EPOXI%20(without%20impactor).glb",
+    "tags": "nasa space ciencia Deep Impact (EPOXI) EPOXI (without impactor)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Impact (EPOXI)/EPOXI.glb",
+    "nome": "EPOXI",
+    "pack": "Deep Impact (EPOXI)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Impact%20(EPOXI)/EPOXI.glb",
+    "tags": "nasa space ciencia Deep Impact (EPOXI) EPOXI"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Space 1/Deep Space 1.glb",
+    "nome": "Deep Space 1",
+    "pack": "Deep Space 1",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Space%201/Deep%20Space%201.glb",
+    "tags": "nasa space ciencia Deep Space 1 Deep Space 1"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Space Climate Observatory (DSCOVR) (Triana)/Deep Space Climate Observatory (DSCOVR) (Triana).glb",
+    "nome": "Deep Space Climate Observatory (DSCOVR) (Triana)",
+    "pack": "Deep Space Climate Observatory (DSCOVR) (Triana)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Space%20Climate%20Observatory%20(DSCOVR)%20(Triana)/Deep%20Space%20Climate%20Observatory%20(DSCOVR)%20(Triana).glb",
+    "tags": "nasa space ciencia Deep Space Climate Observatory (DSCOVR) (Triana) Deep Space Climate Observatory (DSCOVR) (Triana)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Space Network 34-meter/Deep Space Network 34-meter.glb",
+    "nome": "Deep Space Network 34-meter",
+    "pack": "Deep Space Network 34-meter",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Space%20Network%2034-meter/Deep%20Space%20Network%2034-meter.glb",
+    "tags": "nasa space ciencia Deep Space Network 34 meter Deep Space Network 34 meter"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deep Space Network 70-meter/Deep Space Network 70-meter.glb",
+    "nome": "Deep Space Network 70-meter",
+    "pack": "Deep Space Network 70-meter",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deep%20Space%20Network%2070-meter/Deep%20Space%20Network%2070-meter.glb",
+    "tags": "nasa space ciencia Deep Space Network 70 meter Deep Space Network 70 meter"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI)/Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI).glb",
+    "nome": "Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI)",
+    "pack": "Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Deformation,%20Ecosystem%20Structure,%20and%20Dynamics%20of%20Ice%20(DESDynI)/Deformation,%20Ecosystem%20Structure,%20and%20Dynamics%20of%20Ice%20(DESDynI).glb",
+    "tags": "nasa space ciencia Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI) Deformation, Ecosystem Structure, and Dynamics of Ice (DESDynI)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/ESAS Crew Module/ESAS Crew Module.glb",
+    "nome": "ESAS Crew Module",
+    "pack": "ESAS Crew Module",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/ESAS%20Crew%20Module/ESAS%20Crew%20Module.glb",
+    "tags": "nasa space ciencia ESAS Crew Module ESAS Crew Module"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Earth Observing-1 (EO-1)/Earth Observing-1 (EO-1).glb",
+    "nome": "Earth Observing-1 (EO-1)",
+    "pack": "Earth Observing-1 (EO-1)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Earth%20Observing-1%20(EO-1)/Earth%20Observing-1%20(EO-1).glb",
+    "tags": "nasa space ciencia Earth Observing 1 (EO 1) Earth Observing 1 (EO 1)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Explorer Jupiter-C Rocket/Explorer Jupiter-C Rocket.glb",
+    "nome": "Explorer Jupiter-C Rocket",
+    "pack": "Explorer Jupiter-C Rocket",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Explorer%20Jupiter-C%20Rocket/Explorer%20Jupiter-C%20Rocket.glb",
+    "tags": "nasa space ciencia Explorer Jupiter C Rocket Explorer Jupiter C Rocket"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Extravehicular Mobility Unit/Extravehicular Mobility Unit.glb",
+    "nome": "Extravehicular Mobility Unit",
+    "pack": "Extravehicular Mobility Unit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Extravehicular%20Mobility%20Unit/Extravehicular%20Mobility%20Unit.glb",
+    "tags": "nasa space ciencia Extravehicular Mobility Unit Extravehicular Mobility Unit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Far Ultraviolet Spectroscopic Explorer/Far Ultraviolet Spectroscopic Explorer.glb",
+    "nome": "Far Ultraviolet Spectroscopic Explorer",
+    "pack": "Far Ultraviolet Spectroscopic Explorer",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Far%20Ultraviolet%20Spectroscopic%20Explorer/Far%20Ultraviolet%20Spectroscopic%20Explorer.glb",
+    "tags": "nasa space ciencia Far Ultraviolet Spectroscopic Explorer Far Ultraviolet Spectroscopic Explorer"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Fermi Gamma-ray Large Area Space Telescope/Fermi Gamma-ray Large Area Space Telescope.glb",
+    "nome": "Fermi Gamma-ray Large Area Space Telescope",
+    "pack": "Fermi Gamma-ray Large Area Space Telescope",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Fermi%20Gamma-ray%20Large%20Area%20Space%20Telescope/Fermi%20Gamma-ray%20Large%20Area%20Space%20Telescope.glb",
+    "tags": "nasa space ciencia Fermi Gamma ray Large Area Space Telescope Fermi Gamma ray Large Area Space Telescope"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Firefly/Firefly.glb",
+    "nome": "Firefly",
+    "pack": "Firefly",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Firefly/Firefly.glb",
+    "tags": "nasa space ciencia Firefly Firefly"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Flight System Support/Flight System Support.glb",
+    "nome": "Flight System Support",
+    "pack": "Flight System Support",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Flight%20System%20Support/Flight%20System%20Support.glb",
+    "tags": "nasa space ciencia Flight System Support Flight System Support"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/G292.0+1.8 Supernova Remnant/G292.0+1.8 Supernova Remnant.glb",
+    "nome": "G292.0+1.8 Supernova Remnant",
+    "pack": "G292.0+1.8 Supernova Remnant",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/G292.0+1.8%20Supernova%20Remnant/G292.0+1.8%20Supernova%20Remnant.glb",
+    "tags": "nasa space ciencia G292.0+1.8 Supernova Remnant G292.0+1.8 Supernova Remnant"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Galileo/Galileo.glb",
+    "nome": "Galileo",
+    "pack": "Galileo",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Galileo/Galileo.glb",
+    "tags": "nasa space ciencia Galileo Galileo"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gamma Ray Observatory/Gamma Ray Observatory.glb",
+    "nome": "Gamma Ray Observatory",
+    "pack": "Gamma Ray Observatory",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gamma%20Ray%20Observatory/Gamma%20Ray%20Observatory.glb",
+    "tags": "nasa space ciencia Gamma Ray Observatory Gamma Ray Observatory"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gantry/Gantry.glb",
+    "nome": "Gantry",
+    "pack": "Gantry",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gantry/Gantry.glb",
+    "tags": "nasa space ciencia Gantry Gantry"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gateway/Gateway Core.glb",
+    "nome": "Gateway Core",
+    "pack": "Gateway",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gateway/Gateway%20Core.glb",
+    "tags": "nasa space ciencia Gateway Gateway Core"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gemini Spacesuit/Gemini Spacesuit.glb",
+    "nome": "Gemini Spacesuit",
+    "pack": "Gemini Spacesuit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gemini%20Spacesuit/Gemini%20Spacesuit.glb",
+    "tags": "nasa space ciencia Gemini Spacesuit Gemini Spacesuit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gemini/Gemini.glb",
+    "nome": "Gemini",
+    "pack": "Gemini",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gemini/Gemini.glb",
+    "tags": "nasa space ciencia Gemini Gemini"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/GeoTailSAT/GeoTailSAT.glb",
+    "nome": "GeoTailSAT",
+    "pack": "GeoTailSAT",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/GeoTailSAT/GeoTailSAT.glb",
+    "tags": "nasa space ciencia GeoTailSAT GeoTailSAT"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Geostationary Operational Environmental Satellites/Geostationary Operational Environmental Satellites.glb",
+    "nome": "Geostationary Operational Environmental Satellites",
+    "pack": "Geostationary Operational Environmental Satellites",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Geostationary%20Operational%20Environmental%20Satellites/Geostationary%20Operational%20Environmental%20Satellites.glb",
+    "tags": "nasa space ciencia Geostationary Operational Environmental Satellites Geostationary Operational Environmental Satellites"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Global Hawk/Global Hawk.glb",
+    "nome": "Global Hawk",
+    "pack": "Global Hawk",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Global%20Hawk/Global%20Hawk.glb",
+    "tags": "nasa space ciencia Global Hawk Global Hawk"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Global Precipitation Measurement/Global Precipitation Measurement.glb",
+    "nome": "Global Precipitation Measurement",
+    "pack": "Global Precipitation Measurement",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Global%20Precipitation%20Measurement/Global%20Precipitation%20Measurement.glb",
+    "tags": "nasa space ciencia Global Precipitation Measurement Global Precipitation Measurement"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gravity Recovery and Climate Experiment (GRACE) (A)/Gravity Recovery and Climate Experiment (GRACE) (A).glb",
+    "nome": "Gravity Recovery and Climate Experiment (GRACE) (A)",
+    "pack": "Gravity Recovery and Climate Experiment (GRACE) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gravity%20Recovery%20and%20Climate%20Experiment%20(GRACE)%20(A)/Gravity%20Recovery%20and%20Climate%20Experiment%20(GRACE)%20(A).glb",
+    "tags": "nasa space ciencia Gravity Recovery and Climate Experiment (GRACE) (A) Gravity Recovery and Climate Experiment (GRACE) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Gravity Recovery and Climate Experiment (GRACE) (B)/Gravity Recovery and Climate Experiment (GRACE) (B).glb",
+    "nome": "Gravity Recovery and Climate Experiment (GRACE) (B)",
+    "pack": "Gravity Recovery and Climate Experiment (GRACE) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Gravity%20Recovery%20and%20Climate%20Experiment%20(GRACE)%20(B)/Gravity%20Recovery%20and%20Climate%20Experiment%20(GRACE)%20(B).glb",
+    "tags": "nasa space ciencia Gravity Recovery and Climate Experiment (GRACE) (B) Gravity Recovery and Climate Experiment (GRACE) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Grease Gun/Grease gun.glb",
+    "nome": "Grease gun",
+    "pack": "Grease Gun",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Grease%20Gun/Grease%20gun.glb",
+    "tags": "nasa space ciencia Grease Gun Grease gun"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/HESSI-RHESSI/HESSI-RHESSI.glb",
+    "nome": "HESSI-RHESSI",
+    "pack": "HESSI-RHESSI",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/HESSI-RHESSI/HESSI-RHESSI.glb",
+    "tags": "nasa space ciencia HESSI RHESSI HESSI RHESSI"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Habitat Demonstration Unit/Habitat Demonstration Unit (part 1).glb",
+    "nome": "Habitat Demonstration Unit (part 1)",
+    "pack": "Habitat Demonstration Unit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Habitat%20Demonstration%20Unit/Habitat%20Demonstration%20Unit%20(part%201).glb",
+    "tags": "nasa space ciencia Habitat Demonstration Unit Habitat Demonstration Unit (part 1)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Habitat Demonstration Unit/Habitat Demonstration Unit (part 2).glb",
+    "nome": "Habitat Demonstration Unit (part 2)",
+    "pack": "Habitat Demonstration Unit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Habitat%20Demonstration%20Unit/Habitat%20Demonstration%20Unit%20(part%202).glb",
+    "tags": "nasa space ciencia Habitat Demonstration Unit Habitat Demonstration Unit (part 2)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Hammer/Hammer.glb",
+    "nome": "Hammer",
+    "pack": "Hammer",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hammer/Hammer.glb",
+    "tags": "nasa space ciencia Hammer Hammer"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Headquarters Building/Headquarters Building.glb",
+    "nome": "Headquarters Building",
+    "pack": "Headquarters Building",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Headquarters%20Building/Headquarters%20Building.glb",
+    "tags": "nasa space ciencia Headquarters Building Headquarters Building"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Helmet/Helmet.glb",
+    "nome": "Helmet",
+    "pack": "Helmet",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Helmet/Helmet.glb",
+    "tags": "nasa space ciencia Helmet Helmet"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/High Energy Transient Explorer/High Energy Transient Explorer.glb",
+    "nome": "High Energy Transient Explorer",
+    "pack": "High Energy Transient Explorer",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/High%20Energy%20Transient%20Explorer/High%20Energy%20Transient%20Explorer.glb",
+    "tags": "nasa space ciencia High Energy Transient Explorer High Energy Transient Explorer"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Hinode (Solar-B)/Hinode (Solar-B).glb",
+    "nome": "Hinode (Solar-B)",
+    "pack": "Hinode (Solar-B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hinode%20(Solar-B)/Hinode%20(Solar-B).glb",
+    "tags": "nasa space ciencia Hinode (Solar B) Hinode (Solar B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Hubble Space Telescope (A)/Hubble Space Telescope (A).glb",
+    "nome": "Hubble Space Telescope (A)",
+    "pack": "Hubble Space Telescope (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hubble%20Space%20Telescope%20(A)/Hubble%20Space%20Telescope%20(A).glb",
+    "tags": "nasa space ciencia Hubble Space Telescope (A) Hubble Space Telescope (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Hubble Space Telescope (B)/Hubble Space Telescope (B).glb",
+    "nome": "Hubble Space Telescope (B)",
+    "pack": "Hubble Space Telescope (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Hubble%20Space%20Telescope%20(B)/Hubble%20Space%20Telescope%20(B).glb",
+    "tags": "nasa space ciencia Hubble Space Telescope (B) Hubble Space Telescope (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ice, Clouds, and Land Elevation Satellite (ICESat) (A)/Ice, Clouds, and Land Elevation Satellite (ICESat) (A).glb",
+    "nome": "Ice, Clouds, and Land Elevation Satellite (ICESat) (A)",
+    "pack": "Ice, Clouds, and Land Elevation Satellite (ICESat) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite%20(ICESat)%20(A)/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite%20(ICESat)%20(A).glb",
+    "tags": "nasa space ciencia Ice, Clouds, and Land Elevation Satellite (ICESat) (A) Ice, Clouds, and Land Elevation Satellite (ICESat) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ice, Clouds, and Land Elevation Satellite (ICESat) (B)/Ice, Clouds, and Land Elevation Satellite (ICESat) (B).glb",
+    "nome": "Ice, Clouds, and Land Elevation Satellite (ICESat) (B)",
+    "pack": "Ice, Clouds, and Land Elevation Satellite (ICESat) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite%20(ICESat)%20(B)/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite%20(ICESat)%20(B).glb",
+    "tags": "nasa space ciencia Ice, Clouds, and Land Elevation Satellite (ICESat) (B) Ice, Clouds, and Land Elevation Satellite (ICESat) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (A)/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (A).glb",
+    "nome": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (A)",
+    "pack": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(A)/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(A).glb",
+    "tags": "nasa space ciencia Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (A) Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (B)/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (B).glb",
+    "nome": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (B)",
+    "pack": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(B)/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(B).glb",
+    "tags": "nasa space ciencia Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (B) Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (C)/Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (C).glb",
+    "nome": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (C)",
+    "pack": "Ice, Clouds, and Land Elevation Satellite-2 (ICESat-2) (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(C)/Ice,%20Clouds,%20and%20Land%20Elevation%20Satellite-2%20(ICESat-2)%20(C).glb",
+    "tags": "nasa space ciencia Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (C) Ice, Clouds, and Land Elevation Satellite 2 (ICESat 2) (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/InSight Cruise Lander/InSight Cruise Lander (arm deployed).glb",
+    "nome": "InSight Cruise Lander (arm deployed)",
+    "pack": "InSight Cruise Lander",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/InSight%20Cruise%20Lander/InSight%20Cruise%20Lander%20(arm%20deployed).glb",
+    "tags": "nasa space ciencia InSight Cruise Lander InSight Cruise Lander (arm deployed)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/InSight Cruise Lander/InSight Cruise Lander (panels deployed).glb",
+    "nome": "InSight Cruise Lander (panels deployed)",
+    "pack": "InSight Cruise Lander",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/InSight%20Cruise%20Lander/InSight%20Cruise%20Lander%20(panels%20deployed).glb",
+    "tags": "nasa space ciencia InSight Cruise Lander InSight Cruise Lander (panels deployed)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/InSight Cruise Lander/InSight Cruise Lander (panels stowed).glb",
+    "nome": "InSight Cruise Lander (panels stowed)",
+    "pack": "InSight Cruise Lander",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/InSight%20Cruise%20Lander/InSight%20Cruise%20Lander%20(panels%20stowed).glb",
+    "tags": "nasa space ciencia InSight Cruise Lander InSight Cruise Lander (panels stowed)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/InSight Cruise Lander/InSight Cruise Lander (stowed).glb",
+    "nome": "InSight Cruise Lander (stowed)",
+    "pack": "InSight Cruise Lander",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/InSight%20Cruise%20Lander/InSight%20Cruise%20Lander%20(stowed).glb",
+    "tags": "nasa space ciencia InSight Cruise Lander InSight Cruise Lander (stowed)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Infrared Camera/Infrared Camera.glb",
+    "nome": "Infrared Camera",
+    "pack": "Infrared Camera",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Infrared%20Camera/Infrared%20Camera.glb",
+    "tags": "nasa space ciencia Infrared Camera Infrared Camera"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ingenuity Mars Helicopter/Ingenuity Mars Helicopter.glb",
+    "nome": "Ingenuity Mars Helicopter",
+    "pack": "Ingenuity Mars Helicopter",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb",
+    "tags": "nasa space ciencia Ingenuity Mars Helicopter Ingenuity Mars Helicopter"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/International Space Station (ISS) (A)/International Space Station (ISS) (A).glb",
+    "nome": "International Space Station (ISS) (A)",
+    "pack": "International Space Station (ISS) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20(ISS)%20(A)/International%20Space%20Station%20(ISS)%20(A).glb",
+    "tags": "nasa space ciencia International Space Station (ISS) (A) International Space Station (ISS) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/International Space Station (ISS) (B)/International Space Station (ISS) (B).glb",
+    "nome": "International Space Station (ISS) (B)",
+    "pack": "International Space Station (ISS) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20(ISS)%20(B)/International%20Space%20Station%20(ISS)%20(B).glb",
+    "tags": "nasa space ciencia International Space Station (ISS) (B) International Space Station (ISS) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/International Space Station (ISS) (D) (IGOAL)/International Space Station (ISS).glb",
+    "nome": "International Space Station (ISS)",
+    "pack": "International Space Station (ISS) (D) (IGOAL)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20(ISS)%20(D)%20(IGOAL)/International%20Space%20Station%20(ISS).glb",
+    "tags": "nasa space ciencia International Space Station (ISS) (D) (IGOAL) International Space Station (ISS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/International X-ray Observatory/International X-ray Observatory.glb",
+    "nome": "International X-ray Observatory",
+    "pack": "International X-ray Observatory",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20X-ray%20Observatory/International%20X-ray%20Observatory.glb",
+    "tags": "nasa space ciencia International X ray Observatory International X ray Observatory"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Interstellar Boundary Explorer (IBEX)/Interstellar Boundary Explorer (IBEX).glb",
+    "nome": "Interstellar Boundary Explorer (IBEX)",
+    "pack": "Interstellar Boundary Explorer (IBEX)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Interstellar%20Boundary%20Explorer%20(IBEX)/Interstellar%20Boundary%20Explorer%20(IBEX).glb",
+    "tags": "nasa space ciencia Interstellar Boundary Explorer (IBEX) Interstellar Boundary Explorer (IBEX)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ionospheric Connection Explorer (ICON)/Ionospheric Connection Explorer (ICON).glb",
+    "nome": "Ionospheric Connection Explorer (ICON)",
+    "pack": "Ionospheric Connection Explorer (ICON)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ionospheric%20Connection%20Explorer%20(ICON)/Ionospheric%20Connection%20Explorer%20(ICON).glb",
+    "tags": "nasa space ciencia Ionospheric Connection Explorer (ICON) Ionospheric Connection Explorer (ICON)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/JSC Mission Control Room/JSC Mission Control Room.glb",
+    "nome": "JSC Mission Control Room",
+    "pack": "JSC Mission Control Room",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/JSC%20Mission%20Control%20Room/JSC%20Mission%20Control%20Room.glb",
+    "tags": "nasa space ciencia JSC Mission Control Room JSC Mission Control Room"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/James Webb Space Telescope (A)/James Webb Space Telescope (A).glb",
+    "nome": "James Webb Space Telescope (A)",
+    "pack": "James Webb Space Telescope (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20(A)/James%20Webb%20Space%20Telescope%20(A).glb",
+    "tags": "nasa space ciencia James Webb Space Telescope (A) James Webb Space Telescope (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/James Webb Space Telescope (B)/James Webb Space Telescope (B).glb",
+    "nome": "James Webb Space Telescope (B)",
+    "pack": "James Webb Space Telescope (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/James%20Webb%20Space%20Telescope%20(B)/James%20Webb%20Space%20Telescope%20(B).glb",
+    "tags": "nasa space ciencia James Webb Space Telescope (B) James Webb Space Telescope (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Jason 1/Jason 1.glb",
+    "nome": "Jason 1",
+    "pack": "Jason 1",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Jason%201/Jason%201.glb",
+    "tags": "nasa space ciencia Jason 1 Jason 1"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Jason Continuity of Service (Sentinel-6)/Jason Continuity of Service (Sentinel-6).glb",
+    "nome": "Jason Continuity of Service (Sentinel-6)",
+    "pack": "Jason Continuity of Service (Sentinel-6)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Jason%20Continuity%20of%20Service%20(Sentinel-6)/Jason%20Continuity%20of%20Service%20(Sentinel-6).glb",
+    "tags": "nasa space ciencia Jason Continuity of Service (Sentinel 6) Jason Continuity of Service (Sentinel 6)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Juno (A)/Juno (A).glb",
+    "nome": "Juno (A)",
+    "pack": "Juno (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Juno%20(A)/Juno%20(A).glb",
+    "tags": "nasa space ciencia Juno (A) Juno (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Juno (B)/Juno (B).glb",
+    "nome": "Juno (B)",
+    "pack": "Juno (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Juno%20(B)/Juno%20(B).glb",
+    "tags": "nasa space ciencia Juno (B) Juno (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Kepler (A)/Kepler (A).glb",
+    "nome": "Kepler (A)",
+    "pack": "Kepler (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Kepler%20(A)/Kepler%20(A).glb",
+    "tags": "nasa space ciencia Kepler (A) Kepler (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Kepler (B)/Kepler (B).glb",
+    "nome": "Kepler (B)",
+    "pack": "Kepler (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Kepler%20(B)/Kepler%20(B).glb",
+    "tags": "nasa space ciencia Kepler (B) Kepler (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Landsat 1, 2, and 3/Landsat 1, 2, and 3.glb",
+    "nome": "Landsat 1, 2, and 3",
+    "pack": "Landsat 1, 2, and 3",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Landsat%201,%202,%20and%203/Landsat%201,%202,%20and%203.glb",
+    "tags": "nasa space ciencia Landsat 1, 2, and 3 Landsat 1, 2, and 3"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Landsat 4 and 5/Landsat 4 and 5.glb",
+    "nome": "Landsat 4 and 5",
+    "pack": "Landsat 4 and 5",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Landsat%204%20and%205/Landsat%204%20and%205.glb",
+    "tags": "nasa space ciencia Landsat 4 and 5 Landsat 4 and 5"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Landsat 7/Landsat 7.glb",
+    "nome": "Landsat 7",
+    "pack": "Landsat 7",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Landsat%207/Landsat%207.glb",
+    "tags": "nasa space ciencia Landsat 7 Landsat 7"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Landsat 8/Landsat 8.glb",
+    "nome": "Landsat 8",
+    "pack": "Landsat 8",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Landsat%208/Landsat%208.glb",
+    "tags": "nasa space ciencia Landsat 8 Landsat 8"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Laser Interferometer Space Antenna (LISA) (2006)/Laser Interferometer Space Antenna (LISA) (2006).glb",
+    "nome": "Laser Interferometer Space Antenna (LISA) (2006)",
+    "pack": "Laser Interferometer Space Antenna (LISA) (2006)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Laser%20Interferometer%20Space%20Antenna%20(LISA)%20(2006)/Laser%20Interferometer%20Space%20Antenna%20(LISA)%20(2006).glb",
+    "tags": "nasa space ciencia Laser Interferometer Space Antenna (LISA) (2006) Laser Interferometer Space Antenna (LISA) (2006)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Lunar Atmosphere and Dust Environment Explorer (LADEE)/Lunar Atmosphere and Dust Environment Explorer (LADEE).glb",
+    "nome": "Lunar Atmosphere and Dust Environment Explorer (LADEE)",
+    "pack": "Lunar Atmosphere and Dust Environment Explorer (LADEE)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Atmosphere%20and%20Dust%20Environment%20Explorer%20(LADEE)/Lunar%20Atmosphere%20and%20Dust%20Environment%20Explorer%20(LADEE).glb",
+    "tags": "nasa space ciencia Lunar Atmosphere and Dust Environment Explorer (LADEE) Lunar Atmosphere and Dust Environment Explorer (LADEE)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Lunar Laser Communications Demonstration (LLCD)/Lunar Laser Communications Demonstration (LLCD).glb",
+    "nome": "Lunar Laser Communications Demonstration (LLCD)",
+    "pack": "Lunar Laser Communications Demonstration (LLCD)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Laser%20Communications%20Demonstration%20(LLCD)/Lunar%20Laser%20Communications%20Demonstration%20(LLCD).glb",
+    "tags": "nasa space ciencia Lunar Laser Communications Demonstration (LLCD) Lunar Laser Communications Demonstration (LLCD)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Lunar Reconnaissance Orbiter (A)/Lunar Reconnaissance Orbiter (A).glb",
+    "nome": "Lunar Reconnaissance Orbiter (A)",
+    "pack": "Lunar Reconnaissance Orbiter (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(A)/Lunar%20Reconnaissance%20Orbiter%20(A).glb",
+    "tags": "nasa space ciencia Lunar Reconnaissance Orbiter (A) Lunar Reconnaissance Orbiter (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Lunar Reconnaissance Orbiter (B)/Lunar Reconnaissance Orbiter (B).glb",
+    "nome": "Lunar Reconnaissance Orbiter (B)",
+    "pack": "Lunar Reconnaissance Orbiter (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20(B)/Lunar%20Reconnaissance%20Orbiter%20(B).glb",
+    "tags": "nasa space ciencia Lunar Reconnaissance Orbiter (B) Lunar Reconnaissance Orbiter (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)/MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER).glb",
+    "nome": "MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)",
+    "pack": "MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/MErcury%20Surface,%20Space%20ENvironment,%20GEochemistry,%20and%20Ranging%20(MESSENGER)/MErcury%20Surface,%20Space%20ENvironment,%20GEochemistry,%20and%20Ranging%20(MESSENGER).glb",
+    "tags": "nasa space ciencia MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER) MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Magellan/Magellan.glb",
+    "nome": "Magellan",
+    "pack": "Magellan",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Magellan/Magellan.glb",
+    "tags": "nasa space ciencia Magellan Magellan"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Magnetospheric Multiscale (MMS) (A)/Magnetospheric Multiscale (MMS) (A).glb",
+    "nome": "Magnetospheric Multiscale (MMS) (A)",
+    "pack": "Magnetospheric Multiscale (MMS) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Magnetospheric%20Multiscale%20(MMS)%20(A)/Magnetospheric%20Multiscale%20(MMS)%20(A).glb",
+    "tags": "nasa space ciencia Magnetospheric Multiscale (MMS) (A) Magnetospheric Multiscale (MMS) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Magnetospheric Multiscale (MMS) (B)/Magnetospheric Multiscale (MMS) (B).glb",
+    "nome": "Magnetospheric Multiscale (MMS) (B)",
+    "pack": "Magnetospheric Multiscale (MMS) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Magnetospheric%20Multiscale%20(MMS)%20(B)/Magnetospheric%20Multiscale%20(MMS)%20(B).glb",
+    "tags": "nasa space ciencia Magnetospheric Multiscale (MMS) (B) Magnetospheric Multiscale (MMS) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mark III Spacesuit/Mark III Spacesuit.glb",
+    "nome": "Mark III Spacesuit",
+    "pack": "Mark III Spacesuit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mark%20III%20Spacesuit/Mark%20III%20Spacesuit.glb",
+    "tags": "nasa space ciencia Mark III Spacesuit Mark III Spacesuit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars 2020 Perseverance Rover/Mars 2020 Perseverance Rover.glb",
+    "nome": "Mars 2020 Perseverance Rover",
+    "pack": "Mars 2020 Perseverance Rover",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb",
+    "tags": "nasa space ciencia Mars 2020 Perseverance Rover Mars 2020 Perseverance Rover"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Atmosphere and Volatile EvolutioN (MAVEN) (A)/Mars Atmosphere and Volatile EvolutioN (MAVEN) (A).glb",
+    "nome": "Mars Atmosphere and Volatile EvolutioN (MAVEN) (A)",
+    "pack": "Mars Atmosphere and Volatile EvolutioN (MAVEN) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(A)/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(A).glb",
+    "tags": "nasa space ciencia Mars Atmosphere and Volatile EvolutioN (MAVEN) (A) Mars Atmosphere and Volatile EvolutioN (MAVEN) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Atmosphere and Volatile EvolutioN (MAVEN) (B)/Mars Atmosphere and Volatile EvolutioN (MAVEN) (B).glb",
+    "nome": "Mars Atmosphere and Volatile EvolutioN (MAVEN) (B)",
+    "pack": "Mars Atmosphere and Volatile EvolutioN (MAVEN) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(B)/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20(MAVEN)%20(B).glb",
+    "tags": "nasa space ciencia Mars Atmosphere and Volatile EvolutioN (MAVEN) (B) Mars Atmosphere and Volatile EvolutioN (MAVEN) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Exploration Rover - Opportunity (MER-B)/Mars Exploration Rover - Opportunity (MER-B).glb",
+    "nome": "Mars Exploration Rover - Opportunity (MER-B)",
+    "pack": "Mars Exploration Rover - Opportunity (MER-B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Exploration%20Rover%20-%20Opportunity%20(MER-B)/Mars%20Exploration%20Rover%20-%20Opportunity%20(MER-B).glb",
+    "tags": "nasa space ciencia Mars Exploration Rover   Opportunity (MER B) Mars Exploration Rover   Opportunity (MER B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Global Surveyor/Mars Global Surveyor (MOI).glb",
+    "nome": "Mars Global Surveyor (MOI)",
+    "pack": "Mars Global Surveyor",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor%20(MOI).glb",
+    "tags": "nasa space ciencia Mars Global Surveyor Mars Global Surveyor (MOI)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Global Surveyor/Mars Global Surveyor (launch).glb",
+    "nome": "Mars Global Surveyor (launch)",
+    "pack": "Mars Global Surveyor",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor%20(launch).glb",
+    "tags": "nasa space ciencia Mars Global Surveyor Mars Global Surveyor (launch)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Global Surveyor/Mars Global Surveyor (mapping).glb",
+    "nome": "Mars Global Surveyor (mapping)",
+    "pack": "Mars Global Surveyor",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor%20(mapping).glb",
+    "tags": "nasa space ciencia Mars Global Surveyor Mars Global Surveyor (mapping)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Global Surveyor/Mars Global Surveyor.glb",
+    "nome": "Mars Global Surveyor",
+    "pack": "Mars Global Surveyor",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor.glb",
+    "tags": "nasa space ciencia Mars Global Surveyor Mars Global Surveyor"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Odyssey/Mars Odyssey.glb",
+    "nome": "Mars Odyssey",
+    "pack": "Mars Odyssey",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Odyssey/Mars%20Odyssey.glb",
+    "tags": "nasa space ciencia Mars Odyssey Mars Odyssey"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Reconnaissance Orbiter (MRO) (A)/Mars Reconnaissance Orbiter (MRO) (A).glb",
+    "nome": "Mars Reconnaissance Orbiter (MRO) (A)",
+    "pack": "Mars Reconnaissance Orbiter (MRO) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(A)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(A).glb",
+    "tags": "nasa space ciencia Mars Reconnaissance Orbiter (MRO) (A) Mars Reconnaissance Orbiter (MRO) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Reconnaissance Orbiter (MRO) (B)/Mars Reconnaissance Orbiter (MRO) (B).glb",
+    "nome": "Mars Reconnaissance Orbiter (MRO) (B)",
+    "pack": "Mars Reconnaissance Orbiter (MRO) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(B)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(B).glb",
+    "tags": "nasa space ciencia Mars Reconnaissance Orbiter (MRO) (B) Mars Reconnaissance Orbiter (MRO) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mars Reconnaissance Orbiter (MRO) (C)/Mars Reconnaissance Orbiter (MRO) (C).glb",
+    "nome": "Mars Reconnaissance Orbiter (MRO) (C)",
+    "pack": "Mars Reconnaissance Orbiter (MRO) (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C).glb",
+    "tags": "nasa space ciencia Mars Reconnaissance Orbiter (MRO) (C) Mars Reconnaissance Orbiter (MRO) (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mercury Spacesuit/Mercury Spacesuit.glb",
+    "nome": "Mercury Spacesuit",
+    "pack": "Mercury Spacesuit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mercury%20Spacesuit/Mercury%20Spacesuit.glb",
+    "tags": "nasa space ciencia Mercury Spacesuit Mercury Spacesuit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mir/Mir.glb",
+    "nome": "Mir",
+    "pack": "Mir",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mir/Mir.glb",
+    "tags": "nasa space ciencia Mir Mir"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mobile Launcher/Mobile Launcher (assembled).glb",
+    "nome": "Mobile Launcher (assembled)",
+    "pack": "Mobile Launcher",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mobile%20Launcher/Mobile%20Launcher%20(assembled).glb",
+    "tags": "nasa space ciencia Mobile Launcher Mobile Launcher (assembled)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Mobile Launcher/Mobile Launcher (pad only).glb",
+    "nome": "Mobile Launcher (pad only)",
+    "pack": "Mobile Launcher",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mobile%20Launcher/Mobile%20Launcher%20(pad%20only).glb",
+    "tags": "nasa space ciencia Mobile Launcher Mobile Launcher (pad only)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/NEAR Shoemaker/NEAR Shoemaker.glb",
+    "nome": "NEAR Shoemaker",
+    "pack": "NEAR Shoemaker",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/NEAR%20Shoemaker/NEAR%20Shoemaker.glb",
+    "tags": "nasa space ciencia NEAR Shoemaker NEAR Shoemaker"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Nancy Grace Roman Space Telescope (A)/Nancy Grace Roman Space Telescope (A).glb",
+    "nome": "Nancy Grace Roman Space Telescope (A)",
+    "pack": "Nancy Grace Roman Space Telescope (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Nancy%20Grace%20Roman%20Space%20Telescope%20(A)/Nancy%20Grace%20Roman%20Space%20Telescope%20(A).glb",
+    "tags": "nasa space ciencia Nancy Grace Roman Space Telescope (A) Nancy Grace Roman Space Telescope (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Nancy Grace Roman Space Telescope (B)/Nancy Grace Roman Space Telescope (B).glb",
+    "nome": "Nancy Grace Roman Space Telescope (B)",
+    "pack": "Nancy Grace Roman Space Telescope (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Nancy%20Grace%20Roman%20Space%20Telescope%20(B)/Nancy%20Grace%20Roman%20Space%20Telescope%20(B).glb",
+    "tags": "nasa space ciencia Nancy Grace Roman Space Telescope (B) Nancy Grace Roman Space Telescope (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ocean Surface Topography Mission (OSTM Jason-2)/Ocean Surface Topography Mission (OSTM Jason-2).glb",
+    "nome": "Ocean Surface Topography Mission (OSTM Jason-2)",
+    "pack": "Ocean Surface Topography Mission (OSTM Jason-2)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ocean%20Surface%20Topography%20Mission%20(OSTM%20Jason-2)/Ocean%20Surface%20Topography%20Mission%20(OSTM%20Jason-2).glb",
+    "tags": "nasa space ciencia Ocean Surface Topography Mission (OSTM Jason 2) Ocean Surface Topography Mission (OSTM Jason 2)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Orbital Replacement Unit/Orbital Replacement Unit.glb",
+    "nome": "Orbital Replacement Unit",
+    "pack": "Orbital Replacement Unit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Orbital%20Replacement%20Unit/Orbital%20Replacement%20Unit.glb",
+    "tags": "nasa space ciencia Orbital Replacement Unit Orbital Replacement Unit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Orbiting Carbon Observatory (OCO) 2/Orbiting Carbon Observatory (OCO) 2.glb",
+    "nome": "Orbiting Carbon Observatory (OCO) 2",
+    "pack": "Orbiting Carbon Observatory (OCO) 2",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Orbiting%20Carbon%20Observatory%20(OCO)%202/Orbiting%20Carbon%20Observatory%20(OCO)%202.glb",
+    "tags": "nasa space ciencia Orbiting Carbon Observatory (OCO) 2 Orbiting Carbon Observatory (OCO) 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Origins, Spectral Interpretation, Resource Identification, and Security - Regolith Explorer (OSIRIS-REx)/OSIRIS-REx.glb",
+    "nome": "OSIRIS-REx",
+    "pack": "Origins, Spectral Interpretation, Resource Identification, and Security - Regolith Explorer (OSIRIS-REx)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Origins,%20Spectral%20Interpretation,%20Resource%20Identification,%20and%20Security%20-%20Regolith%20Explorer%20(OSIRIS-REx)/OSIRIS-REx.glb",
+    "tags": "nasa space ciencia Origins, Spectral Interpretation, Resource Identification, and Security   Regolith Explorer (OSIRIS REx) OSIRIS REx"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Parker Solar Probe/Parker Solar Probe.glb",
+    "nome": "Parker Solar Probe",
+    "pack": "Parker Solar Probe",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Parker%20Solar%20Probe/Parker%20Solar%20Probe.glb",
+    "tags": "nasa space ciencia Parker Solar Probe Parker Solar Probe"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Pioneer 10/Pioneer 10.glb",
+    "nome": "Pioneer 10",
+    "pack": "Pioneer 10",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Pioneer%2010/Pioneer%2010.glb",
+    "tags": "nasa space ciencia Pioneer 10 Pioneer 10"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Pistol Grip Tool/Pistol Grip Tool.glb",
+    "nome": "Pistol Grip Tool",
+    "pack": "Pistol Grip Tool",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Pistol%20Grip%20Tool/Pistol%20Grip%20Tool.glb",
+    "tags": "nasa space ciencia Pistol Grip Tool Pistol Grip Tool"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Polar Operational Environmental Satellite (POES)/Polar Operational Environmental Satellite (POES).glb",
+    "nome": "Polar Operational Environmental Satellite (POES)",
+    "pack": "Polar Operational Environmental Satellite (POES)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Polar%20Operational%20Environmental%20Satellite%20(POES)/Polar%20Operational%20Environmental%20Satellite%20(POES).glb",
+    "tags": "nasa space ciencia Polar Operational Environmental Satellite (POES) Polar Operational Environmental Satellite (POES)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Polar/Polar.glb",
+    "nome": "Polar",
+    "pack": "Polar",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Polar/Polar.glb",
+    "tags": "nasa space ciencia Polar Polar"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Quick Scatterometer (QuikSCAT)/Quick Scatterometer (QuikSCAT).glb",
+    "nome": "Quick Scatterometer (QuikSCAT)",
+    "pack": "Quick Scatterometer (QuikSCAT)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Quick%20Scatterometer%20(QuikSCAT)/Quick%20Scatterometer%20(QuikSCAT).glb",
+    "tags": "nasa space ciencia Quick Scatterometer (QuikSCAT) Quick Scatterometer (QuikSCAT)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Radar Satellite-1 (RADARSAT-1)/Radar Satellite-1 (RADARSAT-1).glb",
+    "nome": "Radar Satellite-1 (RADARSAT-1)",
+    "pack": "Radar Satellite-1 (RADARSAT-1)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Radar%20Satellite-1%20(RADARSAT-1)/Radar%20Satellite-1%20(RADARSAT-1).glb",
+    "tags": "nasa space ciencia Radar Satellite 1 (RADARSAT 1) Radar Satellite 1 (RADARSAT 1)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Radome/Radome.glb",
+    "nome": "Radome",
+    "pack": "Radome",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Radome/Radome.glb",
+    "tags": "nasa space ciencia Radome Radome"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ratchet/Ratchet.glb",
+    "nome": "Ratchet",
+    "pack": "Ratchet",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ratchet/Ratchet.glb",
+    "tags": "nasa space ciencia Ratchet Ratchet"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Redstone 3 (Freedom 7)/Redstone 3 (Freedom 7).glb",
+    "nome": "Redstone 3 (Freedom 7)",
+    "pack": "Redstone 3 (Freedom 7)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Redstone%203%20(Freedom%207)/Redstone%203%20(Freedom%207).glb",
+    "tags": "nasa space ciencia Redstone 3 (Freedom 7) Redstone 3 (Freedom 7)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Regolith Advanced Surface Systems Operations Robot (RASSOR)/Regolith Advanced Surface Systems Operations Robot (RASSOR).glb",
+    "nome": "Regolith Advanced Surface Systems Operations Robot (RASSOR)",
+    "pack": "Regolith Advanced Surface Systems Operations Robot (RASSOR)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Regolith%20Advanced%20Surface%20Systems%20Operations%20Robot%20(RASSOR)/Regolith%20Advanced%20Surface%20Systems%20Operations%20Robot%20(RASSOR).glb",
+    "tags": "nasa space ciencia Regolith Advanced Surface Systems Operations Robot (RASSOR) Regolith Advanced Surface Systems Operations Robot (RASSOR)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Robonaut 2/Robonaut 2.glb",
+    "nome": "Robonaut 2",
+    "pack": "Robonaut 2",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Robonaut%202/Robonaut%202.glb",
+    "tags": "nasa space ciencia Robonaut 2 Robonaut 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Rosetta/Rosetta.glb",
+    "nome": "Rosetta",
+    "pack": "Rosetta",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Rosetta/Rosetta.glb",
+    "tags": "nasa space ciencia Rosetta Rosetta"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit body 1.glb",
+    "nome": "Satellite Kit body 1",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20body%201.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit body 1"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit body 2.glb",
+    "nome": "Satellite Kit body 2",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20body%202.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit body 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit body 3.glb",
+    "nome": "Satellite Kit body 3",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20body%203.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit body 3"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit radio 1.glb",
+    "nome": "Satellite Kit radio 1",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20radio%201.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit radio 1"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit radio 2.glb",
+    "nome": "Satellite Kit radio 2",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20radio%202.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit radio 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit radio 3.glb",
+    "nome": "Satellite Kit radio 3",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20radio%203.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit radio 3"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit wings 1.glb",
+    "nome": "Satellite Kit wings 1",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20wings%201.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit wings 1"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit wings 2.glb",
+    "nome": "Satellite Kit wings 2",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20wings%202.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit wings 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite Kit/Satellite Kit wings 3.glb",
+    "nome": "Satellite Kit wings 3",
+    "pack": "Satellite Kit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20Kit/Satellite%20Kit%20wings%203.glb",
+    "tags": "nasa space ciencia Satellite Kit Satellite Kit wings 3"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Satellite for Scientific Applications (SAC-C)/Satellite for Scientific Applications (SAC-C).glb",
+    "nome": "Satellite for Scientific Applications (SAC-C)",
+    "pack": "Satellite for Scientific Applications (SAC-C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Satellite%20for%20Scientific%20Applications%20(SAC-C)/Satellite%20for%20Scientific%20Applications%20(SAC-C).glb",
+    "tags": "nasa space ciencia Satellite for Scientific Applications (SAC C) Satellite for Scientific Applications (SAC C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Saturn V/Saturn V.glb",
+    "nome": "Saturn V",
+    "pack": "Saturn V",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Saturn%20V/Saturn%20V.glb",
+    "tags": "nasa space ciencia Saturn V Saturn V"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/SeaStar/SeaStar.glb",
+    "nome": "SeaStar",
+    "pack": "SeaStar",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/SeaStar/SeaStar.glb",
+    "tags": "nasa space ciencia SeaStar SeaStar"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Skylab/Skylab.glb",
+    "nome": "Skylab",
+    "pack": "Skylab",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Skylab/Skylab.glb",
+    "tags": "nasa space ciencia Skylab Skylab"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Solar Dynamics Observatory/Solar Dynamics Observatory.glb",
+    "nome": "Solar Dynamics Observatory",
+    "pack": "Solar Dynamics Observatory",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Solar%20Dynamics%20Observatory/Solar%20Dynamics%20Observatory.glb",
+    "tags": "nasa space ciencia Solar Dynamics Observatory Solar Dynamics Observatory"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Solar Radiation and Climate Experiment (SORCE)/Solar Radiation and Climate Experiment (SORCE).glb",
+    "nome": "Solar Radiation and Climate Experiment (SORCE)",
+    "pack": "Solar Radiation and Climate Experiment (SORCE)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Solar%20Radiation%20and%20Climate%20Experiment%20(SORCE)/Solar%20Radiation%20and%20Climate%20Experiment%20(SORCE).glb",
+    "tags": "nasa space ciencia Solar Radiation and Climate Experiment (SORCE) Solar Radiation and Climate Experiment (SORCE)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Solar Sail Concept/Solar Sail Concept.glb",
+    "nome": "Solar Sail Concept",
+    "pack": "Solar Sail Concept",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Solar%20Sail%20Concept/Solar%20Sail%20Concept.glb",
+    "tags": "nasa space ciencia Solar Sail Concept Solar Sail Concept"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Solar TErrestrial RElations Observatory (STEREO)/Solar TErrestrial RElations Observatory (STEREO).glb",
+    "nome": "Solar TErrestrial RElations Observatory (STEREO)",
+    "pack": "Solar TErrestrial RElations Observatory (STEREO)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Solar%20TErrestrial%20RElations%20Observatory%20(STEREO)/Solar%20TErrestrial%20RElations%20Observatory%20(STEREO).glb",
+    "tags": "nasa space ciencia Solar TErrestrial RElations Observatory (STEREO) Solar TErrestrial RElations Observatory (STEREO)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Solar and Heliospheric Observatory/Solar and Heliospheric Observatory.glb",
+    "nome": "Solar and Heliospheric Observatory",
+    "pack": "Solar and Heliospheric Observatory",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Solar%20and%20Heliospheric%20Observatory/Solar%20and%20Heliospheric%20Observatory.glb",
+    "tags": "nasa space ciencia Solar and Heliospheric Observatory Solar and Heliospheric Observatory"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Exploration Vehicle/Space Exploration Vehicle.glb",
+    "nome": "Space Exploration Vehicle",
+    "pack": "Space Exploration Vehicle",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Exploration%20Vehicle/Space%20Exploration%20Vehicle.glb",
+    "tags": "nasa space ciencia Space Exploration Vehicle Space Exploration Vehicle"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (A)/Space Shuttle (A).glb",
+    "nome": "Space Shuttle (A)",
+    "pack": "Space Shuttle (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(A)/Space%20Shuttle%20(A).glb",
+    "tags": "nasa space ciencia Space Shuttle (A) Space Shuttle (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (B)/Space Shuttle (B).glb",
+    "nome": "Space Shuttle (B)",
+    "pack": "Space Shuttle (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(B)/Space%20Shuttle%20(B).glb",
+    "tags": "nasa space ciencia Space Shuttle (B) Space Shuttle (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (C)/Space Shuttle (C).glb",
+    "nome": "Space Shuttle (C)",
+    "pack": "Space Shuttle (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(C)/Space%20Shuttle%20(C).glb",
+    "tags": "nasa space ciencia Space Shuttle (C) Space Shuttle (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (D)/Space Shuttle (D) door-prt.glb",
+    "nome": "Space Shuttle (D) door-prt",
+    "pack": "Space Shuttle (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(D)/Space%20Shuttle%20(D)%20door-prt.glb",
+    "tags": "nasa space ciencia Space Shuttle (D) Space Shuttle (D) door prt"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (D)/Space Shuttle (D) door-stb.glb",
+    "nome": "Space Shuttle (D) door-stb",
+    "pack": "Space Shuttle (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(D)/Space%20Shuttle%20(D)%20door-stb.glb",
+    "tags": "nasa space ciencia Space Shuttle (D) Space Shuttle (D) door stb"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (D)/Space Shuttle (D) eng.glb",
+    "nome": "Space Shuttle (D) eng",
+    "pack": "Space Shuttle (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(D)/Space%20Shuttle%20(D)%20eng.glb",
+    "tags": "nasa space ciencia Space Shuttle (D) Space Shuttle (D) eng"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (D)/Space Shuttle (D) rcs.glb",
+    "nome": "Space Shuttle (D) rcs",
+    "pack": "Space Shuttle (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(D)/Space%20Shuttle%20(D)%20rcs.glb",
+    "tags": "nasa space ciencia Space Shuttle (D) Space Shuttle (D) rcs"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle (D)/Space Shuttle (D).glb",
+    "nome": "Space Shuttle (D)",
+    "pack": "Space Shuttle (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20(D)/Space%20Shuttle%20(D).glb",
+    "tags": "nasa space ciencia Space Shuttle (D) Space Shuttle (D)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Parts/EVA suit.glb",
+    "nome": "EVA suit",
+    "pack": "Space Shuttle Parts",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Parts/EVA%20suit.glb",
+    "tags": "nasa space ciencia Space Shuttle Parts EVA suit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Parts/External tank.glb",
+    "nome": "External tank",
+    "pack": "Space Shuttle Parts",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Parts/External%20tank.glb",
+    "tags": "nasa space ciencia Space Shuttle Parts External tank"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Parts/Orbiter Docking System.glb",
+    "nome": "Orbiter Docking System",
+    "pack": "Space Shuttle Parts",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Parts/Orbiter%20Docking%20System.glb",
+    "tags": "nasa space ciencia Space Shuttle Parts Orbiter Docking System"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Parts/Payload.glb",
+    "nome": "Payload",
+    "pack": "Space Shuttle Parts",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Parts/Payload.glb",
+    "tags": "nasa space ciencia Space Shuttle Parts Payload"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Parts/Solid Rocket Booster.glb",
+    "nome": "Solid Rocket Booster",
+    "pack": "Space Shuttle Parts",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Parts/Solid%20Rocket%20Booster.glb",
+    "tags": "nasa space ciencia Space Shuttle Parts Solid Rocket Booster"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Shuttle Remote Manipulator System (Canadarm)/Space Shuttle Remote Manipulator System (Canadarm).glb",
+    "nome": "Space Shuttle Remote Manipulator System (Canadarm)",
+    "pack": "Space Shuttle Remote Manipulator System (Canadarm)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Shuttle%20Remote%20Manipulator%20System%20(Canadarm)/Space%20Shuttle%20Remote%20Manipulator%20System%20(Canadarm).glb",
+    "tags": "nasa space ciencia Space Shuttle Remote Manipulator System (Canadarm) Space Shuttle Remote Manipulator System (Canadarm)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Space Systems Loral (SSL-1300)/Space Systems Loral (SSL-1300).glb",
+    "nome": "Space Systems Loral (SSL-1300)",
+    "pack": "Space Systems Loral (SSL-1300)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Space%20Systems%20Loral%20(SSL-1300)/Space%20Systems%20Loral%20(SSL-1300).glb",
+    "tags": "nasa space ciencia Space Systems Loral (SSL 1300) Space Systems Loral (SSL 1300)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Spartan 201/Spartan 201.glb",
+    "nome": "Spartan 201",
+    "pack": "Spartan 201",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Spartan%20201/Spartan%20201.glb",
+    "tags": "nasa space ciencia Spartan 201 Spartan 201"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Spitzer Space Telescope/Spitzer Space Telescope.glb",
+    "nome": "Spitzer Space Telescope",
+    "pack": "Spitzer Space Telescope",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Spitzer%20Space%20Telescope/Spitzer%20Space%20Telescope.glb",
+    "tags": "nasa space ciencia Spitzer Space Telescope Spitzer Space Telescope"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Stardust/Stardust capsule closed.glb",
+    "nome": "Stardust capsule closed",
+    "pack": "Stardust",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Stardust/Stardust%20capsule%20closed.glb",
+    "tags": "nasa space ciencia Stardust Stardust capsule closed"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Stardust/Stardust capsule.glb",
+    "nome": "Stardust capsule",
+    "pack": "Stardust",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Stardust/Stardust%20capsule.glb",
+    "tags": "nasa space ciencia Stardust Stardust capsule"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Stardust/Stardust without capsule.glb",
+    "nome": "Stardust without capsule",
+    "pack": "Stardust",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Stardust/Stardust%20without%20capsule.glb",
+    "tags": "nasa space ciencia Stardust Stardust without capsule"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Stardust/Stardust.glb",
+    "nome": "Stardust",
+    "pack": "Stardust",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Stardust/Stardust.glb",
+    "tags": "nasa space ciencia Stardust Stardust"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Station Explorer for X-Ray Timing and Navigation (SEXTANT)/Station Explorer for X-Ray Timing and Navigation (SEXTANT).glb",
+    "nome": "Station Explorer for X-Ray Timing and Navigation (SEXTANT)",
+    "pack": "Station Explorer for X-Ray Timing and Navigation (SEXTANT)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Station%20Explorer%20for%20X-Ray%20Timing%20and%20Navigation%20(SEXTANT)/Station%20Explorer%20for%20X-Ray%20Timing%20and%20Navigation%20(SEXTANT).glb",
+    "tags": "nasa space ciencia Station Explorer for X Ray Timing and Navigation (SEXTANT) Station Explorer for X Ray Timing and Navigation (SEXTANT)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Submillimeter Wave Astronomy Satellite (SWAS)/Submillimeter Wave Astronomy Satellite (SWAS).glb",
+    "nome": "Submillimeter Wave Astronomy Satellite (SWAS)",
+    "pack": "Submillimeter Wave Astronomy Satellite (SWAS)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Submillimeter%20Wave%20Astronomy%20Satellite%20(SWAS)/Submillimeter%20Wave%20Astronomy%20Satellite%20(SWAS).glb",
+    "tags": "nasa space ciencia Submillimeter Wave Astronomy Satellite (SWAS) Submillimeter Wave Astronomy Satellite (SWAS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Suomi National Polar-orbiting Partnership (Suomi NPP)/Suomi National Polar-orbiting Partnership (Suomi NPP).glb",
+    "nome": "Suomi National Polar-orbiting Partnership (Suomi NPP)",
+    "pack": "Suomi National Polar-orbiting Partnership (Suomi NPP)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Suomi%20National%20Polar-orbiting%20Partnership%20(Suomi%20NPP)/Suomi%20National%20Polar-orbiting%20Partnership%20(Suomi%20NPP).glb",
+    "tags": "nasa space ciencia Suomi National Polar orbiting Partnership (Suomi NPP) Suomi National Polar orbiting Partnership (Suomi NPP)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Super Lightweight Interchangeable/Super Lightweight Interchangeable.glb",
+    "nome": "Super Lightweight Interchangeable",
+    "pack": "Super Lightweight Interchangeable",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Super%20Lightweight%20Interchangeable/Super%20Lightweight%20Interchangeable.glb",
+    "tags": "nasa space ciencia Super Lightweight Interchangeable Super Lightweight Interchangeable"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Suzaku/Suzaku.glb",
+    "nome": "Suzaku",
+    "pack": "Suzaku",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Suzaku/Suzaku.glb",
+    "tags": "nasa space ciencia Suzaku Suzaku"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Swift/Swift.glb",
+    "nome": "Swift",
+    "pack": "Swift",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Swift/Swift.glb",
+    "tags": "nasa space ciencia Swift Swift"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/TOPEX-Poseidon/TOPEX-Poseidon.glb",
+    "nome": "TOPEX-Poseidon",
+    "pack": "TOPEX-Poseidon",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/TOPEX-Poseidon/TOPEX-Poseidon.glb",
+    "tags": "nasa space ciencia TOPEX Poseidon TOPEX Poseidon"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tall Dish/Tall Dish (dish).glb",
+    "nome": "Tall Dish (dish)",
+    "pack": "Tall Dish",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tall%20Dish/Tall%20Dish%20(dish).glb",
+    "tags": "nasa space ciencia Tall Dish Tall Dish (dish)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tall Dish/Tall Dish (post).glb",
+    "nome": "Tall Dish (post)",
+    "pack": "Tall Dish",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tall%20Dish/Tall%20Dish%20(post).glb",
+    "tags": "nasa space ciencia Tall Dish Tall Dish (post)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tall Dish/Tall Dish (turntable).glb",
+    "nome": "Tall Dish (turntable)",
+    "pack": "Tall Dish",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tall%20Dish/Tall%20Dish%20(turntable).glb",
+    "tags": "nasa space ciencia Tall Dish Tall Dish (turntable)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Terra/Terra.glb",
+    "nome": "Terra",
+    "pack": "Terra",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Terra/Terra.glb",
+    "tags": "nasa space ciencia Terra Terra"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tether/Tether.glb",
+    "nome": "Tether",
+    "pack": "Tether",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tether/Tether.glb",
+    "tags": "nasa space ciencia Tether Tether"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Time History of Events and Macroscale Interactions During Substorms (THEMIS)/Time History of Events and Macroscale Interactions During Substorms (THEMIS).glb",
+    "nome": "Time History of Events and Macroscale Interactions During Substorms (THEMIS)",
+    "pack": "Time History of Events and Macroscale Interactions During Substorms (THEMIS)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Time%20History%20of%20Events%20and%20Macroscale%20Interactions%20During%20Substorms%20(THEMIS)/Time%20History%20of%20Events%20and%20Macroscale%20Interactions%20During%20Substorms%20(THEMIS).glb",
+    "tags": "nasa space ciencia Time History of Events and Macroscale Interactions During Substorms (THEMIS) Time History of Events and Macroscale Interactions During Substorms (THEMIS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Total Ozone Mapping Spectrometer (TOMS)/Total Ozone Mapping Spectrometer (TOMS).glb",
+    "nome": "Total Ozone Mapping Spectrometer (TOMS)",
+    "pack": "Total Ozone Mapping Spectrometer (TOMS)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Total%20Ozone%20Mapping%20Spectrometer%20(TOMS)/Total%20Ozone%20Mapping%20Spectrometer%20(TOMS).glb",
+    "tags": "nasa space ciencia Total Ozone Mapping Spectrometer (TOMS) Total Ozone Mapping Spectrometer (TOMS)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (A)/Tracking and Data Relay Satellites (TDRS) (A).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (A)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(A)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(A).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (A) Tracking and Data Relay Satellites (TDRS) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (B)/Tracking and Data Relay Satellites (TDRS) (B).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (B)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(B).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (B) Tracking and Data Relay Satellites (TDRS) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (C)/Tracking and Data Relay Satellites (TDRS) (C) (left antenna).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (C) (left antenna)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C)%20(left%20antenna).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (C) Tracking and Data Relay Satellites (TDRS) (C) (left antenna)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (C)/Tracking and Data Relay Satellites (TDRS) (C) (right antenna).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (C) (right antenna)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C)%20(right%20antenna).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (C) Tracking and Data Relay Satellites (TDRS) (C) (right antenna)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (C)/Tracking and Data Relay Satellites (TDRS) (C).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (C)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (C)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(C).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (C) Tracking and Data Relay Satellites (TDRS) (C)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TDRS) (D)/Tracking and Data Relay Satellites (TDRS) (D).glb",
+    "nome": "Tracking and Data Relay Satellites (TDRS) (D)",
+    "pack": "Tracking and Data Relay Satellites (TDRS) (D)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(D)/Tracking%20and%20Data%20Relay%20Satellites%20(TDRS)%20(D).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TDRS) (D) Tracking and Data Relay Satellites (TDRS) (D)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tracking and Data Relay Satellites (TRDS) (E)/Tracking and Data Relay Satellites (TRDS) (E).glb",
+    "nome": "Tracking and Data Relay Satellites (TRDS) (E)",
+    "pack": "Tracking and Data Relay Satellites (TRDS) (E)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tracking%20and%20Data%20Relay%20Satellites%20(TRDS)%20(E)/Tracking%20and%20Data%20Relay%20Satellites%20(TRDS)%20(E).glb",
+    "tags": "nasa space ciencia Tracking and Data Relay Satellites (TRDS) (E) Tracking and Data Relay Satellites (TRDS) (E)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Transiting Exoplanet Survey Satellite (TESS) (A)/Transiting Exoplanet Survey Satellite (TESS) (A).glb",
+    "nome": "Transiting Exoplanet Survey Satellite (TESS) (A)",
+    "pack": "Transiting Exoplanet Survey Satellite (TESS) (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Transiting%20Exoplanet%20Survey%20Satellite%20(TESS)%20(A)/Transiting%20Exoplanet%20Survey%20Satellite%20(TESS)%20(A).glb",
+    "tags": "nasa space ciencia Transiting Exoplanet Survey Satellite (TESS) (A) Transiting Exoplanet Survey Satellite (TESS) (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Transiting Exoplanet Survey Satellite (TESS) (B)/Transiting Exoplanet Survey Satellite (TESS) (B).glb",
+    "nome": "Transiting Exoplanet Survey Satellite (TESS) (B)",
+    "pack": "Transiting Exoplanet Survey Satellite (TESS) (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Transiting%20Exoplanet%20Survey%20Satellite%20(TESS)%20(B)/Transiting%20Exoplanet%20Survey%20Satellite%20(TESS)%20(B).glb",
+    "tags": "nasa space ciencia Transiting Exoplanet Survey Satellite (TESS) (B) Transiting Exoplanet Survey Satellite (TESS) (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tropical Rainfall Measuring Mission (TRMM)/Tropical Rainfall Measuring Mission (TRMM).glb",
+    "nome": "Tropical Rainfall Measuring Mission (TRMM)",
+    "pack": "Tropical Rainfall Measuring Mission (TRMM)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tropical%20Rainfall%20Measuring%20Mission%20(TRMM)/Tropical%20Rainfall%20Measuring%20Mission%20(TRMM).glb",
+    "tags": "nasa space ciencia Tropical Rainfall Measuring Mission (TRMM) Tropical Rainfall Measuring Mission (TRMM)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Tselina-2/Tselina-2.glb",
+    "nome": "Tselina-2",
+    "pack": "Tselina-2",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Tselina-2/Tselina-2.glb",
+    "tags": "nasa space ciencia Tselina 2 Tselina 2"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Ulysses/Ulysses.glb",
+    "nome": "Ulysses",
+    "pack": "Ulysses",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ulysses/Ulysses.glb",
+    "tags": "nasa space ciencia Ulysses Ulysses"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Van Allen Probes/Van Allen Probes.glb",
+    "nome": "Van Allen Probes",
+    "pack": "Van Allen Probes",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Van%20Allen%20Probes/Van%20Allen%20Probes.glb",
+    "tags": "nasa space ciencia Van Allen Probes Van Allen Probes"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Vehicle Assembly Building (VAB)/Vehicle Assembly Building (VAB).glb",
+    "nome": "Vehicle Assembly Building (VAB)",
+    "pack": "Vehicle Assembly Building (VAB)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Vehicle%20Assembly%20Building%20(VAB)/Vehicle%20Assembly%20Building%20(VAB).glb",
+    "tags": "nasa space ciencia Vehicle Assembly Building (VAB) Vehicle Assembly Building (VAB)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Viking Lander/Viking Lander.glb",
+    "nome": "Viking Lander",
+    "pack": "Viking Lander",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Viking%20Lander/Viking%20Lander.glb",
+    "tags": "nasa space ciencia Viking Lander Viking Lander"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Voyager Probe (A)/Voyager Probe (A).glb",
+    "nome": "Voyager Probe (A)",
+    "pack": "Voyager Probe (A)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(A)/Voyager%20Probe%20(A).glb",
+    "tags": "nasa space ciencia Voyager Probe (A) Voyager Probe (A)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Voyager Probe (B)/Voyager Probe (B) (antenna).glb",
+    "nome": "Voyager Probe (B) (antenna)",
+    "pack": "Voyager Probe (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(B)/Voyager%20Probe%20(B)%20(antenna).glb",
+    "tags": "nasa space ciencia Voyager Probe (B) Voyager Probe (B) (antenna)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Voyager Probe (B)/Voyager Probe (B).glb",
+    "nome": "Voyager Probe (B)",
+    "pack": "Voyager Probe (B)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Voyager%20Probe%20(B)/Voyager%20Probe%20(B).glb",
+    "tags": "nasa space ciencia Voyager Probe (B) Voyager Probe (B)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Wide Field Planetary Camera/Wide Field Planetary Camera.glb",
+    "nome": "Wide Field Planetary Camera",
+    "pack": "Wide Field Planetary Camera",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Wide%20Field%20Planetary%20Camera/Wide%20Field%20Planetary%20Camera.glb",
+    "tags": "nasa space ciencia Wide Field Planetary Camera Wide Field Planetary Camera"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Wide-Field Infrared Explorer (WIRE)/Wide-Field Infrared Explorer (WIRE).glb",
+    "nome": "Wide-Field Infrared Explorer (WIRE)",
+    "pack": "Wide-Field Infrared Explorer (WIRE)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Wide-Field%20Infrared%20Explorer%20(WIRE)/Wide-Field%20Infrared%20Explorer%20(WIRE).glb",
+    "tags": "nasa space ciencia Wide Field Infrared Explorer (WIRE) Wide Field Infrared Explorer (WIRE)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Wilkinson Microwave Anisotropy Probe (WMAP)/Wilkinson Microwave Anisotropy Probe (WMAP).glb",
+    "nome": "Wilkinson Microwave Anisotropy Probe (WMAP)",
+    "pack": "Wilkinson Microwave Anisotropy Probe (WMAP)",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Wilkinson%20Microwave%20Anisotropy%20Probe%20(WMAP)/Wilkinson%20Microwave%20Anisotropy%20Probe%20(WMAP).glb",
+    "tags": "nasa space ciencia Wilkinson Microwave Anisotropy Probe (WMAP) Wilkinson Microwave Anisotropy Probe (WMAP)"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Wind/Wind.glb",
+    "nome": "Wind",
+    "pack": "Wind",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Wind/Wind.glb",
+    "tags": "nasa space ciencia Wind Wind"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Wrench/Wrench.glb",
+    "nome": "Wrench",
+    "pack": "Wrench",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Wrench/Wrench.glb",
+    "tags": "nasa space ciencia Wrench Wrench"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/X-57/X-57.glb",
+    "nome": "X-57",
+    "pack": "X-57",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/X-57/X-57.glb",
+    "tags": "nasa space ciencia X 57 X 57"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Models/Z2 Spacesuit/Z2 Spacesuit.glb",
+    "nome": "Z2 Spacesuit",
+    "pack": "Z2 Spacesuit",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Z2%20Spacesuit/Z2%20Spacesuit.glb",
+    "tags": "nasa space ciencia Z2 Spacesuit Z2 Spacesuit"
+  },
+  {
+    "fonte": "nasa",
+    "id": "3D Printing/Crab Nebula/Crab Nebula.glb",
+    "nome": "Crab Nebula",
+    "pack": "Crab Nebula",
+    "formato": "glb",
+    "licenca": "NASA-Public-Domain",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Printing/Crab%20Nebula/Crab%20Nebula.glb",
+    "tags": "nasa space ciencia Crab Nebula Crab Nebula"
+  }
+]

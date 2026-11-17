@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d2fdabd8-7d72-41e9-b981-56ffe2f62855",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create.workflow.json",
+  "output": "D:\\Desktop\\MASTER CREATE\\exemplos\\demo_archify_layout\\master-create-pipeline.html",
+  "specification": {
+    "sha256": "caac899e7b0c5490e2a8784abf8c20dd294feaddcbf050a9ed462dd4ebf79840",
+    "bytes": 5411
+  },
+  "artifact": {
+    "sha256": "ee4730124d39d025fb15cdf29b3458247f1810565051a599f45a5c3f3d378be2",
+    "bytes": 853493
+  }
+}

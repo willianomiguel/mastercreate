@@ -1,0 +1,71 @@
+{
+  "versao": 1,
+  "temas": [
+    {
+      "id": "blueprint_claro",
+      "nome": "Papel Técnico & Nanquim CAD",
+      "modo_luz": "claro",
+      "piso": "MillimeterPaper",
+      "estilo_malha": "CelOutline",
+      "fundo": ["#f6f3ec", "#efeae0", "#e5dfd2"],
+      "acento": "#ea580c",
+      "indicado_para": ["engenharia", "arquitetura", "mecanica", "comparacao_tecnica"]
+    },
+    {
+      "id": "maquete_editorial",
+      "nome": "Maquete Editorial Terracota & Sálvia",
+      "modo_luz": "claro",
+      "piso": "PedestalDisc",
+      "estilo_malha": "FlatEditorial",
+      "fundo": ["#fbf7f0", "#f3eadb", "#e7dac5"],
+      "acento": "#d9534f",
+      "indicado_para": ["explicativo", "economia", "urbanismo", "historia", "escala"]
+    },
+    {
+      "id": "industrial_forja",
+      "nome": "Forja Industrial Grafite & Âmbar",
+      "modo_luz": "escuro",
+      "piso": "TerrainLowPoly",
+      "estilo_malha": "CelOutline",
+      "fundo": ["#18181b", "#111215", "#09090b"],
+      "acento": "#f97316",
+      "indicado_para": ["industria", "energia", "automotivo", "robotica"]
+    },
+    {
+      "id": "oceano_abissal",
+      "nome": "Oceano Submerso & Batimetria",
+      "modo_luz": "escuro",
+      "piso": "WaterWaves",
+      "estilo_malha": "LambertClean",
+      "fundo": ["#0b3a53", "#052033", "#020e18"],
+      "acento": "#2dd4bf",
+      "indicado_para": ["oceano", "cabos_submarinos", "biologia_marinha", "clima"]
+    },
+    {
+      "id": "cosmos_deep",
+      "nome": "Cosmos Deep & Wireframe Orbital",
+      "modo_luz": "escuro",
+      "piso": "Grid",
+      "estilo_malha": "BlueprintWire",
+      "fundo": ["#0d1e36", "#060e1c", "#030710"],
+      "acento": "#38bdf8",
+      "indicado_para": ["espaco", "astrofisica", "satelites", "foguetes"]
+    },
+    {
+      "id": "estudio_pastel",
+      "nome": "Estúdio Claro Minimalista",
+      "modo_luz": "claro",
+      "piso": "CleanShadowPlane",
+      "estilo_malha": "LambertClean",
+      "fundo": ["#f8fafc", "#eef2f6", "#dce3ec"],
+      "acento": "#6366f1",
+      "indicado_para": ["produto", "tecnologia", "ciencia_limpa", "anatomia"]
+    }
+  ],
+  "presets_camera": [
+    { "id": "orbita_heroica", "pitch": 0.30, "dist": 5.2, "yaw_span": 0.9, "desc": "Órbita média 3/4 clássica" },
+    { "id": "contra_plongee", "pitch": 0.10, "dist": 4.4, "yaw_span": 0.7, "desc": "Ângulo baixo monumental" },
+    { "id": "maquete_isometrica", "pitch": 0.54, "dist": 6.4, "yaw_span": 0.55, "desc": "Vista elevada estilo maquete" },
+    { "id": "flyby_dinamico", "pitch": 0.22, "dist": 4.0, "yaw_span": 1.35, "desc": "Passagem ampla próxima ao objeto" }
+  ]
+}
