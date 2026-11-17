@@ -104,8 +104,8 @@ def _build_index_kenney() -> list[dict]:
             parts = line.split("\t")
             if len(parts) >= 2:
                 kits_map[parts[0].strip()] = parts[1].strip()
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[aviso] kits.tsv do Kenney indisponível ({e!r}); modelos ficarão sem o nome do kit.", file=sys.stderr)
 
     items = []
     for node in tree.get("tree", []):
@@ -158,7 +158,8 @@ def _build_index_toxsam() -> list[dict]:
             continue
         try:
             assets = json.loads(_http_get_text(f"https://raw.githubusercontent.com/ToxSam/open-source-3D-assets/main/data/{adf}"))
-        except Exception:
+        except Exception as e:
+            print(f"[aviso] projeto ToxSam {adf!r} ignorado ({e!r}).", file=sys.stderr)
             continue
         for a in assets:
             murl = a.get("model_file_url", "")

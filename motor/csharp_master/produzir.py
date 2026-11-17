@@ -24,6 +24,19 @@ SR = 48000
 MOTOR_DIR = os.path.dirname(os.path.abspath(__file__))
 MASTER_ROOT = os.path.abspath(os.path.join(MOTOR_DIR, "..", ".."))
 EXE_PATH = os.path.join(MOTOR_DIR, "bin", "Release", "net8.0", "MasterRenderer.exe")
+TTS_TENTATIVAS = 3
+MP3_MIN_BYTES = 256
+
+
+def _exe_desatualizado() -> bool:
+    """True se o .exe não existe ou algum fonte do motor é mais novo que ele."""
+    if not os.path.exists(EXE_PATH):
+        return True
+    t_exe = os.path.getmtime(EXE_PATH)
+    fontes = [os.path.join(MOTOR_DIR, "Program.cs"), os.path.join(MOTOR_DIR, "MasterRenderer.csproj")]
+    pasta_tpl = os.path.join(MOTOR_DIR, "template_animacao_livre")
+    fontes += [os.path.join(pasta_tpl, f) for f in ("GpuVideoHost.cs", "ShowhowEngine.cs")]
+    return any(os.path.getmtime(f) > t_exe for f in fontes if os.path.exists(f))
 
 
 async def _sintetizar_fala(cid: str, texto: str, voz: str, rate: str, pasta_voz: str) -> tuple[str, np.ndarray, list[dict]]:
@@ -31,7 +44,8 @@ async def _sintetizar_fala(cid: str, texto: str, voz: str, rate: str, pasta_voz:
     wav_clean = os.path.join(pasta_voz, f"{cid}.wav")
     ok_edge = False
     pals_raw: list[dict] = []
-    for tent in range(3):
+    ultimo_erro: Exception | None = None
+    for tent in range(TTS_TENTATIVAS):
         try:
             pals_raw = []
             comm = edge_tts.Communicate(texto, voice=voz, rate=rate, boundary="WordBoundary")
@@ -43,10 +57,11 @@ async def _sintetizar_fala(cid: str, texto: str, voz: str, rate: str, pasta_voz:
                         ini = ch["offset"] / 1e7
                         fim = (ch["offset"] + ch["duration"]) / 1e7
                         pals_raw.append({"w": ch["text"], "ini": ini, "fim": fim})
-            if os.path.exists(mp3_raw) and os.path.getsize(mp3_raw) > 256:
+            if os.path.exists(mp3_raw) and os.path.getsize(mp3_raw) > MP3_MIN_BYTES:
                 ok_edge = True
                 break
-        except Exception:
+        except Exception as e:
+            ultimo_erro = e
             await asyncio.sleep(0.35 * (tent + 1))
 
     if ok_edge:
@@ -59,6 +74,11 @@ async def _sintetizar_fala(cid: str, texto: str, voz: str, rate: str, pasta_voz:
         )
         os.remove(mp3_raw)
     else:
+        print(
+            f"[AVISO] edge-tts falhou na cena {cid} após {TTS_TENTATIVAS} tentativas ({ultimo_erro!r}); "
+            "usando voz local SAPI, sem tempos de palavra: os Cue dessa cena caem no fallback.",
+            file=sys.stderr,
+        )
         wav_sapi = os.path.join(pasta_voz, f"{cid}_sapi.wav")
         ps_cmd = (
             "Add-Type -AssemblyName System.Speech; "
@@ -118,14 +138,12 @@ def _gerar_trilha_e_sfx(dur_s: float, cortes_s: list[float], bpm: float = 126.0)
     left = baixo_l + arp
     right = baixo_r + arp * 0.9
 
-    # Fade-in e fade-out suaves na trilha
     fi, fo = min(int(0.4 * SR), n // 4), min(int(1.1 * SR), n // 3)
     left[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
     right[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
     left[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
     right[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
 
-    # Whoosh sutil em cada transição de cena
     rng = np.random.default_rng(42)
     wl = int(0.32 * SR)
     wt = np.linspace(0.0, 1.0, wl, dtype=np.float32)
@@ -203,12 +221,10 @@ def main():
 
     for i, c in enumerate(cenas):
         cid = c.get("id", f"s{i+1:02d}")
-        tr_nome = str(c.get("transicao", "")).lower()
         cenas_meta.append({
             "id": cid,
             "ini": float(c["ini"]),
             "fim": float(c["fim"]),
-            "continuo": bool(c.get("continuo")) or tr_nome in ("continua", "sem_corte"),
         })
         if cid not in pares_voz:
             continue
@@ -226,7 +242,6 @@ def main():
             arr = arr[:max_len]
         i1 = min(n_samples, i0 + len(arr))
         if i1 > i0:
-            # Ducking leve na trilha enquanto a voz fala
             mix[i0:i1] *= 0.42
             mix[i0:i1] += arr[: i1 - i0] * 1.12
 
@@ -253,8 +268,8 @@ def main():
     with open(resolvido_path, "w", encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False, indent=2)
 
-    # 4. Chama MasterRenderer.exe já compilado (0s de C# build!)
-    if not os.path.exists(EXE_PATH):
+    # 4. Chama MasterRenderer.exe, recompilando só se um fonte do motor for mais novo que ele
+    if _exe_desatualizado():
         subprocess.run(["dotnet", "build", os.path.join(MOTOR_DIR, "MasterRenderer.csproj"), "-c", "Release", "--nologo", "-v", "quiet"], check=True)
 
     t_ren0 = time.perf_counter()

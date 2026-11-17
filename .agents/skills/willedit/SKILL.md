@@ -89,7 +89,7 @@ Nenhum vídeo (nem piloto, nem final) passa de fase no "olhômetro":
 4. **Porta 3 — Vídeo Pronto + Fluidez de Movimento (no MP4 do Piloto e no MP4 Final):**
    ```bash
    python "D:/Desktop/MASTER CREATE/scripts/portas.py" piloto-1min/piloto-1min.mp4 --piloto
-   python "D:/Desktop/MASTER CREATE/scripts/portas.py" video_final.mp4 --alvo <SEGUNDOS> --roteiro 03-roteiro.json --voz-dir voz --fundo-escuro
+   python "D:/Desktop/MASTER CREATE/scripts/portas.py" video_final.mp4 --alvo <SEGUNDOS> --voz-dir voz --fundo-escuro
    ```
    Bloqueia: trava `.rascunho_voz`, quadros pretos indevidos (`--fundo-escuro` p/ `#08111f`), quadro parado `> 20%` ou `> 2,5 s`, áudio fora de `-16 LUFS ±1`, pico `≥ -1 dBFS`, duração fora da janela, erro no `npx hyperframes check` e — **por padrão via `porta_movimento.py` integrada** — **chicote de câmera (`> 12.0`), quase-parada seguida de pulo, transição espremida em `≤ 10` frames, palco vazio e cortes secos em planos contínuos (`--mundo-continuo`)**.
 
@@ -115,6 +115,7 @@ Sempre verifique se o ajuste pedido pelo dono pode ser resolvido **cirurgicament
 - **PROIBIDO reescrever motor/boilerplate GPU C# do zero a cada vídeo** (leia sempre [`motor/csharp_master/README.md`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/README.md)):
   - **Modo 1 (Explicativo + Palco 3D rápido em ~15s):** use [`motor/csharp_master/bin/Release/net8.0/MasterRenderer.exe`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/bin/Release/net8.0/MasterRenderer.exe) via [`motor/csharp_master/produzir.py`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/produzir.py), escrevendo apenas o `episodio.json` (com `comparacao_3d` / `queda_impacto_3d` + `"cue"` por padrão).
   - **Modo 2 (Animação 3D Pinhole / vetorial sob medida, ex.: helicóptero, foguete, mundo 3D contínuo):** referencie [`motor/csharp_master/template_animacao_livre/GpuVideoHost.cs`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/template_animacao_livre/GpuVideoHost.cs) + [`ShowhowEngine.cs`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/template_animacao_livre/ShowhowEngine.cs) (`Camera3D`, `Spline`, `Moves`, `FreeFallLiftMeters`, `WordTimeline.Cue("palavra")`) e escreva **somente** o desenho `DrawFrame` (referências ouro: [`exemplos/teste_ab_showhow_10s/`](file:///D:/Desktop/MASTER%20CREATE/exemplos/teste_ab_showhow_10s/Program.cs) e [`exemplos/demo_helicoptero_pouso_15s/`](file:///D:/Desktop/MASTER%20CREATE/exemplos/demo_helicoptero_pouso_15s/Program.cs)).
+  - **Modelos 3D prontos (zero modelagem na mão):** consulte [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) e rode `acervo_cli.py consultar` / `buscar-online` / `baixar-modelo` (10.205 modelos CC0/Domínio Público da internet já indexados) + `sugerir-visual` (Motor Anti-Mesmice).
 - **Embutir vídeo/imagem no chat T3 Code:** caminhos com espaço (`MASTER CREATE`) quebram `![alt](...)` no CommonMark; sempre copie o `.mp4`/`.png` final para `C:/Users/Anon/.t3/userdata/attachments/<pasta_sem_espaco>/` ao embutir player inline na resposta.
 - **Não saturar o PC:** no HyperFrames máximo 3 workers (`--workers 3`); no `csharp_master` o desenho roda na GPU OpenGL (`4× MSAA`) deixando a CPU livre.
 - **Correção vira código ou regra** em `scripts/`, `motor/` ou `regua/`. Nada de commit/publicação sem pedido explícito.
@@ -124,7 +125,8 @@ Sempre verifique se o ajuste pedido pelo dono pode ser resolvido **cirurgicament
 | Papel | Comando / Caminho |
 |---|---|
 | Motor Universal GPU Skia + NVENC + 3D Padrão (Modo 1 JSON + `palavras.json`) | `python "D:/Desktop/MASTER CREATE/motor/csharp_master/produzir.py" <episodio.json> --portas` |
-| Casca GPU 4×MSAA + Câmera Pinhole 3D + Cues (Modo 2) | `D:\Desktop\MASTER CREATE\motor\csharp_master\template_animacao_livre\GpuVideoHost.cs` + `ShowhowEngine.cs` |
+| Casca GPU 4×MSAA + Câmera Pinhole 3D + Cues (Modo 2) | `D:\Desktop\MASTER CREATE\motor\csharp_master\template_animacao_livre\GpuVideoHost.cs` + `ShowhowEngine.cs` + `ModelKit3D.cs` |
+| Acervo 3D + Fontes Externas CC0 (10.205 ativos) + Anti-Mesmice | [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) · `python "D:/Desktop/MASTER CREATE/scripts/acervo_cli.py" buscar-online\|baixar-modelo\|sugerir-visual` |
 | Voz + Cues Palavra a Palavra (`tighten` + `-16 LUFS`) | `python "D:/Desktop/MASTER CREATE/scripts/gerar_voz_cues.py" --texto "..." --saida-dir <PASTA>` |
 | Sincronizar `ETAPAS.md` | `python "D:/Desktop/MASTER CREATE/scripts/sincronizar_receita.py"` |
 | Porta 1 (Roteiro + Fluidez + Anti-IA) | `python "D:/Desktop/MASTER CREATE/scripts/porta_roteiro.py"` |

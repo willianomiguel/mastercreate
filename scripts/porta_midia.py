@@ -5,7 +5,7 @@ Pega exatamente os bugs que estragam fotos e cenas na hora do run:
 2. Duplicatas por hash MD5 (quando gerador em paralelo troca ou repete imagens).
 3. Recorte bugado em PNG de objeto (`ob_*.png`): detecta "quadrado branco/cinza esquecido na borda" ou objeto furado/vazio (>96% transparente).
 4. Palavra-âncora fora da própria cena (que fazia foto/número nunca aparecer na cena e disparar minutos depois) ou ausente na transcrição.
-5. Buracos entre cenas ou cena estourando o teto do estilo (15 s no explicativo; 8 s no cartoon).
+5. Buracos entre cenas ou cena estourando o teto do estilo (`MAX_DUR_ESTILO`).
 6. Opcional (`--gerar-pranchas`): gera pranchas visuais paginadas de no máximo 12 imagens por arquivo (1600px) para a IA conferir no olho sem perder resolução.
 
 Uso:
@@ -21,6 +21,8 @@ import re
 import subprocess
 import sys
 import unicodedata
+
+from _comum import duracao_s
 
 MAX_DUR_ESTILO = {
     'explicativo': 15.5,
@@ -99,11 +101,7 @@ def confere_video_ffprobe(caminho):
         w, h = int(st.get('width', 0)), int(st.get('height', 0))
         dur = float(st.get('duration') or 0.0)
         if not dur:
-            r2 = subprocess.run(
-                ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', caminho],
-                capture_output=True, text=True,
-            )
-            dur = float((r2.stdout or '0').strip() or 0)
+            dur = duracao_s(caminho, padrao=0.0)
         if w < 200 or h < 200:
             return False, f'resolução inválida ({w}x{h})', w, h, dur
         return True, 'ok', w, h, dur

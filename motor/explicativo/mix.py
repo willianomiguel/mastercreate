@@ -13,24 +13,11 @@ import json
 import os
 import re
 import subprocess
-import unicodedata
+
+from _util import carrega_palavras, norm, resolve_ep
 
 SR = 48000
 SFX_PADRAO = 'D:/Desktop/MaestriChannel/estudio/blocos/edicao/sfx'
-
-
-def resolve_ep(arg_ep):
-    if arg_ep:
-        return os.path.abspath(arg_ep)
-    aqui = os.path.dirname(os.path.abspath(__file__))
-    if os.path.basename(aqui).lower() in ('video', 'voz'):
-        return os.path.dirname(aqui)
-    return aqui
-
-
-def norm(s):
-    s = unicodedata.normalize('NFD', str(s).lower())
-    return ''.join(c for c in s if unicodedata.category(c) != 'Mn' and c.isalnum())
 
 
 def lufs(arq):
@@ -65,7 +52,7 @@ def main():
     a = ap.parse_args()
 
     ep = resolve_ep(a.ep)
-    pal = json.load(open(os.path.join(ep, 'voz', 'palavras.json'), encoding='utf-8'))
+    pal = carrega_palavras(ep)
     falas = json.load(open(os.path.join(ep, 'voz', 'falas.json'), encoding='utf-8'))
     mapa_raw = json.load(open(os.path.join(ep, '06-mapa-de-cenas.json'), encoding='utf-8'))
     cenas_lista = mapa_raw['cenas'] if isinstance(mapa_raw, dict) else mapa_raw
@@ -130,7 +117,6 @@ def main():
             dips.append(t_rev)
             efeitos.append(('impact-bass-1', t_rev, 0.36, 1.0))
 
-    # Filtra apenas efeitos cujo arquivo .mp3 exista no disco
     efeitos = [(arq, t, g, tom) for arq, t, g, tom in efeitos if os.path.exists(os.path.join(a.sfx_dir, arq + '.mp3'))]
 
     expr_dip = '*'.join(f'min(1,max(0.25,(abs(t-{t - 0.3:.3f})-0.45)/0.3))' for t in dips) if dips else '1'

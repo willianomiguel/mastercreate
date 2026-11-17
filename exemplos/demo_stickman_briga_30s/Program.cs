@@ -101,7 +101,7 @@ internal static class Program
         bool previewOnly = args.Any(a => a == "--preview-only");
         Directory.CreateDirectory(outDir);
 
-        string acervoRoot = @"D:\Desktop\MASTER CREATE\acervo\modelos";
+        string acervoRoot = Path.Combine(MasterPaths.Acervo, "modelos");
         var sw = Stopwatch.StartNew();
 
         // 1) Carrega cidade CC0 já existente no acervo (0 downloads)

@@ -88,7 +88,7 @@ Nenhum personagem e nenhum rosto.
 3. Buscar fotos/vídeos reais no `get-brolls` (funciona para curtos e longos) e validar com `python scripts/porta_midia.py --cenas <EP>/06-mapa-de-cenas.json --assets <EP>/video/assets --palavras <EP>/voz/palavras.json --estilo explicativo --max-cena 15 --gerar-pranchas <EP>/revisao/pranchas`
 4. `python motor/explicativo/gen.py --ep <EP>`
 5. `python motor/explicativo/mix.py --ep <EP>`
-6. Render no HyperFrames (`--workers 3`) + `python scripts/portas.py <EP>/video_final.mp4 --alvo <SEG> --roteiro <EP>/03-roteiro.json --voz-dir <EP>/voz --projeto <EP>/video --fundo-escuro`
+6. Render no HyperFrames (`--workers 3`) + `python scripts/portas.py <EP>/video_final.mp4 --alvo <SEG> --voz-dir <EP>/voz --projeto <EP>/video --fundo-escuro`
 
 ## 6. Não copiar
 O tema, a história do Alvin e do Ballard, as frases e os títulos exatos ("ELA DESCE, SIM", "O MAR ENTRA NO CHÃO"), as analogias da régua (bola de basquete, piano no dedo, pão francês, sal no gelo, colher × panela), os exemplos dela (Aquífero Guarani, pré-sal, diamante de Juína, Noronha), as imagens de arquivo dela e o nome/marca do canal.

@@ -32,6 +32,8 @@ import subprocess
 import sys
 import unicodedata
 
+from _comum import duracao_s
+
 
 def norm(s: str) -> str:
     s = unicodedata.normalize('NFKD', str(s).lower()).encode('ascii', 'ignore').decode()
@@ -216,9 +218,7 @@ def cmd_renarrar(a):
         t_ini = float(pal_novo[achou].get('i', pal_novo[achou].get('ini', 0.0)))
         inicios_novos.append(max(0.0, t_ini - 0.04))
 
-    dur_audio = float(subprocess.check_output([
-        'ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.audio_final,
-    ]).decode().strip())
+    dur_audio = duracao_s(a.audio_final)
     fim_fala = float(pal_novo[-1].get('f', pal_novo[-1].get('fim', dur_audio))) + 0.35
 
     segmentos = []

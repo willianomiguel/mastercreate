@@ -6,7 +6,7 @@ import wave
 import numpy as np
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MASTER_ROOT = r"D:\Desktop\MASTER CREATE"
+MASTER_ROOT = os.path.abspath(os.path.join(BASE_DIR, "..", ".."))
 SR = 48000
 DUR = 15.0
 N = int(SR * DUR)

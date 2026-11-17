@@ -32,8 +32,8 @@ internal static class Program
         string audioWav = Path.Combine(baseDir, "mix_master.wav");
         string palavrasJson = Path.Combine(baseDir, "palavras.json");
 
-        string fontBoldPath = @"D:\Desktop\MASTER CREATE\motor\csharp_master\fonts\montserrat-v31-latin_latin-ext-800.ttf";
-        string fontRegPath = @"D:\Desktop\MASTER CREATE\motor\csharp_master\fonts\inter-v20-latin_latin-ext-700.ttf";
+        string fontBoldPath = Path.Combine(MasterPaths.Fonts, "montserrat-v31-latin_latin-ext-800.ttf");
+        string fontRegPath = Path.Combine(MasterPaths.Fonts, "inter-v20-latin_latin-ext-700.ttf");
         _tfBold = File.Exists(fontBoldPath) ? SKTypeface.FromFile(fontBoldPath) : SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Bold);
         _tfMono = File.Exists(fontRegPath) ? SKTypeface.FromFile(fontRegPath) : SKTypeface.FromFamilyName("Consolas", SKFontStyle.Bold);
 

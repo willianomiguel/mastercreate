@@ -183,7 +183,11 @@ def transcreve_whisper_local(wav_16k: str) -> list[dict]:
             for w in (s.words or []):
                 out.append({'text': w.word.strip(), 'start': round(float(w.start), 3), 'end': round(float(w.end), 3)})
         return out
-    except Exception:  # noqa: BLE001
+    except ImportError:
+        print('[aviso] faster-whisper não instalado: sem auditoria independente do TTS.', file=sys.stderr)
+        return []
+    except Exception as e:  # noqa: BLE001 - whisper é opcional; o erro vai para o log em vez de derrubar a narração
+        print(f'[aviso] transcrição whisper falhou ({e!r}): sem auditoria independente do TTS.', file=sys.stderr)
         return []
 
 

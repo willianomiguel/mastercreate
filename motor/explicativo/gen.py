@@ -19,25 +19,12 @@ import math
 import os
 import random
 import re
-import unicodedata
 from html import escape
 
-XF = 0.28  # crossfade curto com leve desfoque entre cenas
+from _util import carrega_palavras, norm, resolve_ep
+
+XF = 0.28
 OR, AZ, AM, BR = '#e8551a', '#1d6fc9', '#ffd166', '#f4f7fb'
-
-
-def norm(s):
-    s = unicodedata.normalize('NFD', str(s).lower())
-    return ''.join(c for c in s if unicodedata.category(c) != 'Mn' and c.isalnum())
-
-
-def resolve_ep(arg_ep):
-    if arg_ep:
-        return os.path.abspath(arg_ep)
-    aqui = os.path.dirname(os.path.abspath(__file__))
-    if os.path.basename(aqui).lower() == 'video':
-        return os.path.dirname(aqui)
-    return aqui
 
 
 def palavra_na_janela(palavras, tok, ini_s, fim_s, n=1):
@@ -72,7 +59,6 @@ def monta_chaves_globo(cenas_resolvidas, chaves_explicitas, total_s):
     if chaves_explicitas:
         ks = [K(**k) for k in chaves_explicitas]
     else:
-        # Gera câmera automática do globo a partir da visibilidade/lugar de cada cena
         ks = [K(0.0, 960, 560, 340, op=0, spin=3.5, fix=True)]
         for c in cenas_resolvidas:
             spec = c.spec
@@ -523,7 +509,7 @@ def main():
     os.makedirs(os.path.join(pasta_video, 'assets'), exist_ok=True)
 
     falas = {f['id']: f for f in json.load(open(os.path.join(ep, 'voz', 'falas.json'), encoding='utf-8'))}
-    palavras = json.load(open(os.path.join(ep, 'voz', 'palavras.json'), encoding='utf-8'))
+    palavras = carrega_palavras(ep)
     mapa_raw = json.load(open(os.path.join(ep, '06-mapa-de-cenas.json'), encoding='utf-8'))
 
     if isinstance(mapa_raw, dict):
@@ -545,7 +531,6 @@ def main():
     if os.path.exists(arq_custom):
         exec(compile(open(arq_custom, encoding='utf-8').read(), arq_custom, 'exec'), custom_mod)  # noqa: S102
 
-    # Resolve início/fim de cada cena (por tempo explícito ou por id da fala `fala_ini`)
     inicios = []
     for idx, sp in enumerate(lista_specs):
         if 'ini' in sp:

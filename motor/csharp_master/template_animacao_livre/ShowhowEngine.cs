@@ -569,7 +569,8 @@ public sealed class WordTimeline
                            : el.TryGetProperty("t", out var tEl) ? tEl.GetDouble() : 0.0;
                 double fim = el.TryGetProperty("fim", out var fEl) ? fEl.GetDouble()
                            : el.TryGetProperty("e", out var eEl) ? eEl.GetDouble() : ini + 0.18;
-                string? cena = el.TryGetProperty("cena", out var cEl) ? cEl.GetString() : null;
+                string? cena = el.TryGetProperty("cena", out var cEl) ? cEl.GetString()
+                             : el.TryGetProperty("f", out var fcEl) ? fcEl.GetString() : null;
 
                 string norm = NormalizeToken(txt);
                 if (!string.IsNullOrEmpty(norm))

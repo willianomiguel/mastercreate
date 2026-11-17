@@ -4,6 +4,26 @@ using SkiaSharp;
 
 namespace MasterCreateGpuHost;
 
+/// <summary>Raiz do projeto MASTER CREATE (pasta com `CLAUDE.md` e `motor/`), achada subindo a partir do .exe; evita caminho absoluto fixo.</summary>
+public static class MasterPaths
+{
+    public static readonly string Root = Find();
+
+    private static string Find()
+    {
+        foreach (string start in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+        {
+            for (var d = new DirectoryInfo(start); d != null; d = d.Parent)
+                if (File.Exists(Path.Combine(d.FullName, "CLAUDE.md")) && Directory.Exists(Path.Combine(d.FullName, "motor")))
+                    return d.FullName;
+        }
+        throw new DirectoryNotFoundException("Raiz do MASTER CREATE não encontrada (pasta com CLAUDE.md e motor/).");
+    }
+
+    public static string Acervo => Path.Combine(Root, "acervo");
+    public static string Fonts => Path.Combine(Root, "motor", "csharp_master", "fonts");
+}
+
 /// <summary>
 /// Casca reutilizável GPU OpenGL WGL (4x MSAA na GTX 1660) + Ring Buffer Assíncrono NV12 BT.709 + h264_nvenc passe único.
 /// Para qualquer animação vetorial sob medida (ex: helicóptero, foguete, personagem), basta copiar esta pasta
@@ -87,20 +107,7 @@ public static class GpuVideoHost
                 bgraReady[i] = -1; nv12Ready[i] = -1; slotAvail[i] = i; locks[i] = new object();
             }
 
-            string audioArgs = (!string.IsNullOrWhiteSpace(audioWav) && File.Exists(audioWav))
-                ? $"-i \"{audioWav}\" -map 0:v:0 -map 1:a:0 -c:a aac -b:a 192k -shortest "
-                : "-an ";
-
-            var psi = new ProcessStartInfo
-            {
-                FileName = "ffmpeg",
-                Arguments =
-                    $"-y -hide_banner -loglevel warning " +
-                    $"-f rawvideo -pix_fmt nv12 -colorspace bt709 -s {w}x{h} -r {fps} -i - " +
-                    audioArgs +
-                    $"-c:v h264_nvenc -preset {nvencPreset} -tune hq -rc vbr -cq 19 -b:v 0 -movflags +faststart \"{outMp4}\"",
-                UseShellExecute = false, RedirectStandardInput = true, RedirectStandardError = true, CreateNoWindow = true,
-            };
+            var psi = BuildFfmpegPsi(outMp4, audioWav, w, h, fps, nvencPreset);
 
             var swGpu = Stopwatch.StartNew();
             double gpuSec;
@@ -184,6 +191,25 @@ public static class GpuVideoHost
             if (hdc != IntPtr.Zero) ReleaseDC(hwnd, hdc);
             if (hwnd != IntPtr.Zero) DestroyWindow(hwnd);
         }
+    }
+
+    /// <summary>Único lugar que define como o NV12 vira MP4 (nvenc, cq 19, aac 192k): GPU e fallback de CPU usam o mesmo comando.</summary>
+    public static ProcessStartInfo BuildFfmpegPsi(string outMp4, string? audioWav, int w, int h, int fps, string nvencPreset = "p2")
+    {
+        string audioArgs = (!string.IsNullOrWhiteSpace(audioWav) && File.Exists(audioWav))
+            ? $"-i \"{audioWav}\" -map 0:v:0 -map 1:a:0 -c:a aac -b:a 192k -shortest "
+            : "-an ";
+
+        return new ProcessStartInfo
+        {
+            FileName = "ffmpeg",
+            Arguments =
+                $"-y -hide_banner -loglevel warning " +
+                $"-f rawvideo -pix_fmt nv12 -colorspace bt709 -s {w}x{h} -r {fps} -i - " +
+                audioArgs +
+                $"-c:v h264_nvenc -preset {nvencPreset} -tune hq -rc vbr -cq 19 -b:v 0 -movflags +faststart \"{outMp4}\"",
+            UseShellExecute = false, RedirectStandardInput = true, RedirectStandardError = true, CreateNoWindow = true,
+        };
     }
 
     public static unsafe void ConvertBgraToNv12Bt709(byte* bgra, byte* nv12, int width, int height)

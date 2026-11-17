@@ -18,7 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="template_animacao_livre\bin\**;template_animacao_livre\obj\**" />
+    <Compile Remove="template_animacao_livre\**" />
+    <Compile Include="template_animacao_livre\GpuVideoHost.cs;template_animacao_livre\ShowhowEngine.cs" />
   </ItemGroup>
 
 </Project>

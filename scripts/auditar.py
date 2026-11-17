@@ -15,7 +15,8 @@ import re
 import subprocess
 import sys
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _comum import RAIZ, duracao_s
+
 
 
 def acha_primeiro(caminhos):
@@ -23,17 +24,6 @@ def acha_primeiro(caminhos):
         if p and os.path.exists(p):
             return p
     return None
-
-
-def duracao_mp4(caminho):
-    r = subprocess.run(
-        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', caminho],
-        capture_output=True, text=True,
-    )
-    try:
-        return float((r.stdout or '0').strip())
-    except ValueError:
-        return 0.0
 
 
 def roda_json(args_py):
@@ -137,7 +127,7 @@ def main():
         else:
             estilo = 'cartoon'
 
-    dur_s = a.alvo_s or (duracao_mp4(mp4) if mp4 else 600.0)
+    dur_s = a.alvo_s or (duracao_s(mp4, padrao=0.0) if mp4 else 600.0)
     bloqueios, melhorias = [], []
     etapas = {}
 

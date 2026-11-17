@@ -25,9 +25,9 @@ internal static class Program
     public static int Main(string[] args)
     {
         string outDir = args.Length > 0 ? args[0] : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
-        string acervoDir = @"D:\Desktop\MASTER CREATE\acervo";
-        string fontBold = @"D:\Desktop\MASTER CREATE\motor\csharp_master\fonts\montserrat-v31-latin_latin-ext-800.ttf";
-        string fontReg = @"D:\Desktop\MASTER CREATE\motor\csharp_master\fonts\inter-v20-latin_latin-ext-700.ttf";
+        string acervoDir = MasterPaths.Acervo;
+        string fontBold = Path.Combine(MasterPaths.Fonts, "montserrat-v31-latin_latin-ext-800.ttf");
+        string fontReg = Path.Combine(MasterPaths.Fonts, "inter-v20-latin_latin-ext-700.ttf");
         _tfBold = File.Exists(fontBold) ? SKTypeface.FromFile(fontBold) : SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Bold);
         _tfReg = File.Exists(fontReg) ? SKTypeface.FromFile(fontReg) : SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Normal);
 

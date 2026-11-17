@@ -2,7 +2,7 @@
 
 Régua aprovada pelo dono em 2026-10-31: `h0007` ("E se sua fome dobrasse a cada dia?"). Vídeo novo copia a **técnica** dele, nunca o roteiro, exemplos ou piadas.
 
-> **Como esta ficha funciona na MASTER CREATE:** esta receita é soberana. Se você usar qualquer gerador/CLI auxiliar para montar boneco ou cenas, **nunca rode um comando `tudo` de ponta a ponta no escuro**. Pare obrigatoriamente nas 3 portas da [`MASTER CREATE`](file:///D:/Desktop/MASTER%20CREATE/SKILL.md) (`porta_roteiro.py`, `porta_midia.py` e `portas.py`).
+> **Como esta ficha funciona na MASTER CREATE:** esta receita é soberana. Se você usar qualquer gerador/CLI auxiliar para montar boneco ou cenas, **nunca rode um comando `tudo` de ponta a ponta no escuro**. Pare obrigatoriamente nas 3 portas da [`MASTER CREATE`](file:///D:/Desktop/MASTER%20CREATE/.agents/skills/willedit/SKILL.md) (`porta_roteiro.py`, `porta_midia.py` e `portas.py`).
 
 ## O que faz o vídeo funcionar (curto ou longo de 10–20 min)
 

@@ -40,7 +40,7 @@ Feita na Etapa 0 antes de qualquer vídeo num estilo novo. Cada número diz expl
 - Estimativa de créditos pagos por minuto de vídeo e o que roda local/grátis.
 
 ## 11. Portas específicas do estilo
-- Parâmetros exatos passados para [`porta_roteiro.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/porta_roteiro.py), [`porta_midia.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/porta_midia.py) e [`portas.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/portas.py), somados às regras gerais do [`SKILL.md`](file:///D:/Desktop/MASTER%20CREATE/SKILL.md).
+- Parâmetros exatos passados para [`porta_roteiro.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/porta_roteiro.py), [`porta_midia.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/porta_midia.py) e [`portas.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/portas.py), somados às regras gerais do [`SKILL.md`](file:///D:/Desktop/MASTER%20CREATE/.agents/skills/willedit/SKILL.md).
 
 ## 12. Não copiar
 - Tema, frases exatas, títulos, analogias, exemplos, imagens de arquivo e identidade visual/marca do canal-régua.

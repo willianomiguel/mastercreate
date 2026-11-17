@@ -4,13 +4,9 @@ Uso:
     python scripts/portas.py VIDEO.mp4 --alvo 600
     python scripts/portas.py VIDEO.mp4 --alvo 600 --fundo-escuro --projeto ./video
 
-Reprova (código 1) se:
-- Não houver faixa de áudio ou o áudio vier mudo (-inf dBFS).
-- Tiver trecho preto indevido.
-- Quadro parado > 20% do tempo total ou qualquer trecho parado > 2,5 s.
-- Loudness integrado fora de -16 ±1 LUFS ou pico >= -1 dBFS (inclusive picos positivos +dBFS).
-- Duração fora de ±10% do alvo.
-- Quando `--projeto` é informado: `npx hyperframes check` acusar qualquer erro.
+Reprova (código 1) quando algum limite do bloco LIMITES abaixo é violado: áudio ausente ou mudo,
+trecho preto, quadro parado, loudness/pico, duração fora do alvo, voz de rascunho, ou falha da
+porta de movimento. Com `--projeto`, também reprova se `npx hyperframes check` acusar erro.
 """
 import argparse
 import json
@@ -19,30 +15,28 @@ import re
 import subprocess
 import sys
 
+from _comum import duracao_s, tem_audio
+
+LIMITES = {
+    'lufs_alvo': -16.0,
+    'lufs_tolerancia': 1.0,
+    'pico_max_dbfs': -1.0,
+    'parado_pct_max': 20.0,
+    'parado_trecho_max_s': 2.5,
+    'duracao_tolerancia': 0.10,
+    'piloto_janela_s': (50.0, 85.0),
+}
+PRETO_LIMIARES = {
+    'normal': {'pix_th': '0.08', 'pic_th': '0.98'},
+    'fundo_escuro': {'pix_th': '0.015', 'pic_th': '0.995'},
+}
+
 
 def ff(args):
     return subprocess.run(
         ['ffmpeg', '-hide_banner', '-nostats', *args, '-f', 'null', '-'],
         capture_output=True, text=True, encoding='utf-8', errors='replace',
     ).stderr
-
-
-def duracao(v):
-    out = subprocess.run(
-        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v],
-        capture_output=True, text=True,
-    ).stdout.strip()
-    if not out:
-        raise RuntimeError(f'ffprobe não conseguiu ler a duração de {v}')
-    return float(out)
-
-
-def tem_audio(v):
-    out = subprocess.run(
-        ['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', v],
-        capture_output=True, text=True,
-    ).stdout.strip()
-    return bool(out)
 
 
 def extrai_lufs_e_pico(lo):
@@ -66,13 +60,11 @@ def main():
     ap = argparse.ArgumentParser(description='Portas automáticas do arquivo de vídeo final ou Piloto de 1 Minuto (Etapa 11 / Porta Piloto).')
     ap.add_argument('video', help='Caminho do arquivo .mp4 renderizado')
     ap.add_argument('--alvo', type=float, help='Duração alvo em segundos (ex.: 600 para 10 min; opcional se usar --piloto)')
-    ap.add_argument('--piloto', action='store_true', help='Valida um Piloto de 1 Minuto (aceita janela de 50s a 85s)')
-    ap.add_argument('--fundo-escuro', action='store_true', help='Estilo com fundo espacial quase preto (#02050b): exige preto absoluto para acusar falha')
+    ap.add_argument('--piloto', action='store_true', help='Valida um Piloto de 1 Minuto (janela piloto_janela_s em LIMITES)')
+    ap.add_argument('--fundo-escuro', action='store_true', help='Estilo com fundo espacial quase preto: usa o limiar estrito de PRETO_LIMIARES para não confundir espaço estrelado com tela preta')
     ap.add_argument('--projeto', help='Pasta do projeto HyperFrames para validar `npx hyperframes check`')
     ap.add_argument('--voz-dir', help='Pasta voz/ do episódio para bloquear trava `.rascunho_voz`')
-    ap.add_argument('--roteiro', help='Roteiro opcional do episódio (03-roteiro.json)')
     ap.add_argument('--palavras', help='Caminho opcional para palavras.json (usado na checagem padrão de movimento/junções)')
-    ap.add_argument('--checar-movimento', action='store_true', help='(Ativo por padrão) Mantido por compatibilidade')
     ap.add_argument('--sem-movimento', action='store_true', help='Pula auditoria de chicote, snap, transição espremida e palco pelado (porta_movimento.py)')
     ap.add_argument('--mundo-continuo', action='store_true', help='Exige zero cortes secos do início ao fim (handover 3D contínuo)')
     ap.add_argument('--prancha-transicoes', help='Gera prancha JPEG das transições de cena')
@@ -85,7 +77,7 @@ def main():
         print(json.dumps({'passou': False, 'falhas': [f'arquivo não existe: {a.video}']}, ensure_ascii=False, indent=1))
         sys.exit(1)
 
-    dur = duracao(a.video)
+    dur = duracao_s(a.video)
     falhas = []
 
     voz_candidatas = [a.voz_dir] if a.voz_dir else [
@@ -97,13 +89,10 @@ def main():
             falhas.append(f'voz de rascunho grátis detectada ({os.path.join(vd, ".rascunho_voz")}): gere a voz oficial antes de entregar')
             break
 
-    # Fundo escuro usa limiar estrito (pix_th=0.015, pic_th=0.995) para não confundir espaço estrelado com tela preta
-    pix_th = '0.015' if a.fundo_escuro else '0.08'
-    pic_th = '0.995' if a.fundo_escuro else '0.98'
-    preto_log = ff(['-i', a.video, '-vf', f'blackdetect=d=0.15:pic_th={pic_th}:pix_th={pix_th}', '-an'])
+    lim_preto = PRETO_LIMIARES['fundo_escuro' if a.fundo_escuro else 'normal']
+    preto_log = ff(['-i', a.video, '-vf', f"blackdetect=d=0.15:pic_th={lim_preto['pic_th']}:pix_th={lim_preto['pix_th']}", '-an'])
     preto = [float(x) for x in re.findall(r'black_duration:([\d.]+)', preto_log)]
 
-    # d=0.4 em 640p pega congelamentos curtos reais sem mascarar trechos parados de 0.5–0.9s
     fr_log = ff(['-i', a.video, '-vf', 'scale=640:-2,freezedetect=n=0.0018:d=0.4', '-an'])
     parados = [float(x) for x in re.findall(r'freeze_duration:\s*([\d.]+)', fr_log)]
 
@@ -116,25 +105,26 @@ def main():
         if lufs == float('-inf') or pico == float('-inf'):
             falhas.append('áudio completamente mudo (-inf LUFS/dBFS)')
         else:
-            if abs(lufs + 16) > 1.0:
-                falhas.append(f'loudness em {lufs:.1f} LUFS (alvo -16 ±1 LUFS)')
-            if pico >= -1.0:
-                falhas.append(f'pico em {pico:.1f} dBFS (deve ficar abaixo de -1 dBFS)')
+            if abs(lufs - LIMITES['lufs_alvo']) > LIMITES['lufs_tolerancia']:
+                falhas.append(f"loudness em {lufs:.1f} LUFS (alvo {LIMITES['lufs_alvo']:.0f} ±{LIMITES['lufs_tolerancia']:.0f} LUFS)")
+            if pico >= LIMITES['pico_max_dbfs']:
+                falhas.append(f"pico em {pico:.1f} dBFS (deve ficar abaixo de {LIMITES['pico_max_dbfs']:.0f} dBFS)")
 
     parado_pct = round(100 * sum(parados) / dur, 1) if dur > 0 else 100.0
     parado_maior = round(max(parados, default=0.0), 2)
 
     if preto:
         falhas.append(f'{len(preto)} trecho(s) preto(s), maior {max(preto):.2f}s')
-    if parado_pct > 20.0:
-        falhas.append(f'quadro parado em {parado_pct}% do vídeo (máx. 20%)')
-    if parado_maior > 2.5:
-        falhas.append(f'trecho parado de {parado_maior}s (máx. 2,5s)')
+    if parado_pct > LIMITES['parado_pct_max']:
+        falhas.append(f"quadro parado em {parado_pct}% do vídeo (máx. {LIMITES['parado_pct_max']:.0f}%)")
+    if parado_maior > LIMITES['parado_trecho_max_s']:
+        falhas.append(f"trecho parado de {parado_maior}s (máx. {LIMITES['parado_trecho_max_s']}s)")
     if a.piloto and a.alvo is None:
-        if not (50.0 <= dur <= 85.0):
-            falhas.append(f'duração do piloto ({dur:.1f}s) fora da janela de 1 minuto (50s a 85s)')
-    elif a.alvo is not None and abs(dur - a.alvo) > 0.10 * a.alvo:
-        falhas.append(f'duração {dur:.1f}s fora de ±10% do alvo ({a.alvo:.1f}s)')
+        ini, fim = LIMITES['piloto_janela_s']
+        if not (ini <= dur <= fim):
+            falhas.append(f'duração do piloto ({dur:.1f}s) fora da janela de {ini:.0f}s a {fim:.0f}s')
+    elif a.alvo is not None and abs(dur - a.alvo) > LIMITES['duracao_tolerancia'] * a.alvo:
+        falhas.append(f"duração {dur:.1f}s fora de ±{LIMITES['duracao_tolerancia']:.0%} do alvo ({a.alvo:.1f}s)")
 
     hf_ok = None
     if a.projeto:

@@ -85,27 +85,6 @@ public sealed class ItemSpec
 
 internal static class Program
 {
-    // Win32 OpenGL WGL P/Invoke para usar os 1.408 núcleos da GTX 1660 com 4x MSAA em hardware
-    [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-    private static extern IntPtr CreateWindowExW(int exStyle, string className, string windowName, uint style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr inst, IntPtr param);
-    [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr hWnd);
-    [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
-    [DllImport("user32.dll")] private static extern bool DestroyWindow(IntPtr hWnd);
-    [DllImport("gdi32.dll")] private static extern int ChoosePixelFormat(IntPtr hdc, ref PIXELFORMATDESCRIPTOR ppfd);
-    [DllImport("gdi32.dll")] private static extern bool SetPixelFormat(IntPtr hdc, int format, ref PIXELFORMATDESCRIPTOR ppfd);
-    [DllImport("opengl32.dll")] private static extern IntPtr wglCreateContext(IntPtr hdc);
-    [DllImport("opengl32.dll")] private static extern bool wglMakeCurrent(IntPtr hdc, IntPtr hglrc);
-    [DllImport("opengl32.dll")] private static extern bool wglDeleteContext(IntPtr hglrc);
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct PIXELFORMATDESCRIPTOR
-    {
-        public ushort nSize, nVersion;
-        public uint dwFlags;
-        public byte iPixelType, cColorBits, cRedBits, cRedShift, cGreenBits, cGreenShift, cBlueBits, cBlueShift, cAlphaBits, cAlphaShift, cAccumBits, cAccumRedBits, cAccumGreenBits, cAccumBlueBits, cAccumAlphaBits, cDepthBits, cStencilBits, cAuxBuffers, iLayerType, bReserved;
-        public uint dwLayerMask, dwVisibleMask, dwDamageMask;
-    }
-
     private static readonly SKColor ColBgInner = SKColor.Parse("#0d1e36");
     private static readonly SKColor ColBgMid = SKColor.Parse("#060e1c");
     private static readonly SKColor ColBgOuter = SKColor.Parse("#030710");
@@ -201,6 +180,9 @@ internal static class Program
         }
     }
 
+    /// <summary>Timebase das leis `Moves` (em frames de referência): a duração real não depende do fps de saída.</summary>
+    private const double MoveFps = 60.0;
+
     private static (float X, float Y, float R, byte A)[] _stars = Array.Empty<(float, float, float, byte)>();
     private static SKImage? _cachedBaseBg, _cachedGlowCyan, _cachedGlowWarm, _cachedGridTile;
     private static WordTimeline _words = WordTimeline.Load("", 60.0);
@@ -245,7 +227,7 @@ internal static class Program
         {
             try
             {
-                return RenderGpuOpenGlNvenc(spec, epDir, outMp4, audioWav, w, h, fps, totalFrames, preset, fonts);
+                return RenderGpu(spec, epDir, outMp4, audioWav, w, h, fps, preset, fonts);
             }
             catch (Exception ex)
             {
@@ -256,174 +238,25 @@ internal static class Program
         return RenderCpuMultiCoreNvenc(spec, epDir, outMp4, audioWav, w, h, fps, totalFrames, preset, fonts);
     }
 
-    private static unsafe int RenderGpuOpenGlNvenc(EpisodeSpec spec, string epDir, string outMp4, string audioWav, int w, int h, int fps, int totalFrames, string preset, FontPack fonts)
+    private static int RenderGpu(EpisodeSpec spec, string epDir, string outMp4, string audioWav, int w, int h, int fps, string preset, FontPack fonts)
     {
-        var totalSw = Stopwatch.StartNew();
-        IntPtr hwnd = CreateWindowExW(0, "STATIC", "MasterGpuCtx", 0x80000000u, 0, 0, 16, 16, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
-        IntPtr hdc = GetDC(hwnd);
-        var pfd = new PIXELFORMATDESCRIPTOR
-        {
-            nSize = (ushort)Marshal.SizeOf<PIXELFORMATDESCRIPTOR>(),
-            nVersion = 1,
-            dwFlags = 0x00000004 | 0x00000020,
-            cColorBits = 32, cAlphaBits = 8, cDepthBits = 24, cStencilBits = 8,
-        };
-        int pf = ChoosePixelFormat(hdc, ref pfd);
-        SetPixelFormat(hdc, pf, ref pfd);
-        IntPtr hglrc = wglCreateContext(hdc);
-        if (hglrc == IntPtr.Zero || !wglMakeCurrent(hdc, hglrc))
-            throw new InvalidOperationException("Falha wglCreateContext");
-
+        SlidingAssetCache? assets = null;
+        int lastSceneIdx = -1;
         try
         {
-            using var glIf = GRGlInterface.Create();
-            using var grCtx = GRContext.CreateGl(glIf) ?? throw new InvalidOperationException("Falha GRContext.CreateGl");
-            var info = new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul);
-            // 4x MSAA em hardware na GTX 1660 (evita path mask em software e atinge >210 fps!)
-            using var gpuSurface = SKSurface.Create(grCtx, true, info, 4, GRSurfaceOrigin.TopLeft)
-                ?? SKSurface.Create(grCtx, true, info)!;
-            using var assets = new SlidingAssetCache(epDir);
-
-            int bgraBytes = w * h * 4;
-            int nv12Bytes = w * h * 3 / 2;
-            const int ringSize = 24;
-            byte[][] bgraRing = new byte[ringSize][];
-            GCHandle[] bgraPins = new GCHandle[ringSize];
-            byte[][] nv12Ring = new byte[ringSize][];
-            int[] bgraReady = new int[ringSize];
-            int[] nv12Ready = new int[ringSize];
-            int[] slotAvail = new int[ringSize];
-            object[] locks = new object[ringSize];
-
-            for (int i = 0; i < ringSize; i++)
+            return GpuVideoHost.Render(outMp4, audioWav, w, h, fps, spec.DuracaoTotal, (canvas, f, t) =>
             {
-                bgraRing[i] = GC.AllocateUninitializedArray<byte>(bgraBytes, pinned: true);
-                bgraPins[i] = GCHandle.Alloc(bgraRing[i], GCHandleType.Pinned);
-                nv12Ring[i] = GC.AllocateUninitializedArray<byte>(nv12Bytes, pinned: true);
-                bgraReady[i] = -1; nv12Ready[i] = -1; slotAvail[i] = i; locks[i] = new object();
-            }
-
-            string audioArgs = (!string.IsNullOrEmpty(audioWav) && File.Exists(audioWav))
-                ? $"-i \"{audioWav}\" -map 0:v:0 -map 1:a:0 -c:a aac -b:a 192k -shortest "
-                : "-an ";
-
-            var ffmpegPsi = new ProcessStartInfo
-            {
-                FileName = "ffmpeg",
-                Arguments =
-                    $"-y -hide_banner -loglevel warning " +
-                    $"-f rawvideo -pix_fmt nv12 -colorspace bt709 -s {w}x{h} -r {fps} -i - " +
-                    audioArgs +
-                    $"-c:v h264_nvenc -preset {preset} -tune hq -rc vbr -cq 19 -b:v 0 " +
-                    $"-movflags +faststart \"{outMp4}\"",
-                UseShellExecute = false, RedirectStandardInput = true, RedirectStandardError = true, CreateNoWindow = true,
-            };
-
-            var renderSw = Stopwatch.StartNew();
-            double gpuDoneSec;
-
-            try
-            {
-                using var ffmpeg = Process.Start(ffmpegPsi)!;
-                Task<string> stderrTask = ffmpeg.StandardError.ReadToEndAsync();
-                Stream stdin = ffmpeg.StandardInput.BaseStream;
-
-                int nextConv = 0;
-                Thread[] convWorkers = new Thread[6];
-                for (int cw = 0; cw < convWorkers.Length; cw++)
+                assets ??= new SlidingAssetCache(epDir);
+                int scIdx = FindSceneIndex(spec.Cenas, t);
+                if (scIdx != lastSceneIdx)
                 {
-                    convWorkers[cw] = new Thread(() =>
-                    {
-                        while (true)
-                        {
-                            int f = Interlocked.Increment(ref nextConv) - 1;
-                            if (f >= totalFrames) break;
-                            int s = f % ringSize;
-                            lock (locks[s])
-                            {
-                                while (bgraReady[s] != f) Monitor.Wait(locks[s]);
-                                bgraReady[s] = -1;
-                            }
-                            byte* bPtr = (byte*)bgraPins[s].AddrOfPinnedObject();
-                            fixed (byte* nPtr = nv12Ring[s]) ConvertBgraToNv12Bt709(bPtr, nPtr, w, h);
-                            lock (locks[s]) { nv12Ready[s] = f; Monitor.PulseAll(locks[s]); }
-                        }
-                    }) { IsBackground = true };
-                    convWorkers[cw].Start();
+                    assets.UpdateWindow(scIdx, spec.Cenas);
+                    lastSceneIdx = scIdx;
                 }
-
-                Exception? writeErr = null;
-                Thread writerThread = new Thread(() =>
-                {
-                    try
-                    {
-                        for (int f = 0; f < totalFrames; f++)
-                        {
-                            int s = f % ringSize;
-                            lock (locks[s])
-                            {
-                                while (nv12Ready[s] != f) Monitor.Wait(locks[s]);
-                                nv12Ready[s] = -1;
-                            }
-                            stdin.Write(nv12Ring[s], 0, nv12Bytes);
-                            lock (locks[s]) { slotAvail[s] = f + ringSize; Monitor.PulseAll(locks[s]); }
-                        }
-                    }
-                    catch (Exception ex) { writeErr = ex; }
-                }) { IsBackground = true };
-                writerThread.Start();
-
-                int lastSceneIdx = -1;
-                for (int f = 0; f < totalFrames; f++)
-                {
-                    double t = f / (double)fps;
-                    int scIdx = FindSceneIndex(spec.Cenas, t);
-                    if (scIdx != lastSceneIdx)
-                    {
-                        assets.UpdateWindow(scIdx, spec.Cenas);
-                        lastSceneIdx = scIdx;
-                    }
-
-                    int s = f % ringSize;
-                    lock (locks[s])
-                    {
-                        while (slotAvail[s] != f) Monitor.Wait(locks[s]);
-                        slotAvail[s] = -1;
-                    }
-
-                    RenderEpisodeFrame(gpuSurface.Canvas, spec, scIdx, t, w, h, fonts, assets);
-                    gpuSurface.Flush();
-                    gpuSurface.ReadPixels(info, bgraPins[s].AddrOfPinnedObject(), w * 4, 0, 0);
-
-                    lock (locks[s]) { bgraReady[s] = f; Monitor.PulseAll(locks[s]); }
-                }
-                gpuDoneSec = renderSw.Elapsed.TotalSeconds;
-
-                foreach (var cw in convWorkers) cw.Join();
-                writerThread.Join();
-                if (writeErr != null) throw writeErr;
-                stdin.Flush();
-                stdin.Close();
-                ffmpeg.WaitForExit();
-                string err = stderrTask.GetAwaiter().GetResult();
-                if (ffmpeg.ExitCode != 0) throw new InvalidOperationException(err);
-            }
-            finally
-            {
-                for (int i = 0; i < ringSize; i++) if (bgraPins[i].IsAllocated) bgraPins[i].Free();
-            }
-
-            totalSw.Stop();
-            Console.WriteLine($"[MasterRenderer GPU 4xMSAA + NVENC {preset}] Raster GPU: {gpuDoneSec:F2}s ({totalFrames / gpuDoneSec:F1} fps) | Total MP4: {totalSw.Elapsed.TotalSeconds:F2}s ({totalFrames / totalSw.Elapsed.TotalSeconds:F1} fps) -> {outMp4}");
-            return 0;
+                RenderEpisodeFrame(canvas, spec, scIdx, t, w, h, fonts, assets);
+            }, preset);
         }
-        finally
-        {
-            wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
-            if (hglrc != IntPtr.Zero) wglDeleteContext(hglrc);
-            if (hdc != IntPtr.Zero) ReleaseDC(hwnd, hdc);
-            if (hwnd != IntPtr.Zero) DestroyWindow(hwnd);
-        }
+        finally { assets?.Dispose(); }
     }
 
     private static unsafe int RenderCpuMultiCoreNvenc(EpisodeSpec spec, string epDir, string outMp4, string audioWav, int w, int h, int fps, int totalFrames, string preset, FontPack fonts)
@@ -445,19 +278,7 @@ internal static class Program
             locks[i] = new object(); slotAvail[i] = i; slotReady[i] = -1;
         }
 
-        string audioArgs = (!string.IsNullOrEmpty(audioWav) && File.Exists(audioWav))
-            ? $"-i \"{audioWav}\" -map 0:v:0 -map 1:a:0 -c:a aac -b:a 192k -shortest "
-            : "-an ";
-
-        var psi = new ProcessStartInfo
-        {
-            FileName = "ffmpeg",
-            Arguments =
-                $"-y -hide_banner -loglevel warning -f rawvideo -pix_fmt nv12 -colorspace bt709 -s {w}x{h} -r {fps} -i - " +
-                audioArgs +
-                $"-c:v h264_nvenc -preset {preset} -tune hq -rc vbr -cq 19 -b:v 0 -movflags +faststart \"{outMp4}\"",
-            UseShellExecute = false, RedirectStandardInput = true, RedirectStandardError = true, CreateNoWindow = true,
-        };
+        var psi = GpuVideoHost.BuildFfmpegPsi(outMp4, audioWav, w, h, fps, preset);
 
         using var ffmpeg = Process.Start(psi)!;
         Task<string> stderrTask = ffmpeg.StandardError.ReadToEndAsync();
@@ -490,7 +311,7 @@ internal static class Program
 
                         int s = f % ringSize;
                         lock (locks[s]) { while (slotAvail[s] != f) Monitor.Wait(locks[s]); slotAvail[s] = -1; }
-                        fixed (byte* nPtr = nv12Slots[s]) ConvertBgraToNv12Bt709(bPtr, nPtr, w, h);
+                        fixed (byte* nPtr = nv12Slots[s]) GpuVideoHost.ConvertBgraToNv12Bt709(bPtr, nPtr, w, h);
                         lock (locks[s]) { slotReady[s] = f; Monitor.PulseAll(locks[s]); }
                     }
                 }
@@ -541,22 +362,21 @@ internal static class Program
             Tween(localT, 0, dur, 0f, 120f * dirSign, EaseLinear)
         );
 
-        // Cabeçalho universal com micro-animação limpa
         if (!string.IsNullOrWhiteSpace(sc.Kicker))
         {
-            float kop = Tween(localT, 0.04, 0.30, 0f, 1f, EasePower2Out);
-            float kdy = Tween(localT, 0.04, 0.30, 12f, 0f, EasePower2Out);
+            float kop = Tween(localT, 0.04, 0.30, 0f, 1f, EaseCubicOut);
+            float kdy = Tween(localT, 0.04, 0.30, 12f, 0f, EaseCubicOut);
             DrawTextLine(canvas, sc.Kicker.ToUpperInvariant(), 160f, 88f + kdy, fonts.Inter800, fonts.Fallback, 19f, WithAlpha(accent, kop), 0.15f, 1.15f);
         }
         if (!string.IsNullOrWhiteSpace(sc.Titulo))
         {
-            float top = Tween(localT, 0.10, 0.38, 0f, 1f, EasePower3Out);
-            float tdy = Tween(localT, 0.10, 0.38, 18f, 0f, EasePower3Out);
+            float top = Tween(localT, 0.10, 0.38, 0f, 1f, EaseQuartOut);
+            float tdy = Tween(localT, 0.10, 0.38, 18f, 0f, EaseQuartOut);
             DrawTextLine(canvas, sc.Titulo.ToUpperInvariant(), 160f, 120f + tdy, fonts.Mont900, fonts.Fallback, 46f, WithAlpha(ColWhite, top), -0.02f, 1.08f);
         }
         if (!string.IsNullOrWhiteSpace(sc.Subtitulo))
         {
-            float sop = Tween(localT, 0.18, 0.38, 0f, 1f, EasePower2Out);
+            float sop = Tween(localT, 0.18, 0.38, 0f, 1f, EaseCubicOut);
             DrawTextLine(canvas, sc.Subtitulo, 160f, 178f, fonts.Inter400, fonts.Fallback, 25f, WithAlpha(ColTextBody, sop), 0f, 1.2f);
         }
 
@@ -599,11 +419,10 @@ internal static class Program
                 break;
         }
 
-        // Rodapé técnico
         string footer = string.IsNullOrWhiteSpace(sc.Rodape) ? ep.RodapePadrao : sc.Rodape;
         if (!string.IsNullOrWhiteSpace(footer))
         {
-            float fop = Tween(localT, 0.35, 0.40, 0f, 1f, EasePower2Out);
+            float fop = Tween(localT, 0.35, 0.40, 0f, 1f, EaseCubicOut);
             DrawTextLine(canvas, footer.ToUpperInvariant(), 160f, 956f, fonts.Inter700, fonts.Fallback, 17f, WithAlpha(ColTextMuted, fop), 0.13f, 1.15f);
         }
 
@@ -623,12 +442,12 @@ internal static class Program
             bool vert = tr == "wipe_v";
             if (scIdx > 0 && localT <= 0.30)
             {
-                float off = Tween(localT, 0.0, 0.30, 0f, vert ? -(h + 80f) : -(w + 80f), EasePower3Out);
+                float off = Tween(localT, 0.0, 0.30, 0f, vert ? -(h + 80f) : -(w + 80f), EaseQuartOut);
                 DrawWipe(canvas, w, h, ColDarkWipe, vert ? 0f : off, vert ? off : 0f);
             }
             if (scIdx < ep.Cenas.Count - 1 && localT >= dur - 0.28)
             {
-                float off = Tween(localT, dur - 0.28, 0.28, vert ? (h + 80f) : (w + 80f), 0f, EasePower3In);
+                float off = Tween(localT, dur - 0.28, 0.28, vert ? (h + 80f) : (w + 80f), 0f, EaseQuartIn);
                 DrawWipe(canvas, w, h, ColDarkWipe, vert ? 0f : off, vert ? off : 0f);
             }
         }
@@ -663,8 +482,8 @@ internal static class Program
     // 0A. COMPARAÇÃO 3D PINHOLE (PADRÃO): Colunas/prismas 3D sólidos sobre piso em perspectiva + câmera orbital Catmull-Rom + Cues por palavra
     private static void DrawArchetypeComparacao3D(SKCanvas canvas, SceneSpec sc, double t, double dur, SKColor accent, FontPack fonts)
     {
-        double fLocal = t * 60.0;
-        double fDur = Math.Max(12.0, dur * 60.0);
+        double fLocal = t * MoveFps;
+        double fDur = Math.Max(12.0, dur * MoveFps);
 
         // Câmera Pinhole 3D com Catmull-Rom e deriva linear sutil (nunca zera velocidade nas pontas!)
         double yaw = Camera3D.Spline(
@@ -696,7 +515,6 @@ internal static class Program
 
         Camera3D.DrawFloorGrid(canvas, cam, halfLines: 7, stepMeters: 0.92, groundY: 0.0, lineColor: accent, maxAlpha: 0.22f, strokeWidth: 1.8f);
 
-        // Pontos de profundidade 3D no espaço ao redor do palco
         using (var dustP = new SKPaint { IsAntialias = true })
         {
             for (int d = 0; d < 18; d++)
@@ -725,7 +543,7 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double stSec = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.16 + i * 0.30);
-            double rise = Moves.Arrive(fLocal, stSec * 60.0, 32.0);
+            double rise = Moves.Arrive(fLocal, stSec * MoveFps, 32.0);
             double targetH = Math.Max(0.38, 2.55 * (Math.Max(0.01, it.Valor) / maxV));
             double hMeters = Math.Max(0.04, targetH * rise);
             double px = x0 + i * spacing;
@@ -751,7 +569,7 @@ internal static class Program
             if (b.rise <= 0.005) continue;
             SKColor topCol = Moves.MixColor(b.col, ColWhite, 0.28);
             var (verts, faces) = Camera3D.BuildBox(b.basePos, boxW, b.hMeters, boxW, b.col, topCol);
-            double trace = Moves.Prog(fLocal, b.stSec * 60.0 + 4.0, 28.0);
+            double trace = Moves.Prog(fLocal, b.stSec * MoveFps + 4.0, 28.0);
             Camera3D.DrawSolidMesh(
                 canvas, cam, verts, faces, lightDir,
                 accentOverlay: ColWhite,
@@ -797,8 +615,8 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double stSec = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.16 + i * 0.30);
-            float op = Tween(t, stSec, 0.36, 0f, 1f, EasePower3Out);
-            float dx = Tween(t, stSec, 0.36, 26f, 0f, EasePower3Out);
+            float op = Tween(t, stSec, 0.36, 0f, 1f, EaseQuartOut);
+            float dx = Tween(t, stSec, 0.36, 26f, 0f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             var card = new SKRect(rx + dx, ry + i * cardStep, 1760f + dx, ry + i * cardStep + cardH);
@@ -820,15 +638,15 @@ internal static class Program
     // 0B. QUEDA E IMPACTO FÍSICO 3D (9,81 m/s²): Monólito 3D em queda livre reversa pousando cravado na palavra Cue + ondas de choque
     private static void DrawArchetypeQuedaImpacto3D(SKCanvas canvas, SceneSpec sc, double t, double dur, SKColor accent, FontPack fonts)
     {
-        double fLocal = t * 60.0;
-        double fDur = Math.Max(12.0, dur * 60.0);
+        double fLocal = t * MoveFps;
+        double fDur = Math.Max(12.0, dur * MoveFps);
 
         double landSec = ResolveCueLocalSec(sc, sc.Cue, -1.0, Math.Clamp(dur * 0.44, 0.80, 2.30));
-        double landFrame = landSec * 60.0;
+        double landFrame = landSec * MoveFps;
         double dropStartFrame = Math.Max(2.0, landFrame - 34.0);
 
-        double liftY = Moves.FreeFallLiftMeters(fLocal, dropStartFrame, landFrame, 60.0, 9.81);
-        double refDrop = Math.Max(0.6, Moves.FreeFallDropMeters(dropStartFrame, landFrame, 60.0, 9.81));
+        double liftY = Moves.FreeFallLiftMeters(fLocal, dropStartFrame, landFrame, MoveFps, 9.81);
+        double refDrop = Math.Max(0.6, Moves.FreeFallDropMeters(dropStartFrame, landFrame, MoveFps, 9.81));
 
         double afterImpactSec = Math.Max(0.0, t - landSec);
         double shakeAmp = afterImpactSec is > 0.0 and < 0.45 ? 6.0 * Math.Exp(-afterImpactSec * 7.5) : 0.0;
@@ -907,7 +725,7 @@ internal static class Program
 
         // Coluna direita: Telemetria + Cartões sincronizados
         float rx = 1164f, ry = 248f;
-        float mop = Tween(t, 0.14, 0.36, 0f, 1f, EasePower3Out);
+        float mop = Tween(t, 0.14, 0.36, 0f, 1f, EaseQuartOut);
         double curVal = Moves.CountTo(fLocal, Math.Max(0.0, landFrame - 26.0), 28.0, sc.ValorDe, sc.ValorPara);
         if (!string.IsNullOrWhiteSpace(sc.RotuloMedidor))
             DrawTextLine(canvas, sc.RotuloMedidor.ToUpperInvariant(), rx, ry, fonts.Inter800, fonts.Fallback, 19f, WithAlpha(accent, mop), 0.13f, 1.1f);
@@ -928,8 +746,8 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, landSec + 0.12 + i * 0.30);
-            float op = Tween(t, st, 0.36, 0f, 1f, EasePower3Out);
-            float dx = Tween(t, st, 0.36, 24f, 0f, EasePower3Out);
+            float op = Tween(t, st, 0.36, 0f, 1f, EaseQuartOut);
+            float dx = Tween(t, st, 0.36, 24f, 0f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             var cRect = new SKRect(rx + dx, ry + i * 156f, 1760f + dx, ry + i * 156f + 142f);
@@ -946,10 +764,10 @@ internal static class Program
     private static void DrawArchetypeMedidorDuplo(SKCanvas canvas, SceneSpec sc, double t, double dur, SKColor accent, FontPack fonts, SlidingAssetCache assets)
     {
         var leftCard = new SKRect(160f, 236f, 920f, 906f);
-        DrawGlassCard(canvas, leftCard, Tween(t, 0.12, 0.35, 0f, 1f, EasePower2Out));
+        DrawGlassCard(canvas, leftCard, Tween(t, 0.12, 0.35, 0f, 1f, EaseCubicOut));
 
         float cx = leftCard.MidX, cy = leftCard.MidY - 38f, radius = 195f;
-        float sweepProg = Tween(t, 0.22, Math.Min(1.6, dur * 0.55), 0f, 1f, EasePower3Out);
+        float sweepProg = Tween(t, 0.22, Math.Min(1.6, dur * 0.55), 0f, 1f, EaseQuartOut);
         double curVal = sc.ValorDe + (sc.ValorPara - sc.ValorDe) * sweepProg;
 
         // Trilha de fundo do arco 270° (135° .. 405°)
@@ -1013,13 +831,13 @@ internal static class Program
         float startY = anim != null ? 590f : 252f;
         if (!string.IsNullOrWhiteSpace(sc.DestaqueDir))
         {
-            float dop = Tween(t, 0.30, 0.40, 0f, 1f, EasePower3Out);
+            float dop = Tween(t, 0.30, 0.40, 0f, 1f, EaseQuartOut);
             DrawTextLine(canvas, sc.DestaqueDir, 980f, startY, fonts.Mont900, fonts.Fallback, 56f, WithAlpha(ColWhite, dop), -0.02f, 1.05f);
             startY += 74f;
         }
         if (!string.IsNullOrWhiteSpace(sc.TextoDir))
         {
-            float top2 = Tween(t, 0.38, 0.40, 0f, 1f, EasePower2Out);
+            float top2 = Tween(t, 0.38, 0.40, 0f, 1f, EaseCubicOut);
             startY = DrawWrappedText(canvas, sc.TextoDir, 980f, startY, 760f, fonts.Inter400, fonts.Fallback, 27f, WithAlpha(ColTextBody, top2), 1.30f) + 28f;
         }
 
@@ -1027,8 +845,8 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.45 + i * 0.32);
-            float op = Tween(t, st, 0.38, 0f, 1f, EasePower3Out);
-            float dx = Tween(t, st, 0.38, 28f, 0f, EasePower3Out);
+            float op = Tween(t, st, 0.38, 0f, 1f, EaseQuartOut);
+            float dx = Tween(t, st, 0.38, 28f, 0f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             var card = new SKRect(980f + dx, startY + i * 154f, 1760f + dx, startY + i * 154f + 136f);
@@ -1048,7 +866,7 @@ internal static class Program
     private static void DrawArchetypeCurvaFisica(SKCanvas canvas, SceneSpec sc, double t, double dur, SKColor accent, FontPack fonts)
     {
         var plotCard = new SKRect(160f, 236f, 1140f, 906f);
-        DrawGlassCard(canvas, plotCard, Tween(t, 0.10, 0.32, 0f, 1f, EasePower2Out));
+        DrawGlassCard(canvas, plotCard, Tween(t, 0.10, 0.32, 0f, 1f, EaseCubicOut));
 
         var plot = new SKRect(plotCard.Left + 74f, plotCard.Top + 64f, plotCard.Right - 56f, plotCard.Bottom - 70f);
 
@@ -1078,7 +896,7 @@ internal static class Program
                 new SKPoint(plot.Right, plot.Bottom - 8f),
             };
 
-        float prog = Tween(t, 0.22, Math.Min(2.0, dur * 0.62), 0f, 1f, EasePower2Out);
+        float prog = Tween(t, 0.22, Math.Min(2.0, dur * 0.62), 0f, 1f, EaseCubicOut);
         using var fullPath = BuildSmoothPath(pts);
         using var pm = new SKPathMeasure(fullPath, false);
         float totalLen = pm.Length;
@@ -1130,8 +948,8 @@ internal static class Program
 
         // Coluna direita: Métrica de impacto + Cartões com quebra de linha segura
         float rx = 1196f, ry = 252f;
-        float mop = Tween(t, 0.28, 0.42, 0f, 1f, EasePower3Out);
-        double curVal = sc.ValorDe + (sc.ValorPara - sc.ValorDe) * Tween(t, 0.28, 1.1, 0f, 1f, EasePower3Out);
+        float mop = Tween(t, 0.28, 0.42, 0f, 1f, EaseQuartOut);
+        double curVal = sc.ValorDe + (sc.ValorPara - sc.ValorDe) * Tween(t, 0.28, 1.1, 0f, 1f, EaseQuartOut);
         if (!string.IsNullOrWhiteSpace(sc.RotuloMedidor))
             DrawTextLine(canvas, sc.RotuloMedidor.ToUpperInvariant(), rx, ry, fonts.Inter800, fonts.Fallback, 19f, WithAlpha(accent, mop), 0.13f, 1.1f);
 
@@ -1146,7 +964,7 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.65 + i * 0.35);
-            float op = Tween(t, st, 0.38, 0f, 1f, EasePower3Out);
+            float op = Tween(t, st, 0.38, 0f, 1f, EaseQuartOut);
             if (op <= 0.001f) continue;
             var cRect = new SKRect(rx, ry + i * 162f, 1760f, ry + i * 162f + 148f);
             DrawGlassCard(canvas, cRect, op);
@@ -1171,8 +989,8 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.18 + i * 0.28);
-            float op = Tween(t, st, 0.35, 0f, 1f, EasePower2Out);
-            float grow = Tween(t, st, 0.85, 0f, 1f, EasePower3Out);
+            float op = Tween(t, st, 0.35, 0f, 1f, EaseCubicOut);
+            float grow = Tween(t, st, 0.85, 0f, 1f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             float y = top0 + i * rowH;
@@ -1200,7 +1018,7 @@ internal static class Program
     private static void DrawArchetypeAnatomiaRadar(SKCanvas canvas, SceneSpec sc, double t, double dur, SKColor accent, FontPack fonts, SlidingAssetCache assets)
     {
         var leftRect = new SKRect(160f, 236f, 900f, 906f);
-        DrawGlassCard(canvas, leftRect, Tween(t, 0.10, 0.30, 0f, 1f, EasePower2Out));
+        DrawGlassCard(canvas, leftRect, Tween(t, 0.10, 0.30, 0f, 1f, EaseCubicOut));
 
         var anim = assets.GetLottie(sc.Lottie);
         if (anim != null)
@@ -1221,7 +1039,7 @@ internal static class Program
             using (var swP = new SKPaint { Color = WithAlpha(accent, 0.22f), Style = SKPaintStyle.Fill, IsAntialias = true })
                 canvas.DrawArc(swRect, sweepAng - 38f, 38f, true, swP);
 
-            double curV = sc.ValorDe + (sc.ValorPara - sc.ValorDe) * Tween(t, 0.2, Math.Min(1.5, dur * 0.55), 0f, 1f, EasePower3Out);
+            double curV = sc.ValorDe + (sc.ValorPara - sc.ValorDe) * Tween(t, 0.2, Math.Min(1.5, dur * 0.55), 0f, 1f, EaseQuartOut);
             string centerStr = FormatPtNumber(curV, sc.Casas) + sc.Sufixo;
             float cw = MeasureTrackedText(centerStr, fonts.Mont900, fonts.Fallback, 66f, -0.03f);
             DrawTextLine(canvas, centerStr, cx - cw * 0.5f, cy - 34f, fonts.Mont900, fonts.Fallback, 66f, ColWhite, -0.03f, 1.0f);
@@ -1236,8 +1054,8 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.28 + i * 0.36);
-            float op = Tween(t, st, 0.40, 0f, 1f, EasePower3Out);
-            float dx = Tween(t, st, 0.40, 26f, 0f, EasePower3Out);
+            float op = Tween(t, st, 0.40, 0f, 1f, EaseQuartOut);
+            float dx = Tween(t, st, 0.40, 26f, 0f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             var card = new SKRect(956f + dx, 236f + i * 228f, 1760f + dx, 236f + i * 228f + 200f);
@@ -1266,7 +1084,7 @@ internal static class Program
             DrawTextLine(canvas, sc.Badge, scx - bw * 0.5f, scy - 16f, fonts.Mont900, fonts.Fallback, 28f, ColWhite, -0.02f, 1.1f);
         }
 
-        float hop = Tween(t, 0.16, 0.40, 0f, 1f, EasePower3Out);
+        float hop = Tween(t, 0.16, 0.40, 0f, 1f, EaseQuartOut);
         if (!string.IsNullOrWhiteSpace(sc.DestaqueDir))
             DrawTextLine(canvas, sc.DestaqueDir, 364f, 254f, fonts.Mont900, fonts.Fallback, 50f, WithAlpha(ColWhite, hop), -0.02f, 1.08f);
         if (!string.IsNullOrWhiteSpace(sc.TextoDir))
@@ -1278,9 +1096,9 @@ internal static class Program
         {
             var it = sc.Itens[i];
             double st = ResolveCueLocalSec(sc, it.Cue, it.Em, 0.34 + i * 0.22);
-            float op = Tween(t, st, 0.42, 0f, 1f, EasePower3Out);
-            float dy = Tween(t, st, 0.42, 26f, 0f, EasePower3Out);
-            float grow = Tween(t, st, 0.80, 0f, 1f, EasePower3Out);
+            float op = Tween(t, st, 0.42, 0f, 1f, EaseQuartOut);
+            float dy = Tween(t, st, 0.42, 26f, 0f, EaseQuartOut);
+            float grow = Tween(t, st, 0.80, 0f, 1f, EaseQuartOut);
             if (op <= 0.001f) continue;
 
             float x = 160f + i * (colW + gap);
@@ -1420,7 +1238,6 @@ internal static class Program
         anim.Render(canvas, new SKRect(box.Left + (box.Width - dw) * 0.5f, box.Top + (box.Height - dh) * 0.5f, box.Left + (box.Width + dw) * 0.5f, box.Top + (box.Height + dh) * 0.5f));
     }
 
-    // Cache SKTextBlob (zero re-shaping de letra a cada frame!)
     private sealed record BlobKey(string Text, IntPtr Tf, float Size, int TrackM, int LineHM);
     private sealed record ShapedLine(SKTextBlob? Blob, float Width, float BaseOff);
     private static readonly ConcurrentDictionary<BlobKey, ShapedLine> _blobs = new();
@@ -1486,46 +1303,13 @@ internal static class Program
         return cy;
     }
 
-    private static unsafe void ConvertBgraToNv12Bt709(byte* bgra, byte* nv12, int width, int height)
-    {
-        byte* yPlane = nv12;
-        byte* uvPlane = nv12 + (width * height);
-        for (int y = 0; y < height; y += 2)
-        {
-            byte* r0 = bgra + (y * width * 4), r1 = r0 + (width * 4);
-            byte* y0 = yPlane + (y * width), y1 = y0 + width;
-            byte* uv = uvPlane + ((y >> 1) * width);
-            for (int x = 0; x < width; x += 2)
-            {
-                int i0 = x * 4, i1 = i0 + 4;
-                int b00 = r0[i0], g00 = r0[i0 + 1], cr00 = r0[i0 + 2];
-                int b01 = r0[i1], g01 = r0[i1 + 1], cr01 = r0[i1 + 2];
-                int b10 = r1[i0], g10 = r1[i0 + 1], cr10 = r1[i0 + 2];
-                int b11 = r1[i1], g11 = r1[i1 + 1], cr11 = r1[i1 + 2];
-
-                y0[x]     = (byte)(((47 * cr00 + 157 * g00 + 16 * b00 + 128) >> 8) + 16);
-                y0[x + 1] = (byte)(((47 * cr01 + 157 * g01 + 16 * b01 + 128) >> 8) + 16);
-                y1[x]     = (byte)(((47 * cr10 + 157 * g10 + 16 * b10 + 128) >> 8) + 16);
-                y1[x + 1] = (byte)(((47 * cr11 + 157 * g11 + 16 * b11 + 128) >> 8) + 16);
-
-                int ra = (cr00 + cr01 + cr10 + cr11 + 2) >> 2;
-                int ga = (g00 + g01 + g10 + g11 + 2) >> 2;
-                int ba = (b00 + b01 + b10 + b11 + 2) >> 2;
-                uv[x]     = (byte)(((-26 * ra -  87 * ga + 112 * ba + 128) >> 8) + 128);
-                uv[x + 1] = (byte)(((112 * ra - 102 * ga -  10 * ba + 128) >> 8) + 128);
-            }
-        }
-    }
-
     private static string FindFontsDir(string exeDir, string epDir)
     {
         string[] candidates =
         {
             Path.Combine(epDir, "assets", "fonts"),
             Path.Combine(exeDir, "fonts"),
-            PathExt.FullPathOrSelf(Path.Combine(exeDir, "..", "..", "..", "fonts")),
-            @"D:\Desktop\MASTER CREATE\motor\csharp_master\fonts",
-            @"D:\Desktop\MASTER CREATE\exemplos\demo_falcon9_pouso_30s\assets\fonts",
+            Path.GetFullPath(Path.Combine(exeDir, "..", "..", "..", "fonts")),
         };
         foreach (string c in candidates) if (Directory.Exists(c)) return c;
         throw new DirectoryNotFoundException("Pasta de fontes não encontrada.");
@@ -1559,13 +1343,8 @@ internal static class Program
         t <= st ? from : (t >= st + dur || dur <= 0 ? to : (float)(from + (to - from) * ease(Math.Clamp((t - st) / dur, 0, 1))));
 
     private static double EaseLinear(double p) => p;
-    private static double EasePower2Out(double p) => 1.0 - Math.Pow(1.0 - p, 3.0);
-    private static double EasePower3Out(double p) => 1.0 - Math.Pow(1.0 - p, 4.0);
-    private static double EasePower3In(double p) => Math.Pow(p, 4.0);
+    private static double EaseCubicOut(double p) => 1.0 - Math.Pow(1.0 - p, 3.0);
+    private static double EaseQuartOut(double p) => 1.0 - Math.Pow(1.0 - p, 4.0);
+    private static double EaseQuartIn(double p) => Math.Pow(p, 4.0);
     private static double EaseBackOut(double p, double o) => 1.0 + (o + 1.0) * Math.Pow(p - 1.0, 3.0) + o * Math.Pow(p - 1.0, 2.0);
-}
-
-internal static class PathExt
-{
-    public static string FullPathOrSelf(string p) { try { return Path.GetFullPath(p); } catch { return p; } }
 }

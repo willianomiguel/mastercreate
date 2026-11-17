@@ -32,7 +32,7 @@ internal static class Program
     {
         string outDir = args.Length > 0 ? args[0] : AppContext.BaseDirectory;
         Directory.CreateDirectory(outDir);
-        string masterRoot = @"D:\Desktop\MASTER CREATE";
+        string masterRoot = MasterPaths.Root;
         string acervoRoot = Path.Combine(masterRoot, "acervo", "modelos");
 
         string fontBold = Path.Combine(masterRoot, "motor", "csharp_master", "fonts", "montserrat-v31-latin_latin-ext-800.ttf");

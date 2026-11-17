@@ -10,3 +10,5 @@ obj/
 *.png
 *.ttf
 node_modules/
+__pycache__/
+*.pyc

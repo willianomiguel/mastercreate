@@ -17,6 +17,7 @@ import math
 import os
 import re
 import struct
+import sys
 import urllib.parse
 import urllib.request
 from typing import Any
@@ -210,7 +211,8 @@ class _GltfDoc:
                 raw_bytes = buf[off:off + length]
             elif "uri" in img_def:
                 raw_bytes = _fetch_bytes(img_def["uri"], self.source_uri, self.uri_map)
-        except Exception:
+        except Exception as e:
+            print(f"[aviso] textura {img_idx} não carregada ({e!r}); modelo seguirá sem ela.", file=sys.stderr)
             raw_bytes = None
 
         if not raw_bytes:
@@ -220,7 +222,8 @@ class _GltfDoc:
             im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
             self._images_cache[img_idx] = im
             return im
-        except Exception:
+        except Exception as e:
+            print(f"[aviso] textura {img_idx} ilegível ({e!r}); modelo seguirá sem ela.", file=sys.stderr)
             self._images_cache[img_idx] = None
             return None
 
