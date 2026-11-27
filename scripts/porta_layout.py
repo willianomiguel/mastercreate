@@ -31,12 +31,193 @@ SAFE_BOTTOM = 1036
 VIEW_W = 1920
 VIEW_H = 1080
 
+ASPECT_PRESETS = {
+    # 16:9 padrão MASTER CREATE (1920x1080)
+    '16:9': {'w': 1920, 'h': 1080, 'left': 64, 'right': 1856, 'top': 36, 'bottom': 1036},
+    # 9:16 vertical Shorts/Reels/TikTok (1080x1920): topo 12%, base 20% livre da UI, lados 6%
+    '9:16': {'w': 1080, 'h': 1920, 'left': 65, 'right': 1015, 'top': 230, 'bottom': 1536},
+    # 4:5 feed vertical (1080x1350): lados 6%, topo 6%, base 10%
+    '4:5': {'w': 1080, 'h': 1350, 'left': 65, 'right': 1015, 'top': 81, 'bottom': 1215},
+    # 1:1 quadrado (1080x1080): lados 6%, topo 6%, base 10%
+    '1:1': {'w': 1080, 'h': 1080, 'left': 65, 'right': 1015, 'top': 65, 'bottom': 972},
+}
+
 GSAP_CDN = 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js'
+
+
+def _hex_para_rgb(h: str) -> list[int] | None:
+    s = h.strip().lstrip('#')
+    if len(s) == 3:
+        s = ''.join(c * 2 for c in s)
+    if len(s) != 6 or not re.fullmatch(r'[0-9a-fA-F]{6}', s):
+        return None
+    return [int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)]
+
+
+def carrega_paleta_opcoes(paleta_csv: str | None, tema_id: str | None) -> list[list[int]]:
+    cores: list[list[int]] = []
+    if tema_id:
+        temas_arq = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'acervo', 'temas.json')
+        if os.path.exists(temas_arq):
+            doc = json.load(open(temas_arq, encoding='utf-8'))
+            t_obj = next((t for t in doc.get('temas', []) if t.get('id') == tema_id), None)
+            if t_obj:
+                for hx in list(t_obj.get('fundo', [])) + ([t_obj['acento']] if t_obj.get('acento') else []):
+                    rgb = _hex_para_rgb(hx)
+                    if rgb:
+                        cores.append(rgb)
+    if paleta_csv:
+        for tok in re.split(r'[,;\s]+', paleta_csv.strip()):
+            if tok:
+                rgb = _hex_para_rgb(tok)
+                if rgb:
+                    cores.append(rgb)
+    return cores
+
 
 JS_MEDIR_CENA = r"""
 (cfg) => {
   const SAFE = cfg.safe;
-  const W = 1920, H = 1080;
+  const W = cfg.viewW || 1920, H = cfg.viewH || 1080;
+  const PALETA = Array.isArray(cfg.paleta) ? cfg.paleta : [];
+  const MAX_DELTA_E = typeof cfg.maxDeltaE === 'number' ? cfg.maxDeltaE : 14.0;
+  const CHECAR_CONTRASTE = cfg.checarContraste !== false;
+
+  function parseRgba(str) {
+    if (!str || str === 'none' || str === 'transparent') return null;
+    const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/i);
+    if (m) {
+      return [
+        Math.min(255, Math.max(0, parseFloat(m[1]))),
+        Math.min(255, Math.max(0, parseFloat(m[2]))),
+        Math.min(255, Math.max(0, parseFloat(m[3]))),
+        m[4] === undefined ? 1.0 : Math.min(1, Math.max(0, parseFloat(m[4]))),
+      ];
+    }
+    const mh = str.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (mh) {
+      let h = mh[1];
+      if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), 1.0];
+    }
+    return null;
+  }
+
+  function blendSobre(fg, bg) {
+    const a = fg[3];
+    const ia = 1.0 - a;
+    return [fg[0] * a + bg[0] * ia, fg[1] * a + bg[1] * ia, fg[2] * a + bg[2] * ia, 1.0];
+  }
+
+  function luminanciaWcag(rgb) {
+    const lin = [rgb[0], rgb[1], rgb[2]].map(v => {
+      const s = v / 255.0;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function razaoContraste(c1, c2) {
+    const l1 = luminanciaWcag(c1);
+    const l2 = luminanciaWcag(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function rgbParaLab(rgb) {
+    const lin = [rgb[0], rgb[1], rgb[2]].map(v => {
+      const s = v / 255.0;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    let x = (lin[0]*0.4124564 + lin[1]*0.3575761 + lin[2]*0.1804375) / 0.95047;
+    let y = (lin[0]*0.2126729 + lin[1]*0.7151522 + lin[2]*0.0721750) / 1.00000;
+    let z = (lin[0]*0.0193339 + lin[1]*0.1191920 + lin[2]*0.9503041) / 1.08883;
+    const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16.0 / 116.0);
+    const fx = f(x), fy = f(y), fz = f(z);
+    return [116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz)];
+  }
+
+  function deltaE76(rgb1, rgb2) {
+    const a = rgbParaLab(rgb1), b = rgbParaLab(rgb2);
+    return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  }
+
+  function rgbHex(rgb) {
+    return '#' + [0,1,2].map(i => Math.round(rgb[i]).toString(16).padStart(2, '0')).join('');
+  }
+
+  function extraiCorElementoFundo(node) {
+    const st = window.getComputedStyle(node);
+    const op = parseFloat(st.opacity || '1');
+    const tag = node.tagName.toLowerCase();
+    if (['rect', 'circle', 'ellipse', 'polygon', 'path'].includes(tag)) {
+      const fl = parseRgba(st.fill);
+      const fo = parseFloat(st.fillOpacity || '1');
+      if (fl && fl[3] * fo * op > 0.04) {
+        return [fl[0], fl[1], fl[2], Math.min(1, fl[3] * fo * op)];
+      }
+    }
+    const bgc = parseRgba(st.backgroundColor);
+    if (bgc && bgc[3] * op > 0.04) {
+      return [bgc[0], bgc[1], bgc[2], Math.min(1, bgc[3] * op)];
+    }
+    const bgi = st.backgroundImage || '';
+    if (bgi && bgi !== 'none') {
+      const stops = [];
+      const rx = /rgba?\(\s*[\d.]+[,\s]+[\d.]+[,\s]+[\d.]+(?:[,/\s]+[\d.]+)?\s*\)|#[0-9a-f]{3,6}/gi;
+      let m;
+      while ((m = rx.exec(bgi)) !== null) {
+        const c = parseRgba(m[0]);
+        if (c && c[3] > 0.1) stops.push(c);
+      }
+      if (stops.length > 0) {
+        const mr = stops.reduce((s, c) => s + c[0], 0) / stops.length;
+        const mg = stops.reduce((s, c) => s + c[1], 0) / stops.length;
+        const mb = stops.reduce((s, c) => s + c[2], 0) / stops.length;
+        const ma = stops.reduce((s, c) => s + c[3], 0) / stops.length;
+        return [mr, mg, mb, Math.min(1, ma * op)];
+      }
+    }
+    return null;
+  }
+
+  function resolveFundoAtras(el, cx, cy) {
+    const px = Math.min(W - 2, Math.max(2, cx));
+    const py = Math.min(H - 2, Math.max(2, cy));
+    const pilha = document.elementsFromPoint(px, py);
+    let passouAlvo = false;
+    const camadas = [];
+    let midiaDinamica = false;
+    for (const nd of pilha) {
+      if (nd === el || el.contains(nd)) {
+        passouAlvo = true;
+        // Mas se o próprio elemento tem background-color/pílula, ele entra primeiro!
+        if (nd === el) {
+          const proprio = extraiCorElementoFundo(el);
+          if (proprio) camadas.push(proprio);
+        }
+        continue;
+      }
+      if (!passouAlvo) continue;
+      const tg = nd.tagName.toLowerCase();
+      if (['img', 'video', 'canvas'].includes(tg)) {
+        midiaDinamica = true;
+        break;
+      }
+      const c = extraiCorElementoFundo(nd);
+      if (c) {
+        camadas.push(c);
+        if (c[3] >= 0.97) break;
+      }
+    }
+    let base = [8, 17, 31, 1.0];
+    const bodyBg = extraiCorElementoFundo(document.body);
+    if (bodyBg && bodyBg[3] > 0.5) base = [bodyBg[0], bodyBg[1], bodyBg[2], 1.0];
+    for (let i = camadas.length - 1; i >= 0; i--) {
+      base = blendSobre(camadas[i], base);
+    }
+    const opAcum = camadas.reduce((acc, c) => acc + (1 - acc) * c[3], 0);
+    return { rgb: base, midiaDinamica: midiaDinamica && opAcum < 0.65 };
+  }
 
   function visivel(el) {
     let cur = el;
@@ -134,6 +315,17 @@ JS_MEDIR_CENA = r"""
       ((ovY === 'hidden' || ovY === 'clip') && el.scrollHeight > el.clientHeight + 6)
     );
 
+    const fontSize = parseFloat(st.fontSize || '20') || 20;
+    const fwRaw = st.fontWeight || '400';
+    const fontWeight = fwRaw === 'bold' ? 700 : (parseInt(fwRaw, 10) || 400);
+    const corRaw = (tag === 'text' && st.fill && st.fill !== 'none') ? st.fill : st.color;
+    const fgParsed = parseRgba(corRaw) || [255, 255, 255, 1.0];
+    const cx = r.left + r.width * 0.5;
+    const cy = r.top + r.height * 0.5;
+    const bgInfo = resolveFundoAtras(el, cx, cy);
+    const fgComp = blendSobre(fgParsed, bgInfo.rgb);
+    const temSombraForte = !!(st.textShadow && st.textShadow !== 'none' && /rgba?\([^)]*0\.[6-9]|rgba?\([^)]*,\s*1\s*\)/i.test(st.textShadow));
+
     textos.push({
       sel: idCurto(el),
       texto: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
@@ -149,6 +341,12 @@ JS_MEDIR_CENA = r"""
       cortado,
       scrollW: el.scrollWidth || 0,
       clientW: el.clientWidth || 0,
+      fontSize,
+      fontWeight,
+      fgRgb: fgComp,
+      bgRgb: bgInfo.rgb,
+      bgDinamico: bgInfo.midiaDinamica,
+      temSombraForte,
     });
   }
 
@@ -205,12 +403,12 @@ JS_MEDIR_CENA = r"""
 
   const diags = [];
 
-  // Regra A: Fora da área segura 1920x1080
+  // Regra A: Fora da área segura (16:9 / 9:16 / 4:5 / 1:1) + Texto Cortado + Contraste WCAG + Paleta ΔE
   for (const t of textos) {
     const limTop = SAFE.top;
-    const limBot = t.credito ? 1068 : SAFE.bottom;
+    const limBot = t.credito ? (H - 12) : SAFE.bottom;
     const limLeft = t.credito ? 24 : SAFE.left;
-    const limRight = t.credito ? 1896 : SAFE.right;
+    const limRight = t.credito ? (W - 24) : SAFE.right;
 
     const violacoes = [];
     const fixes = {};
@@ -251,6 +449,58 @@ JS_MEDIR_CENA = r"""
         medida: `scrollWidth=${t.scrollW}px > clientWidth=${t.clientW}px`,
         correcoes_suportadas: { aumentar_largura_px: t.scrollW + 16, ou_reduzir_fonte: true },
       });
+    }
+
+    // Regra D: Contraste WCAG 2.1 (4.5:1 corpo normal; 3.0:1 título grande >=28px ou >=22px negrito)
+    if (CHECAR_CONTRASTE && !t.credito && !t.bgDinamico) {
+      const ehGrande = t.fontSize >= 28 || (t.fontSize >= 22 && t.fontWeight >= 700);
+      const pisoContraste = ehGrande ? 3.0 : 4.5;
+      const razao = Math.round(razaoContraste(t.fgRgb, t.bgRgb) * 100) / 100;
+      // Sombra densa em texto grande dá margem leve de 0.35 sobre gradientes, mas nunca aceita texto ilegível
+      const pisoEfetivo = (ehGrande && t.temSombraForte) ? (pisoContraste - 0.3) : pisoContraste;
+      if (razao < pisoEfetivo) {
+        const lumBg = luminanciaWcag(t.bgRgb);
+        diags.push({
+          regra: 'cor/contraste-baixo',
+          sujeito: t.sel,
+          texto: t.texto,
+          caixa: { x: t.x, y: t.y, w: t.w, h: t.h },
+          medida: `contraste WCAG ${razao}:1 < ${pisoContraste}:1 (texto ${rgbHex(t.fgRgb)} sobre fundo ${rgbHex(t.bgRgb)}, ${Math.round(t.fontSize)}px)`,
+          correcoes_suportadas: {
+            cor_texto_sugerida: lumBg < 0.25 ? '#ffffff' : '#0b0f14',
+            ou_adicionar_scrim_fundo: lumBg < 0.25 ? 'rgba(8, 17, 31, 0.86)' : 'rgba(255, 255, 255, 0.90)',
+          },
+        });
+      }
+    }
+
+    // Regra E: Fidelidade à Paleta / Tema (CIELAB ΔE76 em cores saturadas quando --paleta ou --tema for informado)
+    if (PALETA.length > 0 && !t.credito) {
+      const labFg = rgbParaLab(t.fgRgb);
+      const croma = Math.hypot(labFg[1], labFg[2]);
+      if (croma >= 14.0) {
+        let menorDe = Infinity;
+        let maisProxima = PALETA[0];
+        for (const pRgb of PALETA) {
+          const de = deltaE76(t.fgRgb, pRgb);
+          if (de < menorDe) {
+            menorDe = de;
+            maisProxima = pRgb;
+          }
+        }
+        if (menorDe > MAX_DELTA_E) {
+          diags.push({
+            regra: 'cor/fora-da-paleta',
+            sujeito: t.sel,
+            texto: t.texto,
+            caixa: { x: t.x, y: t.y, w: t.w, h: t.h },
+            medida: `cor ${rgbHex(t.fgRgb)} dista ΔE=${Math.round(menorDe * 10) / 10} (> ${MAX_DELTA_E}) da paleta do estilo`,
+            correcoes_suportadas: {
+              trocar_para_hex_da_paleta: rgbHex(maisProxima),
+            },
+          });
+        }
+      }
     }
   }
 
@@ -366,8 +616,8 @@ def descobre_cenas(alvo: str):
     return p, cenas
 
 
-def monta_html_hospedeiro(html_cena: str, base_dir: str, sid: str) -> str:
-    """Envolve um `<template>` HyperFrames (ou HTML puro) num palco 1920x1080 idêntico ao renderer."""
+def monta_html_hospedeiro(html_cena: str, base_dir: str, sid: str, view_w: int = VIEW_W, view_h: int = VIEW_H) -> str:
+    """Envolve um `<template>` HyperFrames (ou HTML puro) num palco idêntico ao renderer."""
     base_uri = Path(base_dir).resolve().as_uri().rstrip('/') + '/'
     m = re.search(r'<template[^>]*>(.*)</template>', html_cena, flags=re.S | re.I)
     miolo = m.group(1) if m else html_cena
@@ -386,8 +636,8 @@ def monta_html_hospedeiro(html_cena: str, base_dir: str, sid: str) -> str:
   <script src="{GSAP_CDN}"></script>
   <style>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #08111f; }}
-    #hf-stage {{ position: relative; width: 1920px; height: 1080px; overflow: hidden; }}
+    html, body {{ width: {view_w}px; height: {view_h}px; overflow: hidden; background: #08111f; }}
+    #hf-stage {{ position: relative; width: {view_w}px; height: {view_h}px; overflow: hidden; }}
   </style>
   <script>
     window.__timelines = window.__timelines || {{}};
@@ -402,10 +652,11 @@ def monta_html_hospedeiro(html_cena: str, base_dir: str, sid: str) -> str:
 </html>"""
 
 
-def anota_captura_png(caminho_png: str, diags_cena: list, sid: str):
+def anota_captura_png(caminho_png: str, diags_cena: list, sid: str, preset_safe: dict | None = None):
     """Desenha moldura da área segura + caixas vermelhas/âmbar dos problemas detectados."""
     from PIL import Image, ImageDraw, ImageFont
 
+    sf = preset_safe or ASPECT_PRESETS['16:9']
     with Image.open(caminho_png) as im:
         rgba = im.convert('RGBA')
     over = Image.new('RGBA', rgba.size, (0, 0, 0, 0))
@@ -416,13 +667,15 @@ def anota_captura_png(caminho_png: str, diags_cena: list, sid: str):
         fnt = ImageFont.load_default()
 
     # Área segura pontilhada sutil
-    dr.rectangle([SAFE_LEFT, SAFE_TOP, SAFE_RIGHT, SAFE_BOTTOM], outline=(56, 189, 248, 120), width=2)
+    dr.rectangle([sf['left'], sf['top'], sf['right'], sf['bottom']], outline=(56, 189, 248, 120), width=2)
 
     cores = {
         'svg/rotulo-sobre-rota': (249, 115, 22, 235),
         'layout/colisao-texto': (239, 68, 68, 235),
         'layout/fora-area-segura': (234, 179, 8, 235),
         'layout/texto-cortado': (236, 72, 153, 235),
+        'cor/contraste-baixo': (168, 85, 247, 235),
+        'cor/fora-da-paleta': (20, 184, 166, 235),
     }
     for idx, d in enumerate(diags_cena, 1):
         cor = cores.get(d['regra'], (239, 68, 68, 235))
@@ -433,7 +686,7 @@ def anota_captura_png(caminho_png: str, diags_cena: list, sid: str):
             dr.rectangle([x0 - 4, y0 - 4, x1 + 4, y1 + 4], fill=(cor[0], cor[1], cor[2], 48), outline=cor, width=4)
             etiqueta = f"#{idx} {d['regra']}"
             ty = max(8, y0 - 32)
-            tx = max(8, min(x0, VIEW_W - 380))
+            tx = max(8, min(x0, sf['w'] - 380))
             dr.rectangle([tx, ty, tx + min(420, len(etiqueta) * 13 + 16), ty + 28], fill=(8, 17, 31, 235), outline=cor, width=2)
             dr.text((tx + 8, ty + 3), etiqueta, fill=(255, 255, 255, 255), font=fnt)
         pt = d.get('ponto_colisao')
@@ -450,13 +703,25 @@ def anota_captura_png(caminho_png: str, diags_cena: list, sid: str):
     comp.save(caminho_png, quality=92)
 
 
-def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprovadas: bool = False) -> dict:
+def auditar_layout(
+    alvo: str,
+    pasta_capturas: str | None = None,
+    capturar_aprovadas: bool = False,
+    aspecto: str = '16:9',
+    paleta_rgb: list[list[int]] | None = None,
+    max_delta_e: float = 14.0,
+    checar_contraste: bool = True,
+) -> dict:
     from playwright.sync_api import sync_playwright
+
+    preset = ASPECT_PRESETS.get(aspecto, ASPECT_PRESETS['16:9'])
+    vw, vh = preset['w'], preset['h']
 
     base_dir, cenas = descobre_cenas(alvo)
     if not cenas:
         return {
             'passou': False,
+            'aspecto': aspecto,
             'cenas_avaliadas': 0,
             'falhas': [f'nenhuma composição HTML encontrada em {alvo}'],
             'diagnosticos': [],
@@ -471,7 +736,7 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
-        context = browser.new_context(viewport={'width': VIEW_W, 'height': VIEW_H}, device_scale_factor=1)
+        context = browser.new_context(viewport={'width': vw, 'height': vh}, device_scale_factor=1)
         page = context.new_page()
 
         for info in cenas:
@@ -484,7 +749,7 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
 
             page.on('pageerror', on_err)
             html_bruto = open(arq, encoding='utf-8', errors='replace').read()
-            html_final = monta_html_hospedeiro(html_bruto, base_dir, sid)
+            html_final = monta_html_hospedeiro(html_bruto, base_dir, sid, view_w=vw, view_h=vh)
             page.set_content(html_final, wait_until='load')
             page.wait_for_timeout(60)
 
@@ -521,7 +786,19 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
                 page.wait_for_timeout(20)
                 med = page.evaluate(
                     JS_MEDIR_CENA,
-                    {'safe': {'left': SAFE_LEFT, 'right': SAFE_RIGHT, 'top': SAFE_TOP, 'bottom': SAFE_BOTTOM}},
+                    {
+                        'viewW': vw,
+                        'viewH': vh,
+                        'safe': {
+                            'left': preset['left'],
+                            'right': preset['right'],
+                            'top': preset['top'],
+                            'bottom': preset['bottom'],
+                        },
+                        'paleta': paleta_rgb or [],
+                        'maxDeltaE': max_delta_e,
+                        'checarContraste': checar_contraste,
+                    },
                 )
                 max_textos = max(max_textos, med['qtd_textos'])
                 max_rotas = max(max_rotas, med['qtd_rotas_svg'])
@@ -558,7 +835,7 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
                 page.wait_for_timeout(25)
                 out_png = os.path.join(pasta_capturas, f'{sid}_layout.png')
                 page.screenshot(path=out_png)
-                anota_captura_png(out_png, diags_cena, sid)
+                anota_captura_png(out_png, diags_cena, sid, preset_safe=preset)
                 capturas_geradas.append(out_png)
 
             resumo_cenas.append({
@@ -575,6 +852,8 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
     falhas = [f"[{d['cena']} @ {d['instante_s']}s] {d['regra']} em {d['sujeito']}: {d['medida']}" for d in todos_diags]
     return {
         'passou': len(todos_diags) == 0,
+        'aspecto': aspecto,
+        'safe_zone': preset,
         'cenas_avaliadas': len(cenas),
         'total_problemas': len(todos_diags),
         'resumo_cenas': resumo_cenas,
@@ -585,9 +864,14 @@ def auditar_layout(alvo: str, pasta_capturas: str | None = None, capturar_aprova
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Porta 2b — Auditoria geométrica DOM/SVG de composições HyperFrames.')
+    ap = argparse.ArgumentParser(description='Porta 2b — Auditoria geométrica DOM/SVG, contraste WCAG e paleta.')
     ap.add_argument('alvo', help='Pasta do episódio, pasta `video/`, `compositions/` ou arquivo `.html`')
-    ap.add_argument('--capturas', help='Salva PNGs 1920x1080 anotados com caixas de colisão/área segura')
+    ap.add_argument('--aspecto', choices=list(ASPECT_PRESETS), default='16:9', help='Proporção e safe zone (16:9, 9:16, 4:5, 1:1)')
+    ap.add_argument('--paleta', help='Lista opcional de hex da marca/estilo separados por vírgula (ex.: "#08111f,#1f5d8c,#d9541e,#93c5fd")')
+    ap.add_argument('--tema', help='ID opcional de tema em acervo/temas.json para validar fidelidade cromática (ΔE)')
+    ap.add_argument('--max-delta-e', type=float, default=14.0, help='Teto CIELAB ΔE76 quando --paleta ou --tema é usado (padrão: 14.0)')
+    ap.add_argument('--sem-contraste', action='store_true', help='Desativa checagem de contraste WCAG 4.5:1 / 3.0:1')
+    ap.add_argument('--capturas', help='Salva PNGs anotados com caixas de colisão/área segura/contraste')
     ap.add_argument('--capturar-aprovadas', action='store_true', help='Com --capturas, salva também o PNG das cenas aprovadas')
     a = ap.parse_args()
 
@@ -595,7 +879,16 @@ def main():
         print(json.dumps({'passou': False, 'falhas': [f'caminho não existe: {a.alvo}']}, ensure_ascii=False, indent=1))
         sys.exit(1)
 
-    res = auditar_layout(a.alvo, pasta_capturas=a.capturas, capturar_aprovadas=a.capturar_aprovadas)
+    paleta_rgb = carrega_paleta_opcoes(a.paleta, a.tema)
+    res = auditar_layout(
+        a.alvo,
+        pasta_capturas=a.capturas,
+        capturar_aprovadas=a.capturar_aprovadas,
+        aspecto=a.aspecto,
+        paleta_rgb=paleta_rgb,
+        max_delta_e=a.max_delta_e,
+        checar_contraste=not a.sem_contraste,
+    )
     print(json.dumps(res, ensure_ascii=False, indent=1))
     sys.exit(0 if res['passou'] else 1)
 

@@ -1,0 +1,15 @@
+{
+  "duration": 15,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#beat-1-card", "bySec": 0.3 },
+    { "kind": "before", "a": "#beat-1-card", "b": "#beat-2-card" },
+    { "kind": "before", "a": "#beat-2-card", "b": "#beat-3-card" },
+    { "kind": "before", "a": "#beat-3-card", "b": "#beat-4-card" },
+    { "kind": "staysInFrame", "selector": "#beat-1-card" },
+    { "kind": "staysInFrame", "selector": "#beat-2-card" },
+    { "kind": "staysInFrame", "selector": "#beat-3-card" },
+    { "kind": "staysInFrame", "selector": "#beat-4-card" },
+    { "kind": "staysInFrame", "selector": "#stage-rail" },
+    { "kind": "keepsMoving", "withinSelector": "#root" }
+  ]
+}

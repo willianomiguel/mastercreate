@@ -316,6 +316,9 @@ def main():
     p_ren.add_argument('--ate-cena', help='Opcional: processa apenas até esta cena (ex.: piloto de 1 minuto sobre vídeo existente)')
     p_ren.set_defaults(func=cmd_renarrar)
 
+    import shorts_ganchos  # noqa: PLC0415
+    shorts_ganchos.registra_subparsers(sub)
+
     a = ap.parse_args()
     a.func(a)
 

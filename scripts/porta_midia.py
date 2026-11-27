@@ -78,6 +78,63 @@ def checa_colisao_fundo_obj(cid, ref_fundo, refs_obj):
     return erros_col
 
 
+def checa_variedade_cenas(tempos_resolvidos: list, estrito: bool = False) -> tuple[list[str], list[str]]:
+    """Variety Audit: impede repetição mecânica de mesmo tipo/câmera em cenas adjacentes e janelas monótonas."""
+    falhas_v: list[str] = []
+    avisos_v: list[str] = []
+    tipadas = [
+        (cid, c)
+        for cid, _, _, c in tempos_resolvidos
+        if c.get('tipo') and c.get('tipo') not in ('tela_final', 'fim')
+    ]
+    if len(tipadas) < 2:
+        return falhas_v, avisos_v
+
+    # 1) Cenas adjacentes: 3+ seguidas do mesmo tipo bloqueia sempre; 2 seguidas com mesma câmera/cor avisa (ou bloqueia em --estrito-variedade)
+    run_len = 1
+    for i in range(1, len(tipadas)):
+        cid_ant, c_ant = tipadas[i - 1]
+        cid_atu, c_atu = tipadas[i]
+        t_ant, t_atu = str(c_ant.get('tipo')), str(c_atu.get('tipo'))
+        if t_atu == t_ant:
+            run_len += 1
+            cam_ant = c_ant.get('camera') or c_ant.get('preset_camera') or ''
+            cam_atu = c_atu.get('camera') or c_atu.get('preset_camera') or ''
+            cor_ant = c_ant.get('cor_acento') or ''
+            cor_atu = c_atu.get('cor_acento') or ''
+            if run_len == 3:
+                falhas_v.append(
+                    f'variedade/cenas-repetidas: 3+ cenas seguidas com o mesmo tipo "{t_atu}" (até {cid_atu}) — alterne com comparacao_3d, queda_impacto_3d, curva_fisica, globo ou mídia real'
+                )
+            elif run_len == 2:
+                msg_adj = f'variedade/adjacente: cenas seguidas {cid_ant} -> {cid_atu} repetem o tipo "{t_atu}"'
+                if (cam_ant and cam_ant == cam_atu) or (cor_ant and cor_ant == cor_atu) or estrito:
+                    destino = falhas_v if estrito else avisos_v
+                    destino.append(msg_adj + ' sem variar câmera/acento (use presets distintos ou alterne o tipo)')
+                else:
+                    avisos_v.append(msg_adj)
+        else:
+            run_len = 1
+
+    # 2) Janela deslizante de 5 cenas: exige pelo menos 3 tipos visuais distintos
+    if len(tipadas) >= 5:
+        for i in range(0, len(tipadas) - 4):
+            janela = tipadas[i:i + 5]
+            distintos = {str(c.get('tipo')) for _, c in janela}
+            if len(distintos) < 3:
+                ids_j = f'{janela[0][0]}..{janela[-1][0]}'
+                msg_j = (
+                    f'variedade/janela-monotona ({ids_j}): apenas {len(distintos)} tipo(s) visual(is) {sorted(distintos)} em 5 cenas seguidas (mínimo recomendado: 3)'
+                )
+                if estrito:
+                    falhas_v.append(msg_j)
+                else:
+                    avisos_v.append(msg_j)
+                break
+
+    return falhas_v, avisos_v
+
+
 def norm(s):
     s = unicodedata.normalize('NFD', str(s).lower())
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in s if unicodedata.category(c) != 'Mn'))
@@ -215,18 +272,34 @@ def gera_pranchas(arquivos_img, pasta_saida, por_prancha=12):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Porta automática de mídia, cenas e âncoras.')
-    ap.add_argument('--cenas', required=True, help='Mapa de cenas JSON (06-mapa-de-cenas.json ou cenas.json)')
-    ap.add_argument('--palavras', required=True, help='Arquivo palavras.json alinhado à voz')
-    ap.add_argument('--assets', required=True, help='Pasta de mídia/assets do episódio')
+    ap = argparse.ArgumentParser(description='Porta automática de mídia, variedade de cenas e âncoras.')
+    ap.add_argument('--cenas', required=True, help='Mapa de cenas JSON (06-mapa-de-cenas.json, cenas.json ou episodio.json)')
+    ap.add_argument('--palavras', help='Arquivo palavras.json alinhado à voz (opcional p/ episodio.json com ini/fim)')
+    ap.add_argument('--assets', help='Pasta de mídia/assets do episódio (auto-detecta ao lado de --cenas se omitido)')
     ap.add_argument('--estilo', choices=sorted(MAX_DUR_ESTILO), default='explicativo')
     ap.add_argument('--max-cena', type=float, help='Sobrescreve o teto máximo de segundos por cena')
+    ap.add_argument('--estrito-variedade', action='store_true', help='Eleva avisos de repetição de cenas adjacentes/janela para falha bloqueante')
     ap.add_argument('--gerar-pranchas', help='Pasta onde salvar pranchas de até 12 imagens para conferência visual')
     a = ap.parse_args()
 
+    cenas_dir = os.path.dirname(os.path.abspath(a.cenas))
+    if not a.assets:
+        cand_assets = os.path.join(cenas_dir, 'assets')
+        a.assets = cand_assets if os.path.isdir(cand_assets) else cenas_dir
+
+    if not a.palavras:
+        for cand_p in (
+            os.path.join(cenas_dir, 'palavras.json'),
+            os.path.join(cenas_dir, 'voz', 'palavras.json'),
+            os.path.join(cenas_dir, 'voz_temp', 'palavras.json'),
+        ):
+            if os.path.exists(cand_p):
+                a.palavras = cand_p
+                break
+
     raw_cenas = json.load(open(a.cenas, encoding='utf-8'))
     cenas = raw_cenas['cenas'] if isinstance(raw_cenas, dict) and 'cenas' in raw_cenas else raw_cenas
-    pal_raw = json.load(open(a.palavras, encoding='utf-8'))
+    pal_raw = json.load(open(a.palavras, encoding='utf-8')) if (a.palavras and os.path.exists(a.palavras)) else []
     palavras = [(*extrai_tempo_palavra(p)[:2], norm(extrai_tempo_palavra(p)[2])) for p in pal_raw]
 
     falhas = []
@@ -291,10 +364,10 @@ def main():
     tempos_resolvidos = []
 
     if cenas and ('ini' in cenas[0] or 'fala' in cenas[0]):
-        # Formato explicativo (06-mapa-de-cenas.json com ini/fim ou fala)
+        # Formato explicativo (06-mapa-de-cenas.json ou episodio.json com ini/fim ou fala)
         falas_map = {}
-        arq_falas = os.path.join(os.path.dirname(os.path.abspath(a.palavras)), 'falas.json')
-        if os.path.exists(arq_falas):
+        arq_falas = os.path.join(os.path.dirname(os.path.abspath(a.palavras)), 'falas.json') if a.palavras else ''
+        if arq_falas and os.path.exists(arq_falas):
             for f in json.load(open(arq_falas, encoding='utf-8')):
                 falas_map[f['id']] = (float(f['ini']), float(f['fim']))
         else:
@@ -305,20 +378,29 @@ def main():
                     falas_map[fid] = (min(pi, falas_map.get(fid, (pi, pf))[0]), max(pf, falas_map.get(fid, (pi, pf))[1]))
         fim_voz = max([v[1] for v in falas_map.values()] + ([palavras[-1][1]] if palavras else [0.0]))
         inicios_exp = []
+        cursor_est = 0.0
         for idx, c in enumerate(cenas):
             if 'ini' in c:
                 inicios_exp.append(float(c['ini']))
+                cursor_est = float(c.get('fim', float(c['ini']) + 4.5))
             elif 'fala' in c and c['fala'] in falas_map:
                 inicios_exp.append(falas_map[c['fala']][0])
+                cursor_est = falas_map[c['fala']][1]
+            elif 'fala' in c and isinstance(c['fala'], str) and ' ' in c['fala'].strip():
+                # episodio.json declarativo pré-TTS: estima duração pela fala inline (~2.9 palavras/s)
+                inicios_exp.append(round(cursor_est, 3))
+                dur_est = max(2.0, round(len(c['fala'].split()) / 2.9 + 0.5, 2))
+                cursor_est += dur_est
             elif c.get('tipo') == 'tela_final':
-                inicios_exp.append(round(fim_voz + 0.6, 3))
+                inicios_exp.append(round(max(fim_voz, cursor_est) + 0.6, 3))
             else:
                 falhas.append(f'cena {c.get("id", idx)}: fala/início "{c.get("fala")}" não encontrada')
                 inicios_exp.append(inicios_exp[-1] if inicios_exp else 0.0)
+        fim_ref = max(fim_voz, cursor_est)
         for idx, c in enumerate(cenas):
             cid = c.get('id', f's{idx + 1:02d}')
             ini = inicios_exp[idx]
-            fim = float(c.get('fim', inicios_exp[idx + 1] if idx + 1 < len(cenas) else round(fim_voz + 5.6, 2)))
+            fim = float(c.get('fim', inicios_exp[idx + 1] if idx + 1 < len(cenas) else round(fim_ref if cursor_est > fim_voz else fim_voz + 5.6, 2)))
             tempos_resolvidos.append((cid, ini, fim, c))
     else:
         # Formato cartoon (cenas.json ancorado em "de")
@@ -328,7 +410,7 @@ def main():
             cid = c.get('id', f'c{idx + 1}')
             de = c.get('de')
             if de in (None, 0):
-                t0 = 0.0 if idx == 0 else palavras[cursor][0]
+                t0 = 0.0 if idx == 0 else (palavras[cursor][0] if palavras else 0.0)
             elif str(de).startswith('@'):
                 t0 = float(str(de)[1:])
             else:
@@ -345,7 +427,7 @@ def main():
                     cursor = achou
                     t0 = max(0.0, palavras[achou][0] - 0.05)
             inicios.append((cid, t0, c))
-        dur_total = float(raw_cenas.get('dur', palavras[-1][1] + 1.0)) if isinstance(raw_cenas, dict) else (palavras[-1][1] + 1.0)
+        dur_total = float(raw_cenas.get('dur', (palavras[-1][1] + 1.0) if palavras else 10.0)) if isinstance(raw_cenas, dict) else ((palavras[-1][1] + 1.0) if palavras else 10.0)
         for idx, (cid, t0, c) in enumerate(inicios):
             t1 = inicios[idx + 1][1] if idx + 1 < len(inicios) else dur_total
             tempos_resolvidos.append((cid, t0, t1, c))
@@ -373,7 +455,7 @@ def main():
             if elem.get('arquivo'):
                 registra_midia(elem['arquivo'], f'cena {cid} elem', tipo_esperado=elem.get('tipo_midia'))
             anc = elem.get('em') or elem.get('ancora')
-            if anc and not str(anc).startswith(('~', '@')) and not isinstance(anc, (int, float)):
+            if palavras and anc and not str(anc).startswith(('~', '@')) and not isinstance(anc, (int, float)):
                 tok = re.sub(r'[+-]\d*\.?\d+$', '', str(anc)).strip()
                 oc = int(elem.get('ocorrencia', 1))
                 if acha_palavra_na_janela(palavras, tok, ini, fim, oc) is None:
@@ -398,16 +480,21 @@ def main():
                 if isinstance(pega, dict) and pega.get('img'):
                     registra_midia(pega['img'], f'cena {cid} segura', tipo_esperado='obj')
                     refs_obj_cena.append(pega['img'])
-            if 'em' in it and not str(it['em']).startswith(('~', '@')) and not isinstance(it['em'], (int, float)):
+            if palavras and 'em' in it and not str(it['em']).startswith(('~', '@')) and not isinstance(it['em'], (int, float)):
                 tok = re.sub(r'[+-]\d*\.?\d+$', '', str(it['em'])).strip()
                 if acha_palavra_na_janela(palavras, tok, ini, fim) is None:
                     falhas.append(f'cena {cid} [{ini:.1f}-{fim:.1f}s]: item "{it.get("id", it.get("t"))}" ancora em "{tok}", que não ocorre dentro da cena')
         falhas.extend(checa_colisao_fundo_obj(cid, ref_fundo_cena, refs_obj_cena))
         for ac in c.get('acoes', []):
-            if 'em' in ac and not str(ac['em']).startswith(('~', '@')) and not isinstance(ac['em'], (int, float)):
+            if palavras and 'em' in ac and not str(ac['em']).startswith(('~', '@')) and not isinstance(ac['em'], (int, float)):
                 tok = re.sub(r'[+-]\d*\.?\d+$', '', str(ac['em'])).strip()
                 if acha_palavra_na_janela(palavras, tok, ini, fim) is None:
                     falhas.append(f'cena {cid} [{ini:.1f}-{fim:.1f}s]: ação ancora em "{tok}", que não ocorre dentro da cena')
+
+    # Variety Audit: impede monotonia de tipos/câmeras em cenas seguidas
+    fv, av = checa_variedade_cenas(tempos_resolvidos, estrito=a.estrito_variedade)
+    falhas.extend(fv)
+    avisos.extend(av)
 
     pranchas = []
     if a.gerar_pranchas and para_prancha:

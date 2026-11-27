@@ -100,6 +100,8 @@ Nenhum vídeo (nem piloto, nem final) passa de fase no "olhômetro":
 Sempre verifique se o ajuste pedido pelo dono pode ser resolvido **cirurgicamente em minutos** usando [`scripts/edicao_cirurgica.py`](file:///D:/Desktop/MASTER%20CREATE/scripts/edicao_cirurgica.py):
 - **Refazer só roteiro + narração mantendo o vídeo já renderizado (`renarrar`):** gere a nova voz fluida em blocos (`narrar_blocos.py`), aprove primeiro 1 minuto (`--ate-cena`) e depois rode `edicao_cirurgica.py renarrar` — ele corta caudas mortas `> 0,38 s` em transições secas, retima o vídeo cena a cena em lotes leves de 25 (`ffmpeg trim + setpts`), aplica o novo `mix.wav` (`-16 LUFS`) e gera `.srt` novo com **zero re-render no HyperFrames**.
 - **Consertar objeto duplicado ou cena pontual num MP4 já renderizado (`janelas-corte`):** remova o `ob_*` redundante (ou troque o fundo para `bg_*_vazia` / `{cor, oval}` sem gerar imagem nova), calcule as micro-janelas cercadas por `corte` com `edicao_cirurgica.py janelas-corte`, re-renderize apenas esses poucos segundos (`--workers 3`) e costure em `video_limpo.mp4`.
+- **Extrair Shorts/Reels (`9:16`) de episódio pronto (`extrair-shorts`):** rode `edicao_cirurgica.py extrair-shorts --palavras voz/palavras.json --video video_final.mp4 --pasta-saida publicar/shorts --queimar-legenda` — aplica rubrica `0–15` + *Standalone Test* (barra inícios dependentes como *"E..."*, *"Mas..."*, *"Isso..."*), diversidade de 3 ganchos/blocos distantes, corte no respiro e reenquadramento `1080×1920` respeitando a Safe Zone `9:16` (topo `12%`, base `20%`, lados `6%`).
+- **Testar N Ganchos (`0–3 s`) × 1 Corpo sem re-renderizar (`variantes-gancho`):** audite ganchos curtos (`pergunta`, `numero_prova`, `contrariano`, `historia_cena`) e costure `variante_H1.mp4`, `variante_H2.mp4`... em segundos trocando só `[0, corte_s]` via `edicao_cirurgica.py variantes-gancho`.
 
 ---
 
@@ -115,7 +117,7 @@ Sempre verifique se o ajuste pedido pelo dono pode ser resolvido **cirurgicament
 - **PROIBIDO reescrever motor/boilerplate GPU C# do zero a cada vídeo** (leia sempre [`motor/csharp_master/README.md`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/README.md)):
   - **Modo 1 (Explicativo + Palco 3D rápido em ~15s):** use [`motor/csharp_master/bin/Release/net8.0/MasterRenderer.exe`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/bin/Release/net8.0/MasterRenderer.exe) via [`motor/csharp_master/produzir.py`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/produzir.py), escrevendo apenas o `episodio.json` (com `comparacao_3d` / `queda_impacto_3d` + `"cue"` por padrão).
   - **Modo 2 (Animação 3D Pinhole / vetorial sob medida, ex.: helicóptero, foguete, mundo 3D contínuo):** referencie [`motor/csharp_master/template_animacao_livre/GpuVideoHost.cs`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/template_animacao_livre/GpuVideoHost.cs) + [`ShowhowEngine.cs`](file:///D:/Desktop/MASTER%20CREATE/motor/csharp_master/template_animacao_livre/ShowhowEngine.cs) (`Camera3D`, `Spline`, `Moves`, `FreeFallLiftMeters`, `WordTimeline.Cue("palavra")`) e escreva **somente** o desenho `DrawFrame` (referências ouro: [`exemplos/teste_ab_showhow_10s/`](file:///D:/Desktop/MASTER%20CREATE/exemplos/teste_ab_showhow_10s/Program.cs) e [`exemplos/demo_helicoptero_pouso_15s/`](file:///D:/Desktop/MASTER%20CREATE/exemplos/demo_helicoptero_pouso_15s/Program.cs)).
-  - **Modelos 3D prontos (zero modelagem na mão):** consulte [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) e rode `acervo_cli.py consultar` / `buscar-online` / `baixar-modelo` (10.205 modelos CC0/Domínio Público da internet já indexados) + `sugerir-visual` (Motor Anti-Mesmice).
+  - **Modelos 3D prontos (zero modelagem na mão):** consulte [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) e rode `acervo_cli.py consultar` / `buscar-online` / `baixar-modelo` (10.205 modelos CC0/Domínio Público da internet já indexados) + `sugerir-visual --n-cenas N` (Motor Anti-Mesmice + Variety Audit).
 - **Embutir vídeo/imagem no chat T3 Code:** caminhos com espaço (`MASTER CREATE`) quebram `![alt](...)` no CommonMark; sempre copie o `.mp4`/`.png` final para `C:/Users/Anon/.t3/userdata/attachments/<pasta_sem_espaco>/` ao embutir player inline na resposta.
 - **Não saturar o PC:** no HyperFrames máximo 3 workers (`--workers 3`); no `csharp_master` o desenho roda na GPU OpenGL (`4× MSAA`) deixando a CPU livre.
 - **Correção vira código ou regra** em `scripts/`, `motor/` ou `regua/`. Nada de commit/publicação sem pedido explícito.
@@ -126,18 +128,18 @@ Sempre verifique se o ajuste pedido pelo dono pode ser resolvido **cirurgicament
 |---|---|
 | Motor Universal GPU Skia + NVENC + 3D Padrão (Modo 1 JSON + `palavras.json`) | `python "D:/Desktop/MASTER CREATE/motor/csharp_master/produzir.py" <episodio.json> --portas` |
 | Casca GPU 4×MSAA + Câmera Pinhole 3D + Cues (Modo 2) | `D:\Desktop\MASTER CREATE\motor\csharp_master\template_animacao_livre\GpuVideoHost.cs` + `ShowhowEngine.cs` + `ModelKit3D.cs` |
-| Acervo 3D + Fontes Externas CC0 (10.205 ativos) + Anti-Mesmice | [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) · `python "D:/Desktop/MASTER CREATE/scripts/acervo_cli.py" buscar-online\|baixar-modelo\|sugerir-visual` |
+| Acervo 3D + Fontes Externas CC0 (10.205 ativos) + Anti-Mesmice / Sequência Variada | [`acervo/FONTES.md`](file:///D:/Desktop/MASTER%20CREATE/acervo/FONTES.md) · `python "D:/Desktop/MASTER CREATE/scripts/acervo_cli.py" buscar-online\|baixar-modelo\|sugerir-visual --n-cenas 6` |
 | Voz + Cues Palavra a Palavra (`tighten` + `-16 LUFS`) | `python "D:/Desktop/MASTER CREATE/scripts/gerar_voz_cues.py" --texto "..." --saida-dir <PASTA>` |
 | Sincronizar `ETAPAS.md` | `python "D:/Desktop/MASTER CREATE/scripts/sincronizar_receita.py"` |
-| Porta 1 (Roteiro + Fluidez + Anti-IA) | `python "D:/Desktop/MASTER CREATE/scripts/porta_roteiro.py"` |
+| Porta 1 (Roteiro + Fluidez + Anti-IA + `--short` Standalone Test + `ganchos_variantes`) | `python "D:/Desktop/MASTER CREATE/scripts/porta_roteiro.py"` |
 | Narração por Blocos + Piloto 1 Min | `python "D:/Desktop/MASTER CREATE/scripts/narrar_blocos.py"` |
 | Porta 1b (Auditoria TTS anti-gagueira/repetição) | `python "D:/Desktop/MASTER CREATE/scripts/porta_tts.py" <PASTA>` |
 | Recorte PNG adaptativo sem halo | `python "D:/Desktop/MASTER CREATE/scripts/recortar_objeto.py"` |
-| Porta 2 (Mídia + Zero Duplicata `bg×ob` + Pranchas ≤12) | `python "D:/Desktop/MASTER CREATE/scripts/porta_midia.py"` |
-| Porta 2b (Geometria DOM/SVG + Recibo de Reparo) | `python "D:/Desktop/MASTER CREATE/scripts/porta_layout.py" <VIDEO_DIR>` |
+| Porta 2 (Mídia + Zero Duplicata `bg×ob` + Variety Audit `--estrito-variedade`) | `python "D:/Desktop/MASTER CREATE/scripts/porta_midia.py"` |
+| Porta 2b (Geometria DOM/SVG + Contraste WCAG `4.5:1` + Paleta `ΔE` + `--aspecto 9:16`) | `python "D:/Desktop/MASTER CREATE/scripts/porta_layout.py" <VIDEO_DIR>` |
 | Porta de Movimento / Chicote / Snap / Prancha Cortes (já ativa em `portas.py`) | `python "D:/Desktop/MASTER CREATE/scripts/porta_movimento.py" <MP4> --mundo-continuo` |
 | Mapa Visual Interativo de Arco/Pipeline (Archify) | `node "D:/Desktop/MASTER CREATE/.agents/skills/archify/bin/archify.mjs"` |
-| Edição Cirúrgica (Renarrar 0-render / Janelas-corte) | `python "D:/Desktop/MASTER CREATE/scripts/edicao_cirurgica.py"` |
+| Edição Cirúrgica (`renarrar` / `janelas-corte` / `extrair-shorts` / `variantes-gancho`) | `python "D:/Desktop/MASTER CREATE/scripts/edicao_cirurgica.py"` · `scripts/shorts_ganchos.py` |
 | Mídia real licenciada (curtos e longos) | `D:\Desktop\Edição Projetos\get-brolls` (`python scripts/gb.py ...`) |
 | Motor Explicativo (`narrar.py`, `gen.py`, `mix.py`) | `D:\Desktop\MASTER CREATE\motor\explicativo\` |
 | Porta 3 (MP4 Piloto `--piloto` ou Final `--alvo` / `--mundo-continuo`) | `python "D:/Desktop/MASTER CREATE/scripts/portas.py"` |

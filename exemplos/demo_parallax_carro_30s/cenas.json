@@ -1,0 +1,127 @@
+{
+  "direcao": "multicam_continuidade_travada_parallax",
+  "duracao_total_s": 30,
+  "regra_takes": "2.0s a 4.0s por take, 1 acao clara, 1 movimento explicito de camera, corte na acao",
+  "cenas": [
+    {
+      "id": "T01_aberto_chegada",
+      "ini": 0,
+      "fim": 3.5,
+      "duracao_s": 3.5,
+      "enquadramento": "plano_aberto",
+      "movimento_camera": "travelling_lateral",
+      "acao_unica": "O carro entra pela esquerda e cruza a cidade ao p\u00F4r do sol",
+      "corte_na_acao": "Carro ainda em movimento para a direita; o T02 o pega no mesmo passo",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T02_medio_farol_liga",
+      "ini": 3.5,
+      "fim": 6.5,
+      "duracao_s": 3,
+      "enquadramento": "plano_medio",
+      "movimento_camera": "travelling_lateral",
+      "acao_unica": "O motorista liga os far\u00F3is",
+      "corte_na_acao": "O farol come\u00E7a a piscar aqui (6.05s) e termina de acender no close do T03",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T03_close_olhar_farol",
+      "ini": 6.5,
+      "fim": 9,
+      "duracao_s": 2.5,
+      "enquadramento": "close_no_olhar",
+      "movimento_camera": "dolly_in",
+      "acao_unica": "O farol (o olhar do carro) termina de acender",
+      "corte_na_acao": "Recebe o acendimento j\u00E1 em curso do T02",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T04_detalhe_roda",
+      "ini": 9,
+      "fim": 11.5,
+      "duracao_s": 2.5,
+      "enquadramento": "detalhe",
+      "movimento_camera": "camera_na_mao",
+      "acao_unica": "A roda dianteira gira e bate na junta da pista",
+      "corte_na_acao": "A roda bate em 11.30s; o carro balan\u00E7a j\u00E1 no T05",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T05_contra_plongee",
+      "ini": 11.5,
+      "fim": 14.5,
+      "duracao_s": 3,
+      "enquadramento": "contra_plongee",
+      "movimento_camera": "dolly_out",
+      "acao_unica": "A suspens\u00E3o absorve o tranco e o carro segue imponente",
+      "corte_na_acao": "Continua o balan\u00E7o iniciado no T04",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T06_aberto_alto_cidade",
+      "ini": 14.5,
+      "fim": 17.5,
+      "duracao_s": 3,
+      "enquadramento": "plano_aberto",
+      "movimento_camera": "travelling_lateral",
+      "acao_unica": "O carro atravessa a frente da cidade",
+      "corte_na_acao": "Carro sai pela direita do quadro; o T07 o encontra no plano m\u00E9dio",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T07_medio_acelera",
+      "ini": 17.5,
+      "fim": 20.5,
+      "duracao_s": 3,
+      "enquadramento": "plano_medio",
+      "movimento_camera": "camera_na_mao",
+      "acao_unica": "O motorista acelera e o carro arranca \u00E0 frente da c\u00E2mera",
+      "corte_na_acao": "A arrancada come\u00E7a em 19.8s e continua no detalhe do T08",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T08_detalhe_escape",
+      "ini": 20.5,
+      "fim": 23,
+      "duracao_s": 2.5,
+      "enquadramento": "detalhe",
+      "movimento_camera": "dolly_in",
+      "acao_unica": "O escapamento solta fuma\u00E7a na acelera\u00E7\u00E3o",
+      "corte_na_acao": "Recebe a arrancada em curso do T07",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T09_close_piscada",
+      "ini": 23,
+      "fim": 26.5,
+      "duracao_s": 3.5,
+      "enquadramento": "close_no_olhar",
+      "movimento_camera": "travelling_lateral",
+      "acao_unica": "O farol pisca o alto duas vezes, como uma piscadela",
+      "corte_na_acao": "O carro segue em velocidade; o T10 abre para a despedida",
+      "transicao": "corte",
+      "continuo": false
+    },
+    {
+      "id": "T10_aberto_despedida",
+      "ini": 26.5,
+      "fim": 30,
+      "duracao_s": 3.5,
+      "enquadramento": "plano_aberto",
+      "movimento_camera": "travelling_lateral",
+      "acao_unica": "O carro se afasta e sai pela direita do quadro",
+      "corte_na_acao": "Fim",
+      "transicao": "corte",
+      "continuo": false
+    }
+  ]
+}

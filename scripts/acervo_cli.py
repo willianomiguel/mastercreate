@@ -798,7 +798,37 @@ def _upsert_catalogo(entry: dict):
     _save_json(CATALOGO_PATH, cat)
 
 
-# ==================== 5. SELETOR ANTI-MESMICE (HISTÓRICO DE USO) ====================
+# ==================== 5. SELETOR ANTI-MESMICE (HISTÓRICO DE USO + VARIETY AUDIT) ====================
+CICLO_TIPOS_EXPLICATIVO = [
+    ("comparacao_3d", "Colunas/prismas 3D Pinhole subindo nos Cues da fala com órbita Catmull-Rom"),
+    ("queda_impacto_3d", "Queda gravitacional 9.81 m/s² cravada na palavra-âncora + onda de choque"),
+    ("curva_fisica", "Trajetória/curva X-Y desenhada ao vivo com pinos de telemetria"),
+    ("medidor_duplo", "Medidor dinâmico + cartões com stagger de 45ms por linha"),
+    ("triade_impacto", "Três provas numéricas escalonadas sem bounce em dados"),
+]
+
+
+def _gerar_sequencia_variada(n_cenas: int, cams: list[dict], cam_inicial_id: str) -> list[dict]:
+    if n_cenas <= 0:
+        return []
+    cam_ids = [c["id"] for c in cams] if cams else ["orbita_heroica", "contra_plongee", "maquete_isometrica", "flyby_dinamico"]
+    start_cam = cam_ids.index(cam_inicial_id) if cam_inicial_id in cam_ids else 0
+    acentos = ["#38bdf8", "#f97316", "#22c55e", "#eab308", "#a855f7"]
+    seq = []
+    for i in range(n_cenas):
+        tipo_id, desc_tipo = CICLO_TIPOS_EXPLICATIVO[i % len(CICLO_TIPOS_EXPLICATIVO)]
+        cam_id = cam_ids[(start_cam + i) % len(cam_ids)]
+        seq.append({
+            "ordem": i + 1,
+            "id_sugerido": f"ato{i + 1:02d}",
+            "tipo": tipo_id,
+            "camera": cam_id,
+            "cor_acento": acentos[i % len(acentos)],
+            "direcao_movimento": desc_tipo,
+        })
+    return seq
+
+
 def cmd_sugerir_visual(args):
     temas_doc = _load_json(TEMAS_PATH, {"temas": []})
     temas = temas_doc.get("temas", [])
@@ -828,11 +858,23 @@ def cmd_sugerir_visual(args):
     recent_cams = [h.get("camera") for h in hist[-2:]]
     cam_choice = next((c for c in cams if c["id"] not in recent_cams), cams[0] if cams else {"id": "orbita_heroica"})
 
-    print(json.dumps({
+    n_cenas = int(getattr(args, "n_cenas", 0) or 0)
+    saida = {
         "tema_sugerido": chosen,
         "camera_sugerida": cam_choice,
+        "regras_variedade": {
+            "proibido_adjacentes_iguais": True,
+            "min_tipos_a_cada_5_cenas": 3,
+            "stagger_linhas_ms": 50,
+            "entrada_frames_30fps": "12-18f ease-out cubic (dados sem bounce)",
+            "deriva_hold_pct": "3-5% contínua (nunca congelar > 1s)",
+        },
         "historico_recente": [h.get("tema") for h in hist[-4:]],
-    }, ensure_ascii=False, indent=2))
+    }
+    if n_cenas > 0:
+        saida["sequencia_cenas_sugerida"] = _gerar_sequencia_variada(n_cenas, cams, cam_choice["id"])
+
+    print(json.dumps(saida, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -918,6 +960,7 @@ def main():
     p_v = sub.add_parser("sugerir-visual")
     p_v.add_argument("--tema", default="")
     p_v.add_argument("--estilo-video", default="explicativo")
+    p_v.add_argument("--n-cenas", type=int, default=0, help="Gera sequência sugerida de N cenas sem repetição adjacente")
     p_v.set_defaults(func=cmd_sugerir_visual)
 
     p_r = sub.add_parser("registrar-uso")

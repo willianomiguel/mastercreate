@@ -110,14 +110,18 @@ def main():
     ap.add_argument('--ppm', type=float, help='Sobrescreve o alvo de palavras por minuto')
     ap.add_argument('--tela-final-s', type=float, default=6.0, help='Segundos sem fala reservados à tela final')
     ap.add_argument('--piloto-1min', action='store_true', help='Valida apenas o corte do Piloto de 1 Minuto (55 a 80s de fala, sem tela final)')
+    ap.add_argument('--short', action='store_true', help='Valida roteiro curto 9:16 (15 a 60s): Cold Open <=16 palavras + Standalone Test')
     ap.add_argument('--avaliacao', help='JSON externo opcional com notas do revisor separado (04-direcao.json)')
     a = ap.parse_args()
 
+    if a.short and a.minutos is None and a.alvo_s is None:
+        a.alvo_s = 35.0
+        a.tela_final_s = 0.0
     if a.piloto_1min and a.minutos is None and a.alvo_s is None:
         a.alvo_s = 65.0
         a.tela_final_s = 0.0
     if a.minutos is None and a.alvo_s is None:
-        ap.error('informe --minutos, --alvo-s ou --piloto-1min')
+        ap.error('informe --minutos, --alvo-s, --piloto-1min ou --short')
     if a.minutos is None:
         a.minutos = round(a.alvo_s / 60.0, 4)
 
@@ -146,11 +150,13 @@ def main():
     if a.ppm:
         ppm_alvo, ppm_min, ppm_max = a.ppm, a.ppm * 0.9, a.ppm * 1.1
 
-    tela_final = 0.0 if a.piloto_1min else a.tela_final_s
-    minutos_fala = max(0.5, a.minutos - (tela_final / 60.0))
+    sem_tela_final = a.piloto_1min or a.short
+    tela_final = 0.0 if sem_tela_final else a.tela_final_s
+    piso_min = 0.20 if a.short else 0.5
+    minutos_fala = max(piso_min, a.minutos - (tela_final / 60.0))
     alvo_palavras = round(minutos_fala * ppm_alvo)
-    piso_palavras = round(minutos_fala * ppm_min * (0.85 if a.piloto_1min else 0.95))
-    teto_palavras = round(minutos_fala * ppm_max * (1.15 if a.piloto_1min else 1.05))
+    piso_palavras = round(minutos_fala * ppm_min * (0.85 if sem_tela_final else 0.95))
+    teto_palavras = round(minutos_fala * ppm_max * (1.15 if sem_tela_final else 1.05))
 
     palavras = texto.split()
     n_pal = len(palavras)
@@ -158,7 +164,7 @@ def main():
 
     if not (piso_palavras <= n_pal <= teto_palavras):
         falhas.append(
-            f'tamanho fora da janela: {n_pal} palavras ({ppm_estimado} ppm p/ {minutos_fala:.1f} min de fala); '
+            f'tamanho fora da janela: {n_pal} palavras ({ppm_estimado} ppm p/ {minutos_fala:.2f} min de fala); '
             f'esperado entre {piso_palavras} e {teto_palavras} (alvo ~{alvo_palavras})'
         )
 
@@ -167,8 +173,16 @@ def main():
         abertura = ' '.join(sents[:2])
         if MULETAS_ABERTURA.search(abertura):
             falhas.append('gancho abre com muleta proibida ("neste vídeo", "hoje vamos", "você sabia", etc.)')
-        if len(sents[0].split()) > 26:
-            falhas.append(f'1ª frase longa demais ({len(sents[0].split())} palavras; máx. 26): "{sents[0][:90]}..."')
+        max_pal_abertura = 16 if a.short else 26
+        if len(sents[0].split()) > max_pal_abertura:
+            falhas.append(f'1ª frase longa demais ({len(sents[0].split())} palavras; máx. {max_pal_abertura}): "{sents[0][:90]}..."')
+        if a.short:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import shorts_ganchos  # noqa: PLC0415
+            ok_st, mot_st = shorts_ganchos.testa_autossuficiente(sents[0], texto)
+            if not ok_st:
+                for m_st in mot_st:
+                    falhas.append(f'standalone-test (Short): {m_st}')
 
     # Dois-pontos ':' no texto falado faz o TTS (Darkvi/ElevenLabs) reiniciar prosódia e repetir palavras ("toda comida, toda comida")
     dois_pontos = texto.count(':')
@@ -237,10 +251,11 @@ def main():
         falhas.append(f'cascata de números: {max_seq_num} frases seguidas despejando números sem respiro narrativo')
 
     # Checagens estruturadas quando o arquivo é JSON
+    matriz_ganchos_rel = None
     if meta:
         fatos = meta.get('fatos')
         if isinstance(fatos, list) and not a.piloto_1min:
-            min_fatos = max(5, round(a.minutos * 1.5))
+            min_fatos = max(1 if a.short else 5, round(a.minutos * 1.5))
             if len(fatos) < min_fatos:
                 falhas.append(f'poucos fatos verificados ({len(fatos)}) para {a.minutos:g} min; mínimo recomendado: {min_fatos}')
             sem_fonte = [f.get('fato', '?')[:60] for f in fatos if not (f.get('fonte') or '').strip()]
@@ -258,9 +273,16 @@ def main():
             if soma < 35:
                 falhas.append(f'nota anti-IA reprovada ({soma:.0f}/50 < 35)')
 
+        if isinstance(meta.get('ganchos_variantes'), list) and meta['ganchos_variantes']:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import shorts_ganchos  # noqa: PLC0415
+            matriz_ganchos_rel = shorts_ganchos.audita_matriz_ganchos(meta['ganchos_variantes'])
+            falhas.extend(matriz_ganchos_rel['falhas'])
+
     relatorio = {
         'passou': not falhas,
         'piloto_1min': a.piloto_1min,
+        'short': a.short,
         'estilo': a.estilo,
         'minutos_alvo': a.minutos,
         'palavras': n_pal,
@@ -269,6 +291,7 @@ def main():
         'sentencas': len(sents),
         'palavras_por_sentenca': media_pal_sent,
         'blocos': len(blocos),
+        'ganchos_variantes': matriz_ganchos_rel,
         'falhas': falhas,
         'avisos': avisos,
     }

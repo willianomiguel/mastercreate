@@ -1,0 +1,106 @@
+{
+ "duracao_s": 30.0,
+ "alvo_s": 30.0,
+ "preto_trechos": 0,
+ "parado_pct": 0.0,
+ "parado_maior_s": 0.0,
+ "lufs": -15.8,
+ "pico_dbfs": -1.2,
+ "hyperframes_check": null,
+ "movimento": {
+  "duracao_s": 30.0,
+  "resolucao_analise": "192x108@60fps",
+  "pico_025s": 8.76,
+  "media_movimento": 2.48,
+  "snaps_detectados": 0,
+  "juncoes": [
+   {
+    "de": "T01_aberto_chegada",
+    "para": "T02_medio_farol_liga",
+    "t_s": 3.5,
+    "salto": 33.35,
+    "mov_vizinho": 1.68,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T02_medio_farol_liga",
+    "para": "T03_close_olhar_farol",
+    "t_s": 6.5,
+    "salto": 48.75,
+    "mov_vizinho": 3.06,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T03_close_olhar_farol",
+    "para": "T04_detalhe_roda",
+    "t_s": 9.0,
+    "salto": 62.11,
+    "mov_vizinho": 3.37,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T04_detalhe_roda",
+    "para": "T05_contra_plongee",
+    "t_s": 11.5,
+    "salto": 55.34,
+    "mov_vizinho": 3.33,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T05_contra_plongee",
+    "para": "T06_aberto_alto_cidade",
+    "t_s": 14.5,
+    "salto": 48.51,
+    "mov_vizinho": 0.86,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T06_aberto_alto_cidade",
+    "para": "T07_medio_acelera",
+    "t_s": 17.5,
+    "salto": 31.53,
+    "mov_vizinho": 1.64,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T07_medio_acelera",
+    "para": "T08_detalhe_escape",
+    "t_s": 20.5,
+    "salto": 37.45,
+    "mov_vizinho": 4.64,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T08_detalhe_escape",
+    "para": "T09_close_piscada",
+    "t_s": 23.0,
+    "salto": 50.76,
+    "mov_vizinho": 3.69,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   },
+   {
+    "de": "T09_close_piscada",
+    "para": "T10_aberto_despedida",
+    "t_s": 26.5,
+    "salto": 58.95,
+    "mov_vizinho": 1.72,
+    "frames_palco_vazio": 0,
+    "classificacao": "CUT"
+   }
+  ],
+  "prancha_transicoes": null,
+  "avisos": [],
+  "passou": true,
+  "falhas": []
+ },
+ "passou": true,
+ "falhas": []
+}

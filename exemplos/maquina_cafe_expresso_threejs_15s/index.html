@@ -1,0 +1,625 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"kicker","type":"string","label":"Selo Superior","default":"FÍSICA DO EXPRESSO · CORTE 3D"},
+    {"id":"b1_metric","type":"string","label":"Métrica Etapa 1","default":"9 BAR"},
+    {"id":"b1_title","type":"string","label":"Título Etapa 1","default":"Bomba Vibratória"},
+    {"id":"b2_metric","type":"string","label":"Métrica Etapa 2","default":"93 °C"},
+    {"id":"b2_title","type":"string","label":"Título Etapa 2","default":"Serpentina de Cobre PID"},
+    {"id":"b3_metric","type":"string","label":"Métrica Etapa 3","default":"18 g"},
+    {"id":"b3_title","type":"string","label":"Título Etapa 3","default":"Porta-Filtro Compactado"},
+    {"id":"b4_metric","type":"string","label":"Métrica Etapa 4","default":"36 ml"},
+    {"id":"b4_title","type":"string","label":"Título Etapa 4","default":"Emulsão e Crema Dourada"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./lib/three/three.module.js",
+          "three/addons/": "./lib/three/"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d0907;
+        --panel-bg: rgba(18, 12, 9, 0.94);
+        --panel-border: rgba(232, 168, 96, 0.34);
+        --ink: #fff8f0;
+        --ink-soft: #e6dbd0;
+        --cyan: #6ce5ff;
+        --heat: #ff8e52;
+        --brass: #f5b968;
+        --crema: #f7c375;
+        --font-display: "Outfit", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+
+      #bg-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(circle at 71% 52%, rgba(219, 134, 52, 0.24) 0%, rgba(13, 9, 7, 0) 54%),
+          radial-gradient(circle at 68% 24%, rgba(108, 229, 255, 0.1) 0%, rgba(13, 9, 7, 0) 42%),
+          linear-gradient(135deg, #130d0a 0%, #0b0806 60%, #140e0a 100%);
+      }
+
+      #three-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 2;
+      }
+
+      #callout-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      #kicker-clip {
+        position: absolute;
+        left: 132px;
+        top: 94px;
+        width: 592px;
+        height: 58px;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      #kicker-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px;
+        background: rgba(22, 15, 11, 0.94);
+        border: 1.5px solid rgba(245, 185, 104, 0.42);
+        border-radius: 999px;
+      }
+
+      #kicker-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--brass);
+        display: block;
+      }
+
+      #kicker-text {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--brass);
+        line-height: 1;
+      }
+
+      .beat-slot {
+        position: absolute;
+        left: 132px;
+        top: 196px;
+        width: 596px;
+        height: 540px;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      .beat-card {
+        width: 596px;
+        padding: 38px 40px 42px 40px;
+        background: var(--panel-bg);
+        border: 1.5px solid var(--panel-border);
+        border-radius: 28px;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .step-tag {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 1.15;
+      }
+
+      .metric-value {
+        font-family: var(--font-display);
+        font-size: 98px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 0.98;
+      }
+
+      .beat-heading {
+        font-family: var(--font-display);
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.14;
+        color: var(--ink);
+      }
+
+      .beat-copy {
+        font-family: var(--font-body);
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 1.38;
+        color: var(--ink-soft);
+      }
+
+      .tone-cyan {
+        color: var(--cyan);
+      }
+
+      .tone-heat {
+        color: var(--heat);
+      }
+
+      .tone-brass {
+        color: var(--brass);
+      }
+
+      .tone-crema {
+        color: var(--crema);
+      }
+
+      #stage-rail {
+        position: absolute;
+        left: 132px;
+        bottom: 84px;
+        width: 960px;
+        height: 92px;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      #rail-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      #rail-pills {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .rail-pill {
+        padding: 10px 20px;
+        border-radius: 14px;
+        background: rgba(20, 14, 11, 0.94);
+        border: 1.5px solid rgba(255, 248, 240, 0.18);
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        color: #d8cbc0;
+        line-height: 1.1;
+      }
+
+      #rail-track {
+        width: 896px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 248, 240, 0.14);
+        overflow: hidden;
+      }
+
+      #rail-fill {
+        width: 896px;
+        height: 100%;
+        border-radius: 999px;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #6ce5ff 0%, #ff8e52 42%, #f5b968 74%, #f7c375 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="bg-stage" data-layout-ignore></div>
+
+      <canvas id="three-layer" data-layout-allow-overflow></canvas>
+
+      <svg id="callout-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <linearGradient id="leader-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop id="grad-stop-0" offset="0%" stop-color="#6ce5ff" stop-opacity="0.95" />
+            <stop id="grad-stop-1" offset="100%" stop-color="#f5b968" stop-opacity="0.95" />
+          </linearGradient>
+        </defs>
+        <path
+          id="callout-path"
+          d="M 728 460 L 860 460 L 1180 540"
+          fill="none"
+          stroke="url(#leader-grad)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle id="callout-origin" cx="728" cy="460" r="6.5" fill="#fff8f0" />
+        <circle
+          id="callout-ring"
+          cx="1180"
+          cy="540"
+          r="20"
+          fill="rgba(245, 185, 104, 0.16)"
+          stroke="#f5b968"
+          stroke-width="2.5"
+        />
+        <circle id="callout-dot" cx="1180" cy="540" r="7.5" fill="#fff8f0" />
+      </svg>
+
+      <!-- Eyebrow Kicker -->
+      <div
+        id="kicker-clip"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+      >
+        <div id="kicker-badge">
+          <span id="kicker-dot" data-layout-ignore></span>
+          <span id="kicker-text" data-var-text="kicker">FÍSICA DO EXPRESSO · CORTE 3D</span>
+        </div>
+      </div>
+
+      <!-- Beat 1: 0.0s - 3.7s (Pump 9 BAR) -->
+      <section
+        id="beat-1"
+        class="clip beat-slot"
+        data-start="0"
+        data-duration="3.7"
+        data-track-index="2"
+        data-track-kind="graphics"
+      >
+        <div id="beat-1-card" class="beat-card">
+          <div id="beat-1-step" class="step-tag tone-cyan">01 · PRESSÃO HIDRÁULICA</div>
+          <div id="beat-1-metric" class="metric-value tone-cyan" data-var-text="b1_metric">9 BAR</div>
+          <h2 id="beat-1-title" class="beat-heading" data-var-text="b1_title">Bomba Vibratória</h2>
+          <p id="beat-1-copy" class="beat-copy">
+            Puxa água fria a 20 °C e eleva a pressão em nove atmosferas.
+          </p>
+        </div>
+      </section>
+
+      <!-- Beat 2: 3.7s - 7.5s (Boiler 93 °C) -->
+      <section
+        id="beat-2"
+        class="clip beat-slot"
+        data-start="3.7"
+        data-duration="3.8"
+        data-track-index="2"
+        data-track-kind="graphics"
+      >
+        <div id="beat-2-card" class="beat-card">
+          <div id="beat-2-step" class="step-tag tone-heat">02 · CONTROLE TÉRMICO</div>
+          <div id="beat-2-metric" class="metric-value tone-heat" data-var-text="b2_metric">93 °C</div>
+          <h2 id="beat-2-title" class="beat-heading" data-var-text="b2_title">Serpentina de Cobre PID</h2>
+          <p id="beat-2-copy" class="beat-copy">
+            Aquece o fluxo sem ferver para liberar aromas sem queimar o café.
+          </p>
+        </div>
+      </section>
+
+      <!-- Beat 3: 7.5s - 11.2s (Group Head & 18 g Puck) -->
+      <section
+        id="beat-3"
+        class="clip beat-slot"
+        data-start="7.5"
+        data-duration="3.7"
+        data-track-index="2"
+        data-track-kind="graphics"
+      >
+        <div id="beat-3-card" class="beat-card">
+          <div id="beat-3-step" class="step-tag tone-brass">03 · PERCOLAÇÃO SOB CARGA</div>
+          <div id="beat-3-metric" class="metric-value tone-brass" data-var-text="b3_metric">18 g</div>
+          <h2 id="beat-3-title" class="beat-heading" data-var-text="b3_title">Porta-Filtro Compactado</h2>
+          <p id="beat-3-copy" class="beat-copy">
+            O chuveiro distribui a água e vence a resistência do bolo fino.
+          </p>
+        </div>
+      </section>
+
+      <!-- Beat 4: 11.2s - 15.0s (Extraction & Crema 36 ml) -->
+      <section
+        id="beat-4"
+        class="clip beat-slot"
+        data-start="11.2"
+        data-duration="3.8"
+        data-track-index="2"
+        data-track-kind="graphics"
+      >
+        <div id="beat-4-card" class="beat-card">
+          <div id="beat-4-step" class="step-tag tone-crema">04 · EXTRAÇÃO PERFEITA</div>
+          <div id="beat-4-metric" class="metric-value tone-crema" data-var-text="b4_metric">36 ml</div>
+          <h2 id="beat-4-title" class="beat-heading" data-var-text="b4_title">Emulsão e Crema Dourada</h2>
+          <p id="beat-4-copy" class="beat-copy">
+            Óleos e gás carbônico formam a crema densa na xícara em 28 s.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bottom 4-Stage Pipeline Progress Rail -->
+      <div
+        id="stage-rail"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-layout-allow-caption-zone
+      >
+        <div id="rail-inner">
+          <div id="rail-pills">
+            <span id="pill-1" class="rail-pill">01 · 9 BAR</span>
+            <span id="pill-2" class="rail-pill">02 · 93 °C</span>
+            <span id="pill-3" class="rail-pill">03 · 18 g</span>
+            <span id="pill-4" class="rail-pill">04 · 36 ml</span>
+          </div>
+          <div id="rail-track" data-layout-ignore>
+            <div id="rail-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronized Mechanical & Fluid SFX -->
+      <audio
+        id="sfx-cutaway"
+        class="clip"
+        src="assets/sfx/sfx_001.mp3"
+        data-start="0.3"
+        data-duration="2.8"
+        data-track-index="10"
+        data-volume="0.52"
+      ></audio>
+      <audio
+        id="sfx-boiler-pop"
+        class="clip"
+        src="assets/sfx/sfx_002.mp3"
+        data-start="3.62"
+        data-duration="0.65"
+        data-track-index="10"
+        data-volume="0.48"
+      ></audio>
+      <audio
+        id="sfx-lock-click"
+        class="clip"
+        src="assets/sfx/sfx_003.mp3"
+        data-start="7.48"
+        data-duration="0.34"
+        data-track-index="10"
+        data-volume="0.62"
+      ></audio>
+      <audio
+        id="sfx-pour-hit"
+        class="clip"
+        src="assets/sfx/sfx_005.mp3"
+        data-start="11.18"
+        data-duration="2.0"
+        data-track-index="10"
+        data-volume="0.4"
+      ></audio>
+    </div>
+
+    <script type="module">
+      import { createEspressoScene } from "./lib/espresso-scene.js";
+
+      const canvas = document.getElementById("three-layer");
+      const calloutPath = document.getElementById("callout-path");
+      const calloutOrigin = document.getElementById("callout-origin");
+      const calloutRing = document.getElementById("callout-ring");
+      const calloutDot = document.getElementById("callout-dot");
+      const stop0 = document.getElementById("grad-stop-0");
+      const stop1 = document.getElementById("grad-stop-1");
+
+      const paletteByKey = {
+        pump: ["#6ce5ff", "#38bdf8"],
+        boiler: ["#ff8e52", "#fbbf24"],
+        puck: ["#f5b968", "#d97724"],
+        cup: ["#f7c375", "#e59a46"],
+      };
+
+      const { renderAt } = createEspressoScene(canvas, (info) => {
+        const elbowX = Math.min(info.targetX - 48, info.originX + 128);
+        const d = `M ${info.originX.toFixed(1)} ${info.originY.toFixed(1)} L ${elbowX.toFixed(1)} ${info.originY.toFixed(1)} L ${info.targetX.toFixed(1)} ${info.targetY.toFixed(1)}`;
+        calloutPath.setAttribute("d", d);
+        calloutOrigin.setAttribute("cx", info.originX.toFixed(1));
+        calloutOrigin.setAttribute("cy", info.originY.toFixed(1));
+        calloutRing.setAttribute("cx", info.targetX.toFixed(1));
+        calloutRing.setAttribute("cy", info.targetY.toFixed(1));
+        calloutRing.setAttribute(
+          "r",
+          (18 + Math.sin(info.t * 6.0) * 3.5).toFixed(1),
+        );
+        calloutDot.setAttribute("cx", info.targetX.toFixed(1));
+        calloutDot.setAttribute("cy", info.targetY.toFixed(1));
+
+        const [c0, c1] = paletteByKey[info.key] || paletteByKey.pump;
+        stop0.setAttribute("stop-color", c0);
+        stop1.setAttribute("stop-color", c1);
+        calloutRing.setAttribute("stroke", c0);
+      });
+
+      let lastT = -1;
+      function seekScene(t) {
+        const clamped = Math.max(0, Math.min(15, Number(t) || 0));
+        if (Math.abs(clamped - lastT) < 1e-5) return;
+        lastT = clamped;
+        renderAt(clamped);
+      }
+
+      window.__seekThree = seekScene;
+      window.addEventListener("hf-seek", (event) => {
+        seekScene(event.detail.time);
+      });
+
+      seekScene(window.__hfThreeTime || 0);
+    </script>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Synchronized clock bridge so GSAP seek also drives Three.js deterministically
+      const driver = { t: 0 };
+      tl.fromTo(
+        driver,
+        { t: 0 },
+        {
+          t: 15,
+          duration: 15,
+          ease: "none",
+          onUpdate() {
+            if (window.__seekThree) window.__seekThree(driver.t);
+          },
+        },
+        0,
+      );
+
+      // Continuous progress rail fill
+      tl.fromTo(
+        "#rail-fill",
+        { scaleX: 0.04 },
+        { scaleX: 1, duration: 15, ease: "none" },
+        0,
+      );
+
+      // Stage pill highlights across the 4 beats (opaque dark fill guarantees >11:1 WCAG AAA contrast)
+      const activePill = {
+        backgroundColor: "rgba(38, 23, 12, 0.98)",
+        borderColor: "rgba(245, 185, 104, 0.95)",
+        color: "#fff8f0",
+      };
+      const donePill = {
+        backgroundColor: "rgba(18, 12, 9, 0.96)",
+        borderColor: "rgba(245, 185, 104, 0.42)",
+        color: "#f5b968",
+      };
+
+      tl.fromTo(
+        "#pill-1",
+        {
+          backgroundColor: "rgba(18, 12, 9, 0.96)",
+          borderColor: "rgba(108, 229, 255, 0.9)",
+          color: "#fff8f0",
+        },
+        {
+          backgroundColor: "rgba(14, 34, 44, 0.98)",
+          borderColor: "rgba(108, 229, 255, 0.96)",
+          color: "#fff8f0",
+          duration: 0.25,
+          ease: "power3.out",
+        },
+        0,
+      );
+      tl.to("#pill-1", { ...donePill, duration: 0.22, ease: "power2.out" }, 3.7);
+      tl.to("#pill-2", { ...activePill, duration: 0.25, ease: "power3.out" }, 3.7);
+      tl.to("#pill-2", { ...donePill, duration: 0.22, ease: "power2.out" }, 7.5);
+      tl.to("#pill-3", { ...activePill, duration: 0.25, ease: "power3.out" }, 7.5);
+      tl.to("#pill-3", { ...donePill, duration: 0.22, ease: "power2.out" }, 11.2);
+      tl.to("#pill-4", { ...activePill, duration: 0.25, ease: "power3.out" }, 11.2);
+
+      // Kicker badge crisp arrival right from frame 0
+      tl.fromTo(
+        "#kicker-badge",
+        { opacity: 0.88, y: -6 },
+        { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" },
+        0,
+      );
+
+      // Helper for crisp, dead-still landed chapter cards (no CSS transform conflict)
+      function wireBeat(cardSel, metricSel, startSec, endSec, keepAtEnd) {
+        tl.fromTo(
+          cardSel,
+          { opacity: startSec === 0 ? 0.95 : 0.6, x: startSec === 0 ? 0 : -22 },
+          { opacity: 1, x: 0, duration: 0.26, ease: "expo.out" },
+          startSec,
+        );
+        tl.fromTo(
+          metricSel,
+          { scale: 0.95 },
+          {
+            scale: 1,
+            duration: 0.34,
+            ease: "back.out(1.4)",
+            transformOrigin: "left center",
+          },
+          startSec,
+        );
+        if (!keepAtEnd) {
+          tl.to(
+            cardSel,
+            { opacity: 0, x: 16, duration: 0.14, ease: "power3.in" },
+            endSec - 0.15,
+          );
+        }
+      }
+
+      wireBeat("#beat-1-card", "#beat-1-metric", 0.0, 3.7, false);
+      wireBeat("#beat-2-card", "#beat-2-metric", 3.7, 7.5, false);
+      wireBeat("#beat-3-card", "#beat-3-metric", 7.5, 11.2, false);
+      wireBeat("#beat-4-card", "#beat-4-metric", 11.2, 15.0, true);
+
+      // Callout SVG subtle transition blink between chapters so jump across anchors feels intentional
+      for (const seam of [3.7, 7.5, 11.2]) {
+        tl.to(
+          "#callout-svg",
+          { opacity: 0.15, duration: 0.09, ease: "power2.in" },
+          seam - 0.09,
+        );
+        tl.to(
+          "#callout-svg",
+          { opacity: 1, duration: 0.16, ease: "power2.out" },
+          seam,
+        );
+      }
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
